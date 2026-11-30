@@ -399,7 +399,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
             <button type="button" id="photoEdit" hidden>Foto zuschneiden</button>
             <button type="button" id="photoRemove" class="link" hidden>Foto entfernen</button>
             <input type="file" id="photoFile" accept="image/*" hidden>
-            <p class="hint">Ein Foto ist in Österreich üblich, aber freiwillig. Es wird passend zugeschnitten und bleibt auf deinem Gerät.</p>
+            <p class="hint">Ein Bewerbungsfoto ist freiwillig. Es wird passend zugeschnitten und bleibt auf deinem Gerät.</p>
           </div>
         </div>
         <div class="row2">
@@ -416,10 +416,10 @@ body:not([data-mode="cv"]) .brand p { display: none; }
         <input type="text" data-k="street" autocomplete="street-address">
         <div class="row2 zip">
           <div><label>PLZ</label><input type="text" data-k="zip" placeholder="1010" inputmode="numeric"></div>
-          <div><label>Ort</label><input type="text" data-k="city"></div>
+          <div><label>Ort</label><input type="text" data-k="city" value="Dresden" readonly></div>
         </div>
         <div class="row2">
-          <div><label>Telefon</label><input type="text" data-k="phone" placeholder="+43 ..." inputmode="tel"></div>
+          <div><label>Telefon</label><input type="text" data-k="phone" placeholder="+49 ..." inputmode="tel"></div>
           <div><label>E-Mail</label><input type="email" data-k="email" autocomplete="email"></div>
         </div>
         <label>Website / LinkedIn</label>
@@ -430,7 +430,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
           <div><label>Geburtsort</label><input type="text" data-k="birthPlace"></div>
         </div>
         <div class="row2">
-          <div><label>Staatsbürgerschaft</label><input type="text" data-k="nationality" placeholder="Österreich"></div>
+          <div><label>Staatsbürgerschaft</label><input type="text" data-k="nationality" placeholder="z. B. deutsch"></div>
           <div><label>Familienstand</label><input type="text" data-k="marital" placeholder="ledig, verheiratet, ..."></div>
         </div>
       </div>
@@ -493,7 +493,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
           </div>
         </div>
         <div class="row2">
-          <div><label>Ort</label><input type="text" data-k="signPlace" placeholder="Wien"></div>
+          <div><label>Ort</label><input type="text" data-k="signPlace" value="Dresden" readonly></div>
           <div><label>Datum</label><input type="text" data-k="signDate" placeholder="leer = heutiges Datum"></div>
         </div>
       </div>
@@ -545,7 +545,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
     <div class="box">
       <h3>Sprache</h3>
       <label for="cvLang">Sprache des Lebenslaufs <small>(auch die Sprache dieser Oberfläche)</small></label>
-      <select id="cvLang" data-k="lang"><option value="de">Deutsch</option><option value="en">English</option><option value="hu">Magyar</option></select>
+      <select id="cvLang" data-k="lang"><option value="de">Deutsch</option><option value="en">English</option></select>
       <p class="hint">Gilt für den ausgewählten Lebenslauf: Überschriften, Datumsformat, Rechtschreibprüfung und diese Oberfläche. Jeder Lebenslauf hat seine eigene Sprache.</p>
     </div>
     <div class="box">
@@ -639,7 +639,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
       <label>Anlagen <small>(eine pro Zeile)</small></label>
       <textarea data-lt="attach" rows="2" placeholder="Lebenslauf&#10;Zeugnisse"></textarea>
       <div class="row2">
-        <div><label>Ort</label><input type="text" data-lt="place" placeholder="Wien"></div>
+        <div><label>Ort</label><input type="text" data-lt="place" value="Dresden" readonly></div>
         <div><label>Datum</label><input type="text" data-lt="date" placeholder="leer = heutiges Datum"></div>
       </div>
     </div>
@@ -708,150 +708,45 @@ body:not([data-mode="cv"]) .brand p { display: none; }
 
 <script>
 // Beispiel-Lebensläufe (alle Daten sind erfunden): Matura, Lehre, Zivildienst, FH/TU, Sprachniveau nach GER
+// Muster-Lebensläufe für Ausbildungsbewerbungen in Deutschland.
 window.SAMPLES = {
-  dev: {
-    label: "Softwareentwicklerin (Wien, TU Wien)",
-    data: {
-      titleBefore: "", first: "Anna", last: "Gruber", titleAfter: "MSc",
-      headline: "Softwareentwicklerin (Java / TypeScript)",
-      birthDate: "14.05.1997", birthPlace: "Wien", nationality: "Österreich", marital: "",
-      street: "Beispielgasse 12/4", zip: "1070", city: "Wien",
-      phone: "+43 660 123 45 67", email: "anna.gruber@example.at", web: "linkedin.com/in/anna-gruber-beispiel",
-      summary: "Softwareentwicklerin mit 4 Jahren Erfahrung in Backend- und Webentwicklung. Schwerpunkte: Java, Spring Boot, Angular und Cloud-Deployment. Teamorientiert, lösungsorientiert und mit Freude an sauberem Code.",
-      jobs: [
-        { from: "10/2021", to: "", role: "Softwareentwicklerin", company: "Alpenbyte Software GmbH", place: "Wien",
-          details: "Entwicklung und Wartung von Microservices mit Java und Spring Boot\nUmsetzung von Web-Frontends mit Angular und TypeScript\nEinführung von CI/CD-Pipelines (GitLab) und Docker-Deployments\nMitarbeit in einem agilen Scrum-Team mit 8 Personen" },
-        { from: "03/2018", to: "09/2021", role: "Werkstudentin Softwareentwicklung", company: "Donau Digital OG", place: "Wien",
-          details: "Entwicklung interner Tools in Python und SQL\nTestautomatisierung und Fehleranalyse" }
-      ],
-      edu: [
-        { from: "10/2019", to: "09/2021", degree: "Master Software Engineering & Internet Computing (MSc)", school: "Technische Universität Wien", place: "Wien", details: "Masterarbeit: Skalierbare Event-Streaming-Architekturen\nAbschluss mit Auszeichnung" },
-        { from: "10/2015", to: "06/2019", degree: "Bachelor Informatik (BSc)", school: "Technische Universität Wien", place: "Wien", details: "" },
-        { from: "09/2007", to: "06/2015", degree: "Matura (AHS, Realgymnasium)", school: "BRG Beispielstraße", place: "Wien", details: "" }
-      ],
-      languages: "Deutsch – Muttersprache\nEnglisch – C1 (verhandlungssicher)\nFranzösisch – A2 (Grundkenntnisse)",
-      it: "Programmiersprachen: Java, TypeScript, Python, SQL\nFrameworks: Spring Boot, Angular, JUnit\nTools: Git, Docker, GitLab CI, Jira",
-      licence: "Klasse B",
-      certs: "Professional Scrum Master I (PSM I), 2022\nAWS Certified Developer – Associate, 2023",
-      interests: "Klettern, Open-Source-Projekte, Reisen",
-      showSignature: true, signPlace: "Wien", signDate: "", lang: "de"
-    }
-  },
-
-  en: {
-    label: "Marketing Manager (English CV, Vienna)",
-    data: {
-      titleBefore: "", first: "Emma", last: "Clarke", titleAfter: "MSc",
-      headline: "Marketing Manager (B2B / Digital)",
-      birthDate: "", birthPlace: "", nationality: "Austria", marital: "",
-      street: "Example Street 5/3", zip: "1030", city: "Vienna",
-      phone: "+43 660 555 12 34", email: "emma.clarke@example.com", web: "linkedin.com/in/emma-clarke-example",
-      summary: "Marketing manager with 7 years of experience in B2B campaigns, content strategy and marketing analytics. Used to working in international teams and to turning data into clear decisions.",
-      jobs: [
-        { from: "02/2021", to: "", role: "Marketing Manager", company: "Danube Software GmbH", place: "Vienna",
-          details: "Planned and ran multi-channel campaigns with a yearly budget of EUR 400,000\nIncreased qualified leads by 38 % through a new content and SEO strategy\nManaged a team of 4 and coordinated external agencies\nIntroduced monthly performance reporting in Looker Studio" },
-        { from: "09/2017", to: "01/2021", role: "Marketing Specialist", company: "Alpine Retail Group", place: "Salzburg",
-          details: "Ran social media and newsletter campaigns\nOrganised trade fairs and customer events" }
-      ],
-      edu: [
-        { from: "10/2014", to: "06/2017", degree: "Master of Science, Marketing & Sales", school: "WU Vienna University of Economics and Business", place: "Vienna", details: "" },
-        { from: "10/2011", to: "06/2014", degree: "Bachelor of Business Administration", school: "University of Salzburg", place: "Salzburg", details: "" }
-      ],
-      languages: "German – native\nEnglish – C2 (proficient)\nSpanish – B1 (intermediate)",
-      it: "Marketing tools: HubSpot, Google Analytics, Looker Studio\nOffice: Microsoft 365, Google Workspace\nDesign: Canva, Figma (basics)",
-      licence: "Category B",
-      certs: "Google Analytics Certification, 2023\nHubSpot Inbound Marketing, 2022",
-      interests: "Running, photography, travelling",
-      showSignature: false, signPlace: "Vienna", signDate: "", lang: "en"
-    }
-  },
-
-  hu: {
-    label: "Értékesítési asszisztens (magyar önéletrajz, Bécs)",
-    data: {
-      titleBefore: "", first: "Anna", last: "Kovács", titleAfter: "",
-      headline: "Értékesítési asszisztens",
-      birthDate: "12.03.1995", birthPlace: "Győr", nationality: "magyar", marital: "hajadon",
-      street: "Példa utca 8.", zip: "9021", city: "Győr",
-      phone: "+36 30 123 4567", email: "kovacs.anna@example.hu", web: "",
-      summary: "Megbízható értékesítési asszisztens 6 év ügyfélszolgálati és adminisztrációs tapasztalattal. Pontos, rugalmas és jó kommunikációs készséggel rendelkezem, német és angol nyelven is.",
-      jobs: [
-        { from: "03/2020", to: "", role: "Értékesítési asszisztens", company: "Rába Kereskedelmi Kft.", place: "Győr",
-          details: "Ajánlatok és megrendelések előkészítése, nyomon követése\nÜgyfélkapcsolat német és magyar nyelven\nRaktárkészlet- és számlázási adatok kezelése SAP rendszerben" },
-        { from: "07/2017", to: "02/2020", role: "Ügyfélszolgálati munkatárs", company: "Duna Telekom Zrt.", place: "Budapest",
-          details: "Telefonos és írásbeli ügyfélszolgálat\nPanaszkezelés és szerződésmódosítások" }
-      ],
-      edu: [
-        { from: "09/2013", to: "06/2017", degree: "Gazdálkodási és menedzsment BSc", school: "Széchenyi István Egyetem", place: "Győr", details: "" },
-        { from: "09/2009", to: "06/2013", degree: "Érettségi", school: "Révai Miklós Gimnázium", place: "Győr", details: "" }
-      ],
-      languages: "Magyar – anyanyelv\nNémet – C1 (felsőfok)\nAngol – B2 (középfok)",
-      it: "Irodai programok: Microsoft Office, nagyon jó\nERP: SAP (alapfok)",
-      licence: "B kategória",
-      certs: "Német nyelvvizsga (C1), 2019",
-      interests: "Kerékpározás, olvasás, utazás",
-      showSignature: true, signPlace: "Győr", signDate: "", lang: "hu"
-    }
-  },
-
-  office: {
-    label: "Buchhalter (Graz, HAK, Zivildienst)",
-    data: {
-      titleBefore: "", first: "Lukas", last: "Huber", titleAfter: "",
-      headline: "Buchhalter / Sachbearbeiter Rechnungswesen",
-      birthDate: "03.11.1993", birthPlace: "Graz", nationality: "Österreich", marital: "ledig",
-      street: "Musterweg 7", zip: "8010", city: "Graz",
-      phone: "+43 664 765 43 21", email: "lukas.huber@example.at", web: "",
-      summary: "Gewissenhafter Buchhalter mit über 10 Jahren Berufserfahrung in Debitoren-, Kreditoren- und Anlagenbuchhaltung sowie Monatsabschlüssen. Sicherer Umgang mit BMD und Excel.",
-      jobs: [
-        { from: "04/2016", to: "", role: "Buchhalter", company: "Murtal Logistik GmbH", place: "Graz",
-          details: "Laufende Buchhaltung (Debitoren, Kreditoren, Bank)\nMonats- und Jahresabschlussarbeiten, UVA-Erstellung\nAnlagenbuchhaltung und Kostenstellenrechnung\nEnge Zusammenarbeit mit Steuerberatung und Wirtschaftsprüfung" },
-        { from: "07/2013", to: "03/2016", role: "Bürokaufmann", company: "Steirische Handels GmbH", place: "Graz",
-          details: "Rechnungsprüfung und Zahlungsverkehr\nAuftragsabwicklung und Kundenkorrespondenz" }
-      ],
-      edu: [
-        { from: "09/2019", to: "06/2021", degree: "Bilanzbuchhalter (berufsbegleitend)", school: "WIFI Steiermark", place: "Graz", details: "" },
-        { from: "10/2012", to: "06/2013", degree: "Zivildienst (Rettungsdienst)", school: "Rotes Kreuz Steiermark", place: "Graz", details: "" },
-        { from: "09/2007", to: "06/2012", degree: "Matura, Handelsakademie (HAK)", school: "HAK Graz", place: "Graz", details: "Schwerpunkt Rechnungswesen und Controlling" }
-      ],
-      languages: "Deutsch – Muttersprache\nEnglisch – B2\nItalienisch – A1",
-      it: "MS Office: sehr gut (Excel, Word, Outlook)\nBMD NTCS: sehr gut\nSAP FI: Grundkenntnisse",
-      licence: "Klasse B",
-      certs: "Ersthelfer-Auffrischungskurs, 2024",
-      interests: "Radfahren, Schach, Ehrenamt bei der Freiwilligen Feuerwehr",
-      showSignature: true, signPlace: "Graz", signDate: ""
-    }
-  },
-
-  lehre: {
-    label: "Einzelhandelskauffrau (Linz, Lehre, Berufseinsteigerin)",
-    data: {
-      titleBefore: "", first: "Sophie", last: "Mayer", titleAfter: "",
-      headline: "Einzelhandelskauffrau (Lehrabschluss)",
-      birthDate: "22.08.2005", birthPlace: "Linz", nationality: "Österreich", marital: "",
-      street: "Probeplatz 3/2", zip: "4020", city: "Linz",
-      phone: "+43 676 111 22 33", email: "sophie.mayer@example.at", web: "",
-      summary: "Freundliche und motivierte Einzelhandelskauffrau mit abgeschlossener Lehre. Erfahrung in Kundenberatung, Kassa und Warenpräsentation. Teamfähig, belastbar und flexibel.",
-      jobs: [
-        { from: "07/2024", to: "", role: "Verkäuferin", company: "Beispiel Markt GmbH", place: "Linz",
-          details: "Kundenberatung und Verkauf\nKassa- und Abrechnungstätigkeiten\nWarenverräumung, Preisauszeichnung und Regalpflege" },
-        { from: "09/2021", to: "06/2024", role: "Lehrling Einzelhandel", company: "Beispiel Markt GmbH", place: "Linz",
-          details: "Lehre mit Schwerpunkt Lebensmittel\nAbschluss der Lehrabschlussprüfung mit gutem Erfolg" },
-        { from: "07/2021", to: "08/2021", role: "Ferialpraktikantin", company: "Supermarkt Muster", place: "Linz", details: "" }
-      ],
-      edu: [
-        { from: "09/2021", to: "06/2024", degree: "Lehrabschlussprüfung Einzelhandel", school: "Berufsschule Linz", place: "Linz", details: "" },
-        { from: "09/2020", to: "06/2021", degree: "Polytechnische Schule", school: "PTS Linz", place: "Linz", details: "" },
-        { from: "09/2016", to: "06/2020", degree: "Mittelschule", school: "MS Beispielstraße", place: "Linz", details: "" }
-      ],
-      languages: "Deutsch – Muttersprache\nEnglisch – B1",
-      it: "MS Office: gute Kenntnisse\nWarenwirtschaftssysteme: Grundkenntnisse",
-      licence: "Klasse AM (Moped)",
-      certs: "Erste-Hilfe-Kurs, 2023",
-      interests: "Tanzen, Fußball, Backen",
-      showSignature: true, signPlace: "Linz", signDate: ""
-    }
-  }
+  dev: { label: "IHK · Kaufmann/-frau für Büromanagement", data: {
+    titleBefore:"",first:"Mia",last:"Schneider",titleAfter:"",headline:"Bewerbung um eine Ausbildung zur Kauffrau für Büromanagement",
+    birthDate:"14.05.2009",birthPlace:"Dresden",nationality:"",marital:"",street:"Beispielstraße 12",zip:"01127",city:"Dresden",
+    phone:"+49 351 1234567",email:"mia.schneider@example.de",web:"",
+    summary:"Motivierte Schülerin der 10. Klasse mit Interesse an kaufmännischen Abläufen und Organisation. Ich arbeite sorgfältig, bin zuverlässig und lerne gerne Neues. Durch ein Schulpraktikum im Büro konnte ich erste Einblicke gewinnen.",
+    jobs:[
+      {from:"10/2025",to:"10/2025",role:"Schulpraktikum – Büro und Verwaltung",company:"Elbe Büroservice GmbH",place:"Dresden",details:"Unterstützung bei Ablage und Digitalisierung von Unterlagen\nKennenlernen der Telefonzentrale und des Kundenempfangs\nEinblick in Terminplanung und Tabellenpflege"},
+      {from:"06/2025",to:"06/2025",role:"Betriebserkundung",company:"Dresdner Wohnbau GmbH",place:"Dresden",details:"Einblick in kaufmännische Ausbildungsberufe\nKennenlernen von Einkauf, Personal und Rechnungswesen"}],
+    edu:[
+      {from:"08/2023",to:"voraussichtlich 06/2027",degree:"Oberschule – Realschulbildungsgang",school:"82. Oberschule Dresden",place:"Dresden",details:"Voraussichtlicher Abschluss: Realschulabschluss\nLieblingsfächer: Deutsch, Mathematik und Informatik"},
+      {from:"08/2019",to:"07/2023",degree:"Grundschule",school:"Grundschule Dresden",place:"Dresden",details:""}],
+    languages:"Deutsch – Muttersprache\nEnglisch – A2 (Grundkenntnisse)",it:"Microsoft Word: Grundkenntnisse\nMicrosoft Excel: Grundkenntnisse\nPowerPoint: Grundkenntnisse",
+    licence:"",certs:"Erste-Hilfe-Kurs, 2025",interests:"Volleyball, Lesen, Schulzeitung",showSignature:false,signPlace:"Dresden",signDate:"",lang:"de"
+  }},
+  hwk: { label:"HWK · Anlagenmechaniker/-in SHK", data:{
+    titleBefore:"",first:"Ben",last:"Richter",titleAfter:"",headline:"Bewerbung um eine Ausbildung zum Anlagenmechaniker für Sanitär-, Heizungs- und Klimatechnik",
+    birthDate:"03.11.2008",birthPlace:"Dresden",nationality:"",marital:"",street:"Musterweg 7",zip:"01219",city:"Dresden",
+    phone:"+49 351 7654321",email:"ben.richter@example.de",web:"",
+    summary:"Handwerklich interessierter Schüler mit technischem Verständnis und Freude an praktischer Arbeit. Ich packe gerne mit an, arbeite sorgfältig und bin zuverlässig. Bei einem Praktikum im SHK-Betrieb habe ich erste Erfahrungen gesammelt.",
+    jobs:[
+      {from:"02/2026",to:"02/2026",role:"Schülerpraktikum – Sanitär und Heizung",company:"Heizung & Bad Müller",place:"Dresden",details:"Kennenlernen von Werkzeugen, Werkstoffen und Arbeitsschutz\nUnterstützung bei vorbereitenden Tätigkeiten\nEinblick in Montage, Wartung und Kundenservice"},
+      {from:"09/2025",to:"09/2025",role:"Praxistag Handwerk",company:"Bildungszentrum des Handwerks",place:"Dresden",details:"Praktische Übungen in Metallbearbeitung und Installation\nArbeiten nach Anleitung und Beachtung der Sicherheitsregeln"}],
+    edu:[
+      {from:"08/2023",to:"voraussichtlich 06/2027",degree:"Oberschule – Realschulbildungsgang",school:"Oberschule Dresden",place:"Dresden",details:"Voraussichtlicher Abschluss: Realschulabschluss\nStärken: Mathematik, Physik und Werken"},
+      {from:"08/2019",to:"07/2023",degree:"Grundschule",school:"Grundschule Dresden",place:"Dresden",details:""}],
+    languages:"Deutsch – Muttersprache\nEnglisch – A2 (Grundkenntnisse)",it:"Grundkenntnisse im Umgang mit PC und Smartphone",
+    licence:"",certs:"Teilnahme am Technik-Projekttag, 2025",interests:"Fahrrad reparieren, Fußball, Heimwerken",showSignature:false,signPlace:"Dresden",signDate:"",lang:"de"
+  }},
+  en:{label:"English · Apprenticeship as IT specialist",data:{
+    titleBefore:"",first:"Alex",last:"Weber",titleAfter:"",headline:"Application for an apprenticeship as an IT specialist",
+    birthDate:"22 August 2009",birthPlace:"Dresden",nationality:"",marital:"",street:"Sample Street 3",zip:"01067",city:"Dresden",
+    phone:"+49 351 9876543",email:"alex.weber@example.de",web:"",
+    summary:"Motivated secondary school student with a strong interest in computers and technology. I enjoy solving problems, learning new skills and working in a team. A school internship gave me my first insight into IT support.",
+    jobs:[{from:"11/2025",to:"11/2025",role:"School internship – IT support",company:"Elbe IT Services",place:"Dresden",details:"Observed workstation and software setup\nHelped prepare devices and organise equipment\nLearned about data protection and safe working practices"}],
+    edu:[{from:"08/2023",to:"expected 06/2027",degree:"Secondary school – intermediate school certificate",school:"Secondary School in Dresden",place:"Dresden",details:"Expected qualification: intermediate school certificate\nFavourite subjects: mathematics, English and computer science"}],
+    languages:"German – native\nEnglish – A2 (basic)",it:"Basic computer skills\nFirst experience with Scratch and HTML",licence:"",certs:"",interests:"Computers, cycling, team sports",showSignature:false,signPlace:"Dresden",signDate:"",lang:"en"
+  }}
 };
 
 </script>
@@ -946,7 +841,7 @@ const PRESETS = [
   { id: "marine", cat: "klassisch", name: "Marine", layout: { font: "Cambria", accent: "#14325c", header: "topbar", nameSize: 26, nameUpper: true, headStyle: "bar", headUpper: true, dateStyle: "left", dateWidth: 22, bullet: "square", baseSize: 10.5 } },
   { id: "bordeaux", cat: "klassisch", name: "Bordeaux", layout: { font: "Garamond", accent: "#6d1f3a", header: "center", nameSize: 28, nameSplit: true, headStyle: "centered", headUpper: true, contact: "line", dateStyle: "left", dateWidth: 21, baseSize: 11.5 } },
   { id: "tradition", cat: "klassisch", name: "Tradition", layout: { font: "Times New Roman", accent: "#333333", header: "plain", nameSize: 24, headStyle: "underline", headUpper: false, dateStyle: "left", dateWidth: 22, bullet: "disc", contact: "table", baseSize: 11 } },
-  { id: "buero", cat: "klassisch", name: "Büro Österreich", layout: { font: "Arial", accent: "#b3261e", header: "plain", nameSize: 22, headStyle: "underline", headUpper: true, dateStyle: "left", dateWidth: 24, contact: "table", baseSize: 10 } },
+  { id: "buero", cat: "klassisch", name: "Büro – IHK", layout: { font: "Arial", accent: "#b3261e", header: "plain", nameSize: 22, headStyle: "underline", headUpper: true, dateStyle: "left", dateWidth: 24, contact: "table", baseSize: 10 } },
   { id: "salbei", cat: "klassisch", name: "Salbei", layout: { font: "Georgia", accent: "#5b7b5a", header: "topbar", nameSize: 26, headStyle: "dotted", headUpper: false, dateStyle: "above", bullet: "circle", spacing: "airy", baseSize: 10.5 } },
   { id: "kanzlei", cat: "klassisch", name: "Kanzlei", layout: { font: "Garamond", accent: "#1a2a44", header: "plain", nameSize: 26, nameUpper: true, headStyle: "double", headUpper: true, dateStyle: "right", dateWidth: 20, contact: "line", baseSize: 12 } },
   { id: "schiefer", cat: "klassisch", name: "Schiefer", layout: { font: "Cambria", accent: "#3d4a5c", header: "accent", nameSize: 26, nameSplit: true, headStyle: "boxed", headUpper: false, dateStyle: "left", dateWidth: 22, baseSize: 10.5 } },
@@ -1929,14 +1824,12 @@ const I18N_ROWS = [
   ["Deine Daten", "Your details", "Az adataid"],
   ["Das Formular ist leer – trage deine Angaben ein, die Vorschau rechts aktualisiert sich sofort. Zum Ausprobieren kannst du ein Beispiel laden.", "The form is empty – enter your details and the preview on the right updates instantly. To try it out, load a sample.", "Az űrlap üres – add meg az adataidat, a jobb oldali előnézet azonnal frissül. Kipróbáláshoz tölts be egy mintát."],
   ["Beispiel auswählen", "Choose a sample", "Minta kiválasztása"], ["Beispiel laden", "Load sample", "Minta betöltése"], ["Formular leeren", "Clear form", "Űrlap törlése"],
-  ["Softwareentwicklerin (Wien, TU Wien)", "Software developer (Vienna, TU Wien)", "Szoftverfejlesztő (Bécs, TU Wien)"],
-  ["Marketing Manager (English CV, Vienna)", "Marketing Manager (English CV, Vienna)", "Marketing Manager (angol önéletrajz, Bécs)"],
-  ["Értékesítési asszisztens (magyar önéletrajz, Bécs)", "Sales assistant (Hungarian CV, Vienna)", "Értékesítési asszisztens (magyar önéletrajz, Bécs)"],
-  ["Buchhalter (Graz, HAK, Zivildienst)", "Accountant (Graz, business school, civil service)", "Könyvelő (Graz, HAK, polgári szolgálat)"],
-  ["Einzelhandelskauffrau (Linz, Lehre, Berufseinsteigerin)", "Retail clerk (Linz, apprenticeship, career starter)", "Kereskedelmi eladó (Linz, tanonc, pályakezdő)"],
+  ["IHK · Kaufmann/-frau für Büromanagement", "IHK · Office management apprenticeship", ""],
+  ["HWK · Anlagenmechaniker/-in SHK", "HWK · Plumbing and heating apprenticeship", ""],
+  ["English · Apprenticeship as IT specialist", "English · Apprenticeship as IT specialist", ""],
   ["Persönliche Daten", "Personal details", "Személyes adatok"],
   ["Foto hinzufügen", "Add photo", "Fotó hozzáadása"], ["Anderes Foto wählen", "Choose another photo", "Másik fotó választása"], ["Foto zuschneiden", "Crop photo", "Fotó körbevágása"], ["Foto entfernen", "Remove photo", "Fotó eltávolítása"],
-  ["Ein Foto ist in Österreich üblich, aber freiwillig. Es wird passend zugeschnitten und bleibt auf deinem Gerät.", "A photo is common in Austria but optional. It is cropped to fit and stays on your device.", "Ausztriában a fotó szokás, de nem kötelező. Megfelelően körbevágjuk, és az eszközödön marad."],
+  ["Ein Bewerbungsfoto ist freiwillig. Es wird passend zugeschnitten und bleibt auf deinem Gerät.", "An application photo is optional. It is cropped to fit and stays on your device.", ""],
   ["Titel (vor dem Namen)", "Title (before the name)", "Titulus (a név előtt)"], ["Mag., DI, Dr.", "Dr., Prof.", "Dr., Prof."],
   ["Titel (nach dem Namen)", "Title (after the name)", "Titulus (a név után)"], ["BA, MSc, MBA", "BA, MSc, MBA", "BA, MSc, MBA"],
   ["Vorname", "First name", "Keresztnév"], ["Nachname", "Last name", "Vezetéknév"],
@@ -1946,7 +1839,7 @@ const I18N_ROWS = [
   ["Telefon", "Phone", "Telefon"], ["E-Mail", "Email", "E-mail"], ["Website / LinkedIn", "Website / LinkedIn", "Weboldal / LinkedIn"],
   ["Weitere Angaben", "Further details", "További adatok"], ["(freiwillig – leere Felder werden nicht angezeigt)", "(optional – empty fields are not shown)", "(nem kötelező – az üres mezők nem jelennek meg)"],
   ["Geburtsdatum", "Date of birth", "Születési dátum"], ["TT.MM.JJJJ", "DD.MM.YYYY", "NN.HH.ÉÉÉÉ"], ["Geburtsort", "Place of birth", "Születési hely"],
-  ["Staatsbürgerschaft", "Nationality", "Állampolgárság"], ["Österreich", "Austrian", "magyar"], ["Familienstand", "Marital status", "Családi állapot"], ["ledig, verheiratet, ...", "single, married, ...", "egyedülálló, házas, ..."],
+  ["Staatsbürgerschaft", "Nationality", "Állampolgárság"], ["z. B. deutsch", "e.g. German", ""], ["Familienstand", "Marital status", "Családi állapot"], ["ledig, verheiratet, ...", "single, married, ...", "egyedülálló, házas, ..."],
   ["Kurzprofil", "Profile", "Bemutatkozás"], ["(freiwillig)", "(optional)", "(nem kötelező)"], ["2–3 Sätze über dich", "2–3 sentences about you", "2–3 mondat rólad"],
   ["z. B. Gewissenhafter Buchhalter mit 10 Jahren Erfahrung in ...", "e.g. Conscientious accountant with 10 years of experience in ...", "pl. Lelkiismeretes könyvelő 10 év tapasztalattal ..."],
   ["Formulierungshilfe", "Phrase helper", "Megfogalmazási segéd"],
@@ -1954,7 +1847,7 @@ const I18N_ROWS = [
   ["Die neueste Stelle zuerst. Datum als MM/JJJJ. „Bis“ leer lassen = bis heute.", "Most recent job first. Dates as MM/YYYY. Leave “To” empty = until today.", "A legújabb állás elöl. Dátum HH/ÉÉÉÉ formában. Az „Eddig” üresen = a mai napig."],
   ["+ Position hinzufügen", "+ Add position", "+ Pozíció hozzáadása"],
   ["Ausbildung", "Education", "Tanulmányok"],
-  ["Matura, Lehre, Berufsschule, FH, Universität, Zivildienst, WIFI/BFI-Kurse …", "School-leaving exam, apprenticeship, vocational school, university, civil service, courses …", "Érettségi, tanonciskola, szakképzés, főiskola, egyetem, polgári szolgálat, tanfolyamok …"],
+  ["Hauptschulabschluss, Realschulabschluss, Oberschule, Berufsschule, Ausbildung, Praktika …", "School-leaving certificate, secondary school, vocational school, apprenticeship, internships …", ""],
   ["+ Ausbildung hinzufügen", "+ Add education", "+ Tanulmány hozzáadása"],
   ["Kenntnisse & Sonstiges", "Skills & other", "Ismeretek és egyéb"],
   ["Sprachen", "Languages", "Nyelvek"], ["(eine pro Zeile, Niveau A1–C2)", "(one per line, level A1–C2)", "(soronként egy, szint A1–C2)"],
@@ -2079,12 +1972,12 @@ const I18N_ROWS = [
   ["Ansprechperson", "Contact person", "Kapcsolattartó"], ["z. B. Anna Muster", "e.g. Anna Example", "pl. Minta Anna"],
   ["Anrede", "Salutation", "Megszólítás"], ["Unbekannt (Damen und Herren)", "Unknown (Sir or Madam)", "Ismeretlen (Hölgyem/Uram)"], ["Frau", "Ms", "Asszony"], ["Herr", "Mr", "Úr"], ["Neutral (Vor- und Nachname)", "Neutral (first and last name)", "Semleges (teljes név)"],
   ["Stelle", "Job", "Állás"], ["Stelle / Position", "Job / position", "Állás / pozíció"], ["Kennzahl", "Reference no.", "Hivatkozási szám"], ["(optional)", "(optional)", "(nem kötelező)"],
-  ["Gefunden auf", "Found on", "Hol találtad"], ["z. B. karriere.at", "e.g. LinkedIn", "pl. profession.hu"],
-  ["Verfügbar ab", "Available from", "Rendelkezésre állás"], ["z. B. ab sofort", "e.g. from 1 January", "pl. azonnal"],
-  ["Gehaltsvorstellung", "Salary expectation", "Bérigény"], ["z. B. EUR 3.000 brutto/Monat", "e.g. EUR 3,000 gross/month", "pl. bruttó 900 000 Ft/hó"],
+  ["Ausbildungsangebot gefunden über", "Found through", ""], ["z. B. IHK-Lehrstellenbörse", "e.g. company website", ""],
+  ["Ausbildungsbeginn", "Apprenticeship start date", ""], ["z. B. ab sofort", "e.g. from 1 January", "pl. azonnal"],
+  ["Gehaltsvorstellung (meist nicht nötig)", "Salary expectation (usually not needed)", ""], ["z. B. EUR 3.000 brutto/Monat", "e.g. EUR 3,000 gross/month", "pl. bruttó 900 000 Ft/hó"],
   ["Inhalt", "Content", "Tartalom"], ["Ton", "Tone", "Hangnem"], ["Förmlich", "Formal", "Hivatalos"], ["Modern & persönlich", "Modern & personal", "Modern és személyes"],
   ["Meine Stärken", "My strengths", "Erősségeim"], ["z. B. Teamfähigkeit, Zuverlässigkeit, analytisches Denken", "e.g. teamwork, reliability, analytical thinking", "pl. csapatmunka, megbízhatóság, analitikus gondolkodás"],
-  ["Warum diese Firma?", "Why this company?", "Miért ez a cég?"], ["(eigene Worte)", "(in your own words)", "(saját szavaiddal)"],
+  ["Warum dieser Ausbildungsbetrieb?", "Why this training company?", ""], ["(eigene Worte)", "(in your own words)", "(saját szavaiddal)"],
   ["z. B. Ich verfolge Ihre Projekte im Bereich … seit Jahren und möchte …", "e.g. I have followed your projects in … for years and would like to …", "pl. Évek óta követem a … területen végzett projektjeiket, és szeretnék …"],
   ["Anlagen", "Enclosures", "Mellékletek"], ["Lebenslauf Zeugnisse", "CV\nReferences", "Önéletrajz\nBizonyítványok"],
   ["Brieftext", "Letter text", "A levél szövege"],
@@ -2102,7 +1995,7 @@ const RICH = {
 };
 const TR = { en: {}, hu: {} };
 I18N_ROWS.forEach(r => { TR.en[r[0].replace(/\s+/g, " ").trim()] = r[1]; TR.hu[r[0].replace(/\s+/g, " ").trim()] = r[2]; });
-const UI_LOCALE = { de: "de-AT", en: "en-GB", hu: "hu-HU" };
+const UI_LOCALE = { de: "de-DE", en: "en-GB" };
 let uiLang = "de";
 const nrm = s => String(s).replace(/\s+/g, " ").trim();
 function t(s, ...a) {
@@ -2155,7 +2048,7 @@ const trObserver = new MutationObserver(recs => {
 });
 trObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
 function setUiLang(lang) {
-  if (lang !== "en" && lang !== "hu") lang = "de";
+  if (lang !== "en") lang = "de";
   if (lang === uiLang) return false;
   uiLang = lang; document.documentElement.lang = lang;
   trBusy = true; try { trElement(document.body); document.title = t("Lebenslauf-Ersteller"); } finally { trBusy = false; trObserver.takeRecords(); }
@@ -2174,9 +2067,9 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); retu
 const lsDel = k => { try { localStorage.removeItem(k); } catch (e) { /* ignorieren */ } };
 
 const EMPTY = {
-  titleBefore: "", first: "", last: "", titleAfter: "", headline: "", street: "", zip: "", city: "", phone: "", email: "", web: "",
+  titleBefore: "", first: "", last: "", titleAfter: "", headline: "", street: "", zip: "", city: "Dresden", phone: "", email: "", web: "",
   birthDate: "", birthPlace: "", nationality: "", marital: "", summary: "", jobs: [{}], edu: [{}],
-  languages: "", it: "", licence: "", certs: "", interests: "", showSignature: true, signPlace: "", signDate: "", photo: "", photoSrc: "", photoCrop: null, signature: "", lang: "de"
+  languages: "", it: "", licence: "", certs: "", interests: "", showSignature: true, signPlace: "Dresden", signDate: "", photo: "", photoSrc: "", photoCrop: null, signature: "", lang: "de"
 };
 const REPEATERS = {
   jobs: { label: "Position", fields: [
@@ -2281,6 +2174,7 @@ function bindRepeater(key) {
 function collect() {
   const d = {};
   $$("[data-k]").forEach(el => { d[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value; });
+  d.city = "Dresden"; d.signPlace = "Dresden";
   d.signature = state.signature; d.signatureLight = state.signatureLight; d.photo = state.photo; d.photoSrc = state.photoSrc; d.photoCrop = state.photoCrop;
   Object.keys(REPEATERS).forEach(key => {
     d[key] = $$("#" + key + " .item").map(item => { const o = {}; $$("[data-f]", item).forEach(e => { o[e.dataset.f] = e.value; }); return o; });
@@ -2739,20 +2633,18 @@ function fillLetterOptions() {
   $("#ltSwatches").innerHTML = `<button type="button" data-color="" class="txt">${esc("Wie Lebenslauf")}</button>` + SWATCHES.map(c => `<button type="button" data-color="${c}" style="background:${c}" title="${c}" aria-label="${c}"></button>`).join("");
 }
 const LETTER_SAMPLES = {
-  de: { company: "Beispiel Handels GmbH", contact: "Maria Huber", gender: "f", street: "Musterstraße 5", zip: "1010", city: "Wien", job: "", ref: "KW-4711", source: "karriere.at", start: "ab 01.01.2027", salary: "EUR 3.000 brutto/Monat", tone: "formal", strengths: "Teamfähigkeit, Zuverlässigkeit und eine strukturierte Arbeitsweise", motivation: "Ihr Unternehmen steht für Qualität und langfristige Kundenbeziehungen – genau in so einem Umfeld möchte ich arbeiten.", attach: "Lebenslauf\nZeugnisse", place: "", date: "" },
-  en: { company: "Example Trading Ltd", contact: "Maria Huber", gender: "f", street: "12 Sample Street", zip: "1010", city: "Vienna", job: "", ref: "KW-4711", source: "LinkedIn", start: "from 1 January 2027", salary: "EUR 3,000 gross/month", tone: "formal", strengths: "teamwork, reliability and a structured way of working", motivation: "Your company stands for quality and long-term customer relationships – exactly the environment I want to work in.", attach: "CV\nReferences", place: "", date: "" },
-  hu: { company: "Példa Kereskedelmi Kft.", contact: "Kovács Mária", gender: "f", street: "Minta utca 5.", zip: "1051", city: "Budapest", job: "", ref: "KW-4711", source: "profession.hu", start: "2027. január 1-jétől", salary: "bruttó 900 000 Ft/hó", tone: "formal", strengths: "csapatmunka, megbízhatóság és strukturált munkavégzés", motivation: "Cégük a minőségről és a hosszú távú ügyfélkapcsolatokról ismert – pontosan ilyen környezetben szeretnék dolgozni.", attach: "Önéletrajz\nBizonyítványok", place: "", date: "" }
+  de: { company:"Dresdner Beispielunternehmen GmbH",contact:"Frau Müller",gender:"f",street:"Musterstraße 10",zip:"01067",city:"Dresden",job:"Ausbildung zum Kaufmann für Büromanagement",ref:"",source:"IHK-Lehrstellenbörse",start:"zum Ausbildungsbeginn im August 2027",salary:"",tone:"formal",strengths:"Zuverlässigkeit, Teamfähigkeit, sorgfältige Arbeitsweise und Interesse an kaufmännischen Abläufen",motivation:"Besonders interessieren mich die abwechslungsreichen Aufgaben und die Möglichkeit, verschiedene Unternehmensbereiche kennenzulernen. Durch mein Schulpraktikum habe ich gemerkt, dass mir organisatorische Tätigkeiten liegen.",attach:"Lebenslauf\nLetztes Schulzeugnis\nPraktikumsnachweise",place:"Dresden",date:""},
+  en: { company:"Dresden Example Technology GmbH",contact:"Ms Miller",gender:"f",street:"Sample Road 10",zip:"01067",city:"Dresden",job:"Apprenticeship as an IT specialist",ref:"",source:"Company website",start:"in August 2027",salary:"",tone:"formal",strengths:"reliability, teamwork, curiosity and a careful approach to tasks",motivation:"I am interested in learning how IT systems are planned, installed and maintained. My school internship gave me a first insight into IT support and confirmed my interest in this field.",attach:"CV\nLatest school report\nInternship certificates",place:"Dresden",date:""}
 };
 const KW_SAMPLE_AD = {
-  de: "Softwareentwickler:in (m/w/d) – Java & TypeScript\n\nDeine Aufgaben:\n• Entwicklung und Weiterentwicklung von Webanwendungen mit Java, Spring Boot und Angular\n• Aufbau von CI/CD-Pipelines und Deployment mit Docker und Kubernetes\n• Zusammenarbeit im Scrum-Team, Code Reviews und Qualitätssicherung\n• Anbindung von Cloud-Diensten (AWS)\n\nDein Profil:\n• Abgeschlossenes Studium der Informatik oder vergleichbare Ausbildung\n• Mehrjährige Erfahrung mit Java und SQL, Kenntnisse in TypeScript\n• Erfahrung mit Git, Testautomatisierung und REST-APIs\n• Gute Deutsch- und Englischkenntnisse, Teamfähigkeit und analytisches Denken",
-  en: "Marketing Manager B2B (m/f/d)\n\nResponsibilities:\n- Plan and run B2B campaigns across email, LinkedIn and paid search (SEA)\n- Own SEO and content marketing, report results in Google Analytics and Looker\n- Manage our CRM (HubSpot) and the newsletter programme\n- Run A/B testing and work with stakeholders in sales and product\n\nRequirements:\n- 3+ years of experience in B2B marketing\n- Strong knowledge of Google Analytics, HubSpot and Salesforce\n- Good command of English and German, excellent communication skills\n- Experience with project management and budgeting",
-  hu: "Értékesítési asszisztens (m/f/d)\n\nFeladatok:\n- Rendelésfeldolgozás és számlázás\n- Ügyfélszolgálati feladatok, ügyfelek telefonos és e-mailes kiszolgálása\n- Adminisztráció és raktárkezelés támogatása\n\nElvárások:\n- Jó Microsoft Office és Excel ismeret, SAP ismeret előny\n- Angol és német nyelvtudás\n- Csapatmunka, megbízhatóság, rugalmasság"
+  de: "Ausbildung zum Kaufmann / zur Kauffrau für Büromanagement (m/w/d)\n\nDas lernst du bei uns:\n• Büroabläufe organisieren und Termine koordinieren\n• Schriftverkehr bearbeiten und Kunden betreuen\n• Mit Word, Excel und digitalen Verwaltungssystemen arbeiten\n• Einblicke in Einkauf, Personal und Rechnungswesen erhalten\n\nDas bringst du mit:\n• Einen guten Haupt- oder Realschulabschluss\n• Interesse an Organisation und kaufmännischen Abläufen\n• Sorgfalt, Zuverlässigkeit und Teamfähigkeit\n• Lernbereitschaft und freundliches Auftreten",
+  en: "Apprenticeship as an IT specialist (m/f/d)\n\nWhat you will learn:\n- Support users and troubleshoot hardware and software issues\n- Set up computers, networks and applications\n- Work with operating systems and basic IT security\n- Document solutions and work as part of a team\n\nWhat you bring:\n- A good school-leaving qualification\n- Interest in computers and technology\n- Reliability, curiosity and a careful approach\n- Basic German and English skills",
 };
 function loadLetterSample() {
   const lg = curLang(), d = collect();
   const cvEmpty = !(d.first || "").trim() && !(d.last || "").trim() && !d.jobs.some(e => e.role || e.company);
-  if (cvEmpty) populate(Object.assign({}, window.SAMPLES[lg === "de" ? "dev" : lg].data, { lang: lg }));
-  const cv = collect(), fb = { de: ["Buchhalter", "Wien"], en: ["Accountant", "Vienna"], hu: ["Könyvelő", "Budapest"] }[lg] || ["Buchhalter", "Wien"];
+  if (cvEmpty) populate(Object.assign({}, window.SAMPLES[lg === "de" ? "dev" : "en"].data, { lang: lg }));
+  const cv = collect(), fb = { de: ["Ausbildung im kaufmännischen Bereich", "Dresden"], en: ["IT apprenticeship", "Dresden"] }[lg] || ["Ausbildung", "Dresden"];
   const s = Object.assign({}, LETTER_SAMPLES[lg] || LETTER_SAMPLES.de, { ad: KW_SAMPLE_AD[lg] || KW_SAMPLE_AD.de, job: (cv.headline || "").trim() || fb[0], place: (cv.city || "").trim() || fb[1], layout: collectLetter().layout, accent: collectLetter().accent, font: collectLetter().font, edited: false });
   populateLetter(s); renderPreview(); renderLetterGallery(); schedule();
   status(cvEmpty ? "Beispiel-Lebenslauf und Beispiel-Anschreiben geladen." : "Beispiel-Anschreiben geladen (dein Lebenslauf bleibt unverändert).", "ok");
