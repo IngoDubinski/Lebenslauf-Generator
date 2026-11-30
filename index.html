@@ -618,7 +618,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
 
     <div class="box">
       <h3>Stelle</h3>
-      <label>Stelle / Position</label><input type="text" data-lt="job" placeholder="z. B. Buchhalter">
+      <label>Stelle / Position</label><input type="text" data-lt="job" placeholder="z. B. Ausbildung zum Kaufmann für Büromanagement">
       <div class="row2">
         <div><label>Kennzahl <small>(optional)</small></label><input type="text" data-lt="ref"></div>
         <div><label>Gefunden auf <small>(optional)</small></label><input type="text" data-lt="source" placeholder="z. B. Ausbildungsportal"></div>
@@ -1840,14 +1840,14 @@ const I18N_ROWS = [
   ["Titel (nach dem Namen)", "Title (after the name)", "Titulus (a név után)"], ["BA, MSc, MBA", "BA, MSc, MBA", "BA, MSc, MBA"],
   ["Vorname", "First name", "Keresztnév"], ["Nachname", "Last name", "Vezetéknév"],
   ["Berufsbezeichnung / angestrebte Stelle", "Job title / desired position", "Beosztás / megpályázott állás"],
-  ["z. B. Buchhalter", "e.g. Accountant", "pl. Könyvelő"],
+  ["z. B. Ausbildung zum Kaufmann für Büromanagement", "e.g. apprenticeship as an IT specialist", ""],
   ["Straße und Hausnummer", "Street and house number", "Utca és házszám"], ["PLZ", "Postcode", "Irányítószám"], ["Ort", "City", "Település"],
   ["Telefon", "Phone", "Telefon"], ["E-Mail", "Email", "E-mail"], ["Website / LinkedIn", "Website / LinkedIn", "Weboldal / LinkedIn"],
   ["Weitere Angaben", "Further details", "További adatok"], ["(freiwillig – leere Felder werden nicht angezeigt)", "(optional – empty fields are not shown)", "(nem kötelező – az üres mezők nem jelennek meg)"],
   ["Geburtsdatum", "Date of birth", "Születési dátum"], ["TT.MM.JJJJ", "DD.MM.YYYY", "NN.HH.ÉÉÉÉ"], ["Geburtsort", "Place of birth", "Születési hely"],
   ["Staatsbürgerschaft", "Nationality", "Állampolgárság"], ["z. B. deutsch", "e.g. German", ""], ["Familienstand", "Marital status", "Családi állapot"], ["ledig, verheiratet, ...", "single, married, ...", "egyedülálló, házas, ..."],
   ["Kurzprofil", "Profile", "Bemutatkozás"], ["(freiwillig)", "(optional)", "(nem kötelező)"], ["2–3 Sätze über dich", "2–3 sentences about you", "2–3 mondat rólad"],
-  ["z. B. Gewissenhafter Buchhalter mit 10 Jahren Erfahrung in ...", "e.g. Conscientious accountant with 10 years of experience in ...", "pl. Lelkiismeretes könyvelő 10 év tapasztalattal ..."],
+  ["z. B. Motivierte Schülerin mit Interesse an kaufmännischen Abläufen ...", "e.g. Motivated student interested in business and organisation ...", ""],
   ["Formulierungshilfe", "Phrase helper", "Megfogalmazási segéd"],
   ["Berufserfahrung", "Work experience", "Munkatapasztalat"],
   ["Die neueste Stelle zuerst. Datum als MM/JJJJ. „Bis“ leer lassen = bis heute.", "Most recent job first. Dates as MM/YYYY. Leave “To” empty = until today.", "A legújabb állás elöl. Dátum HH/ÉÉÉÉ formában. Az „Eddig” üresen = a mai napig."],
@@ -2079,7 +2079,7 @@ const EMPTY = {
 };
 const REPEATERS = {
   jobs: { label: "Position", fields: [
-    ["from", "Von", "MM/JJJJ"], ["to", "Bis", "leer = bis heute"], ["role", "Berufsbezeichnung", "z. B. Buchhalter"],
+    ["from", "Von", "MM/JJJJ"], ["to", "Bis", "leer = bis heute"], ["role", "Berufsbezeichnung", "z. B. Schulpraktikum im Büro"],
     ["company", "Firma", "z. B. Muster GmbH"], ["place", "Ort", "z. B. Dresden"], ["details", "Aufgaben (eine pro Zeile)", "", "textarea"] ] },
   edu: { label: "Ausbildung", fields: [
     ["from", "Von", "MM/JJJJ"], ["to", "Bis", "MM/JJJJ"], ["degree", "Abschluss / Ausbildung", "z. B. Realschulabschluss, Ausbildung"],
@@ -3057,13 +3057,13 @@ function peResolve(text) {
   for (const l of LAB) if (T === peNorm(l[0]) || T === peNorm(l[0]) + ":") return peGroup("acc_personal", l[1].map(peField));
   // Kontaktzeilen: bestehen nur aus Kontaktwerten, Trennzeichen und Beschriftungen
   const cf = ["street", "zip", "city", "phone", "email", "web", "birthDate", "birthPlace", "nationality", "marital"].filter(k => V(k) && T.indexOf(V(k)) >= 0);
-  // gleicher Wert bei Wohnort und Geburtsort (z. B. „Wien"): Geburtszeile → Geburtsort, sonst Wohnort
+  // gleicher Wert bei Wohnort und Geburtsort: Geburtszeile → Geburtsort, sonst Wohnort
   if (cf.indexOf("city") >= 0 && cf.indexOf("birthPlace") >= 0 && V("city") === V("birthPlace")) cf.splice(cf.indexOf(cf.indexOf("birthDate") >= 0 ? "city" : "birthPlace"), 1);
   if (cf.length) {
     let rem = T; cf.map(V).sort((a, b) => b.length - a.length).forEach(v => { rem = rem.split(v).join(" "); });
     LAB.map(l => peNorm(l[0])).sort((a, b) => b.length - a.length).forEach(l => { rem = rem.split(l).join(" "); });
     if (!rem.replace(/[\s,·•⌂☎✉↗:;|\/\-–]+/g, "")) {
-      // „1070 Wien" gehört zu PLZ und Ort – fehlt eines davon in der Zeile, bleibt es trotzdem im Formular erreichbar
+      // PLZ und Ort gehören zusammen – fehlt eines davon in der Zeile, bleibt es trotzdem im Formular erreichbar
       return peGroup("acc_personal", cf.map(peField));
     }
   }
