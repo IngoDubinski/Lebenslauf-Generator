@@ -411,7 +411,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
           <div><label>Nachname</label><input type="text" data-k="last" autocomplete="family-name"></div>
         </div>
         <label>Berufsbezeichnung / angestrebte Stelle</label>
-        <input type="text" data-k="headline" placeholder="z. B. Buchhalter">
+        <input type="text" data-k="headline" placeholder="z. B. Ausbildung zum Kaufmann für Büromanagement">
         <label>Straße und Hausnummer</label>
         <input type="text" data-k="street" autocomplete="street-address">
         <div class="row2 zip">
@@ -440,7 +440,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
       <summary>Kurzprofil <small>(freiwillig)</small></summary>
       <div class="inner">
         <label>2–3 Sätze über dich</label>
-        <textarea data-k="summary" rows="4" placeholder="z. B. Gewissenhafter Buchhalter mit 10 Jahren Erfahrung in ..."></textarea>
+        <textarea data-k="summary" rows="4" placeholder="z. B. Motivierte Schülerin mit Interesse an kaufmännischen Abläufen ..."></textarea>
         <details class="phr"><summary>Formulierungshilfe</summary><div class="phrbox" data-kind="summary"></div></details>
       </div>
     </details>
@@ -621,7 +621,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
       <label>Stelle / Position</label><input type="text" data-lt="job" placeholder="z. B. Buchhalter">
       <div class="row2">
         <div><label>Kennzahl <small>(optional)</small></label><input type="text" data-lt="ref"></div>
-        <div><label>Gefunden auf <small>(optional)</small></label><input type="text" data-lt="source" placeholder="z. B. IHK-Lehrstellenbörse"></div>
+        <div><label>Gefunden auf <small>(optional)</small></label><input type="text" data-lt="source" placeholder="z. B. Ausbildungsportal"></div>
       </div>
       <div class="row2">
         <div><label>Verfügbar ab</label><input type="text" data-lt="start" placeholder="z. B. ab sofort"></div>
@@ -707,7 +707,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
 </div>
 
 <script>
-// Beispiel-Lebensläufe (alle Daten sind erfunden): Matura, Lehre, Zivildienst, FH/TU, Sprachniveau nach GER
+// Beispiel-Lebensläufe für Ausbildungsbewerbungen in Deutschland.
 // Muster-Lebensläufe für Ausbildungsbewerbungen in Deutschland.
 window.SAMPLES = {
   dev: { label: "IHK · Kaufmann/-frau für Büromanagement", data: {
@@ -1577,7 +1577,7 @@ function letterBody(d, lt) { // Brieftext (ohne Anrede/Gruß) aus Lebenslauf-Dat
     const lj = jobs[0], role = (lj.role || "").replace(/^Schulpraktikum\s*[–-]?\s*/i, "").trim(), comp = (lj.company || "").trim();
     p2 = `Durch mein Praktikum${role ? " im Bereich " + role : ""}${comp ? " bei " + comp : ""} konnte ich erste Einblicke in den Berufsalltag gewinnen.`;
     const tk = String(lj.details || "").split("\n").map(lcStrip).filter(Boolean).slice(0, 2);
-    if (tk.length) p2 += " Dabei habe ich " + tk.join(" und ") + ".";
+    if (tk.length) p2 += " Zu meinen Einblicken gehörten: " + tk.join("; ") + ".";
   } else if (jobs.length) {
     const lj = jobs[0], cur = !(lj.to || "").trim(), role = (lj.role || lj.company || "").trim(), comp = lj.role ? (lj.company || "").trim() : "";
     p2 = (cur ? T.now : T.past)(role, comp);
