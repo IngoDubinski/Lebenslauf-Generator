@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lebenslauf-Ersteller</title>
-<meta name="description" content="Lebenslauf und Bewerbungsschreiben erstellen – alles bleibt auf deinem Gerät.">
+<title>Bewerbungsassistent – Lebenslauf & Ausbildung</title>
+<meta name="description" content="Lebenslauf und Anschreiben für Ausbildungsbewerbungen in Deutschland erstellen – alles bleibt auf deinem Gerät.">
 <meta name="theme-color" content="#1f4e79">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -305,7 +305,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
     <div class="brand" data-menu role="button" tabindex="0" title="Hauptmenü" aria-label="Hauptmenü">
       <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="42" height="42" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#ffffff"/><g transform="translate(31 21)"><path d="M4 0h36l16 16v66a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#1f4e79"/><path d="M40 0l16 16H44a4 4 0 0 1-4-4z" fill="#8fb4d6"/><circle cx="18" cy="28" r="7.5" fill="#fff"/><path d="M6 46c1-7.500 6-11 12-11s11 3.500 12 11z" fill="#fff"/><rect x="36" y="26" width="14" height="4" rx="2" fill="#8fb4d6"/><rect x="6" y="56" width="44" height="4" rx="2" fill="#8fb4d6"/><rect x="6" y="66" width="44" height="4" rx="2" fill="#8fb4d6"/><rect x="6" y="76" width="26" height="4" rx="2" fill="#f2a93b"/></g></svg></span>
       <div class="bt"><h1>Lebenslauf-Ersteller</h1>
-      <p>Lebenslauf in 3 Schritten · alles bleibt auf deinem Gerät</p></div>
+      <p>Bewerbungen für Ausbildungsstellen · alles bleibt auf deinem Gerät</p></div>
     </div>
     <nav class="stepper" id="stepper" aria-label="Schritte">
       <button type="button" data-menu class="tabmenu">☰ Hauptmenü</button>
@@ -2190,7 +2190,8 @@ function collect() {
 }
 function populate(d) {
   d = Object.assign({}, EMPTY, d || {});
-  $$("[data-k]").forEach(el => { const v = d[el.dataset.k]; if (el.type === "checkbox") el.checked = !!v; else el.value = v == null ? "" : v; });
+  d.city = "Dresden"; d.signPlace = "Dresden";
+  $("[data-k]").forEach(el => { const v = d[el.dataset.k]; if (el.type === "checkbox") el.checked = !!v; else el.value = v == null ? "" : v; });
   applySpell();
   Object.keys(REPEATERS).forEach(key => fillRepeater(key, d[key]));
   state.photoSrc = d.photoSrc || ""; state.photoCrop = d.photoCrop || null;
