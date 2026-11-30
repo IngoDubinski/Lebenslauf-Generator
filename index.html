@@ -1574,10 +1574,13 @@ function letterBody(d, lt) { // Brieftext (ohne Anrede/Gruß) aus Lebenslauf-Dat
   // Erfahrung
   let p2 = "";
   if (apprenticeship && jobs.length) {
-    const lj = jobs[0], role = (lj.role || "").replace(/^Schulpraktikum\s*[–-]?\s*/i, "").trim(), comp = (lj.company || "").trim();
-    p2 = `Durch mein Praktikum${role ? " im Bereich " + role : ""}${comp ? " bei " + comp : ""} konnte ich erste Einblicke in den Berufsalltag gewinnen.`;
+    const lj = jobs[0], rawRole = (lj.role || "").trim(), role = rawRole.replace(/^Schulpraktikum\s*[–-]?\s*/i, "").trim(), comp = (lj.company || "").trim();
+    const isInternship = /praktikum|praktikant|praxistag/i.test(rawRole);
+    p2 = isInternship
+      ? `Durch mein Praktikum${role ? " im Bereich " + role : ""}${comp ? " bei " + comp : ""} konnte ich erste Einblicke in den Berufsalltag gewinnen.`
+      : `Als ${role || "Mitarbeiter/in"}${comp ? " bei " + comp : ""} konnte ich bereits praktische Erfahrungen sammeln.`;
     const tk = String(lj.details || "").split("\n").map(lcStrip).filter(Boolean).slice(0, 2);
-    if (tk.length) p2 += " Zu meinen Einblicken gehörten: " + tk.join("; ") + ".";
+    if (tk.length) p2 += " Zu meinen bisherigen Erfahrungen gehörten: " + tk.join("; ") + ".";
   } else if (jobs.length) {
     const lj = jobs[0], cur = !(lj.to || "").trim(), role = (lj.role || lj.company || "").trim(), comp = lj.role ? (lj.company || "").trim() : "";
     p2 = (cur ? T.now : T.past)(role, comp);
