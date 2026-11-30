@@ -2656,7 +2656,13 @@ function loadLetterSample() {
   const cvEmpty = !(d.first || "").trim() && !(d.last || "").trim() && !d.jobs.some(e => e.role || e.company);
   if (cvEmpty) populate(Object.assign({}, window.SAMPLES[lg === "de" ? "dev" : "en"].data, { lang: lg }));
   const cv = collect(), fb = { de: ["Ausbildung im kaufmännischen Bereich", "Dresden"], en: ["IT apprenticeship", "Dresden"] }[lg] || ["Ausbildung", "Dresden"];
-  const s = Object.assign({}, LETTER_SAMPLES[lg] || LETTER_SAMPLES.de, { ad: KW_SAMPLE_AD[lg] || KW_SAMPLE_AD.de, job: (cv.headline || "").trim() || fb[0], place: (cv.city || "").trim() || fb[1], layout: collectLetter().layout, accent: collectLetter().accent, font: collectLetter().font, edited: false });
+  const isHandwerk = /handwerk|anlagenmechaniker|sanitär|heizung|elektroniker|mechatroniker|tischler|zimmerer|maler/i.test(cv.headline || "");
+  const s = Object.assign({}, LETTER_SAMPLES[lg] || LETTER_SAMPLES.de, {
+    ad: KW_SAMPLE_AD[lg] || KW_SAMPLE_AD.de, job: (cv.headline || "").trim() || fb[0], place: "Dresden",
+    strengths: lg === "de" && isHandwerk ? "handwerkliches Geschick, technisches Verständnis, Zuverlässigkeit und sorgfältige Arbeitsweise" : (LETTER_SAMPLES[lg] || LETTER_SAMPLES.de).strengths,
+    motivation: lg === "de" && isHandwerk ? "Ich arbeite gerne praktisch und möchte lernen, wie moderne Anlagen fachgerecht installiert, gewartet und repariert werden. Besonders reizt mich die Verbindung aus Technik, handwerklicher Arbeit und direktem Kundenkontakt." : (LETTER_SAMPLES[lg] || LETTER_SAMPLES.de).motivation,
+    layout: collectLetter().layout, accent: collectLetter().accent, font: collectLetter().font, edited: false
+  });
   populateLetter(s); renderPreview(); renderLetterGallery(); schedule();
   status(cvEmpty ? "Beispiel-Lebenslauf und Beispiel-Anschreiben geladen." : "Beispiel-Anschreiben geladen (dein Lebenslauf bleibt unverändert).", "ok");
 }
