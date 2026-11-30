@@ -457,7 +457,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
     <details class="acc" id="acc_edu">
       <summary>Ausbildung</summary>
       <div class="inner">
-        <p class="hint">Matura, Lehre, Berufsschule, FH, Universität, Zivildienst, WIFI/BFI-Kurse …</p>
+        <p class="hint">Hauptschulabschluss, Realschulabschluss, Oberschule, Berufsschule, Ausbildung, Praktika …</p>
         <div id="edu"></div>
         <button type="button" id="addEdu" class="add">+ Ausbildung hinzufügen</button>
       </div>
@@ -621,7 +621,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
       <label>Stelle / Position</label><input type="text" data-lt="job" placeholder="z. B. Buchhalter">
       <div class="row2">
         <div><label>Kennzahl <small>(optional)</small></label><input type="text" data-lt="ref"></div>
-        <div><label>Gefunden auf <small>(optional)</small></label><input type="text" data-lt="source" placeholder="z. B. karriere.at"></div>
+        <div><label>Gefunden auf <small>(optional)</small></label><input type="text" data-lt="source" placeholder="z. B. IHK-Lehrstellenbörse"></div>
       </div>
       <div class="row2">
         <div><label>Verfügbar ab</label><input type="text" data-lt="start" placeholder="z. B. ab sofort"></div>
@@ -760,15 +760,11 @@ const LANGS = {
   de: { personal: "Persönliche Daten", profile: "Kurzprofil", experience: "Berufserfahrung", education: "Ausbildung",
     skills: "Kenntnisse", languages: "Sprachen", it: "EDV / Fachkenntnisse", licence: "Führerschein", certs: "Zertifikate & Weiterbildung",
     interests: "Interessen", address: "Adresse", phone: "Telefon", email: "E-Mail", web: "Web", birth: "Geboren",
-    nationality: "Staatsbürgerschaft", marital: "Familienstand", today: "heute", on: "am", cv: "Lebenslauf", fileCv: "Lebenslauf", locale: "de-AT", htmlLang: "de" },
+    nationality: "Staatsbürgerschaft", marital: "Familienstand", today: "heute", on: "am", cv: "Lebenslauf", fileCv: "Lebenslauf", locale: "de-DE", htmlLang: "de" },
   en: { personal: "Personal details", profile: "Profile", experience: "Work experience", education: "Education",
     skills: "Skills", languages: "Languages", it: "IT & technical skills", licence: "Driving licence", certs: "Certificates & training",
     interests: "Interests", address: "Address", phone: "Phone", email: "Email", web: "Web", birth: "Born",
     nationality: "Nationality", marital: "Marital status", today: "present", on: "", cv: "Curriculum Vitae", fileCv: "CV", locale: "en-GB", htmlLang: "en" },
-  hu: { personal: "Személyes adatok", profile: "Bemutatkozás", experience: "Munkatapasztalat", education: "Tanulmányok",
-    skills: "Készségek", languages: "Nyelvek", it: "Informatikai és szakmai ismeretek", licence: "Jogosítvány", certs: "Tanúsítványok és képzések",
-    interests: "Érdeklődési kör", address: "Cím", phone: "Telefon", email: "E-mail", web: "Web", birth: "Született",
-    nationality: "Állampolgárság", marital: "Családi állapot", today: "jelenleg", on: "", cv: "Önéletrajz", fileCv: "Önéletrajz", locale: "hu-HU", htmlLang: "hu" }
 };
 const L = Object.assign({}, LANGS.de);
 let LANG = "de";
@@ -1729,7 +1725,7 @@ function buildLetterHtml(d, layoutIn, lt, forPrint, fit) {
 }
 
 /* ===================================================================
-   Oberflächensprache (Deutsch / English / Magyar)
+   Oberflächensprache (Deutsch / English)
    Schlüssel = deutscher Originaltext. Die Sprache folgt der Sprache des Lebenslaufs.
    =================================================================== */
 const I18N_ROWS = [
@@ -1858,13 +1854,13 @@ const I18N_ROWS = [
   ["Zertifikate & Weiterbildung", "Certificates & further training", "Tanúsítványok és továbbképzés"], ["(eine pro Zeile)", "(one per line)", "(soronként egy)"],
   ["Interessen", "Interests", "Érdeklődési kör"], ["z. B. Klettern, Lesen", "e.g. climbing, reading", "pl. hegymászás, olvasás"],
   ["Ort, Datum & Unterschrift", "Place, date & signature", "Hely, dátum és aláírás"], ["Ort, Datum und Unterschriftszeile am Ende anfügen", "Add place, date and signature line at the end", "Hely, dátum és aláírássor hozzáadása a végén"],
-  ["Datum", "Date", "Dátum"], ["Wien", "Vienna", "Bécs"], ["leer = heutiges Datum", "empty = today's date", "üres = mai dátum"],
+  ["Datum", "Date", "Dátum"], ["Dresden", "Dresden", "Dresden"], ["leer = heutiges Datum", "empty = today's date", "üres = mai dátum"],
   ["← Zurück", "← Back", "← Vissza"], ["Weiter: Fertig →", "Next: finish →", "Tovább: kész →"],
   ["Position", "Position", "Pozíció"], ["Von", "From", "Ettől"], ["Bis", "To", "Eddig"], ["MM/JJJJ", "MM/YYYY", "HH/ÉÉÉÉ"], ["leer = bis heute", "empty = until today", "üres = a mai napig"],
-  ["Berufsbezeichnung", "Job title", "Beosztás"], ["Firma", "Company", "Cég"], ["z. B. Muster GmbH", "e.g. Example Ltd", "pl. Minta Kft."], ["z. B. Wien", "e.g. Vienna", "pl. Bécs"],
+  ["Berufsbezeichnung", "Job title", "Beosztás"], ["Firma", "Company", "Cég"], ["z. B. Muster GmbH", "e.g. Example Ltd", "pl. Minta Kft."], ["z. B. Dresden", "e.g. Dresden", "pl. Dresden"],
   ["Aufgaben (eine pro Zeile)", "Duties (one per line)", "Feladatok (soronként egy)"],
-  ["Abschluss / Ausbildung", "Qualification / education", "Végzettség / képzés"], ["z. B. Matura, Lehre, Bachelor", "e.g. school-leaving exam, apprenticeship, bachelor", "pl. érettségi, tanonc, BSc"],
-  ["Schule / Hochschule", "School / university", "Iskola / egyetem"], ["z. B. HAK Graz", "e.g. HAK Graz", "pl. HAK Graz"], ["z. B. Graz", "e.g. Graz", "pl. Graz"],
+  ["Abschluss / Ausbildung", "Qualification / education", "Végzettség / képzés"], ["z. B. Realschulabschluss, Ausbildung", "e.g. school-leaving certificate, apprenticeship", ""],
+  ["Schule / Hochschule", "School / university", "Iskola / egyetem"], ["z. B. Oberschule Dresden", "e.g. secondary school", ""], ["z. B. Dresden", "e.g. Dresden", ""],
   ["Details (eine pro Zeile)", "Details (one per line)", "Részletek (soronként egy)"],
   ["Nach oben", "Move up", "Fel"], ["Nach unten", "Move down", "Le"], ["Entfernen", "Remove", "Eltávolítás"],
   // Schritt 3
@@ -2101,12 +2097,13 @@ const state = { signature: "", signatureLight: "", photo: "", photoSrc: "", phot
 let curDoc = "cv";
 const docLayout = () => curDoc === "letter" ? sanitizeLayout(Object.assign({}, state.layout, { page: "white", columns: "single", header: "plain", structure: "normal" })) : state.layout;
 function collectLetter() {
-  const o = {}; $$("[data-lt]").forEach(el => { o[el.dataset.lt] = el.value; });
+  const o = {}; $("[data-lt]").forEach(el => { o[el.dataset.lt] = el.value; });
+  o.place = "Dresden";
   o.edited = $("#ltBody").dataset.edited === "1"; return o;
 }
 function populateLetter(l) {
   l = l || {};
-  $$("[data-lt]").forEach(el => { const v = l[el.dataset.lt]; el.value = v == null ? (el.tagName === "SELECT" && el.options[0] ? el.options[0].value : "") : v; });
+  $("[data-lt]").forEach(el => { const v = el.dataset.lt === "place" ? "Dresden" : l[el.dataset.lt]; el.value = v == null ? (el.tagName === "SELECT" && el.options[0] ? el.options[0].value : "") : v; });
   $("#ltBody").dataset.edited = l.edited ? "1" : "";
 }
 function renderLetterGallery() {
@@ -2933,7 +2930,7 @@ function saveCvs() {
   if (!ok) status("Speicher voll – bitte nicht benötigte Lebensläufe löschen oder Daten als Datei sichern.", "err");
   return ok;
 }
-const LANG_NAMES = { de: "Deutsch", en: "English", hu: "Magyar" };
+const LANG_NAMES = { de: "Deutsch", en: "English" };
 function renderCvList() {
   const box = $("#cvList"); if (!box) return;
   box.innerHTML = cvs.list.map(c => {
