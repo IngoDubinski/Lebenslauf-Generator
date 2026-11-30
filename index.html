@@ -1490,13 +1490,13 @@ function fileBase(d) {
    =================================================================== */
 const LETTER = {
   de: {
-    subject: j => "Bewerbung als " + j, ref: r => " (Kennzahl: " + r + ")", attach: "Anlagen:", file: "Bewerbung", attn: "z. Hd. ",
+    subject: (j, a) => a ? "Bewerbung um einen Ausbildungsplatz als " + j : "Bewerbung als " + j, ref: r => " (Kennzahl: " + r + ")", attach: "Anlagen:", file: "Bewerbung", attn: "z. Hd. ",
     greet: { none: "Sehr geehrte Damen und Herren,", f: n => "Sehr geehrte Frau " + n + ",", m: n => "Sehr geehrter Herr " + n + ",", x: n => "Guten Tag " + n + "," },
     close: { formal: "Mit freundlichen Grüßen", modern: "Mit freundlichen Grüßen" },
     co: "Ihrem Unternehmen",
-    intro: (o) => o.modern
-      ? `die Position als ${o.job} bei ${o.coDat} hat mich sofort angesprochen${o.source ? " – ich bin auf " + o.source + " darauf aufmerksam geworden" : ""}. Deshalb bewerbe ich mich bei Ihnen.`
-      : (o.source ? `mit großem Interesse habe ich Ihre Stellenausschreibung für die Position als ${o.job} auf ${o.source} gelesen. Hiermit bewerbe ich mich bei ${o.coDat}.` : `hiermit bewerbe ich mich bei ${o.coDat} um die Position als ${o.job}.`),
+    intro: (o) => o.apprenticeship
+      ? (o.source ? `mit großem Interesse habe ich Ihre Anzeige für einen Ausbildungsplatz als ${o.job} auf ${o.source} gelesen. Hiermit bewerbe ich mich bei Ihnen.` : `hiermit bewerbe ich mich bei ${o.coDat} um einen Ausbildungsplatz als ${o.job}.`)
+      : (o.modern ? `die Position als ${o.job} bei ${o.coDat} hat mich sofort angesprochen${o.source ? " – ich bin auf " + o.source + " darauf aufmerksam geworden" : ""}. Deshalb bewerbe ich mich bei Ihnen.` : (o.source ? `mit großem Interesse habe ich Ihre Stellenausschreibung für die Position als ${o.job} auf ${o.source} gelesen. Hiermit bewerbe ich mich bei ${o.coDat}.` : `hiermit bewerbe ich mich bei ${o.coDat} um die Position als ${o.job}.`)),
     now: (r, c) => `Derzeit bin ich als ${r}${c ? " bei " + c : ""} tätig`, past: (r, c) => `Zuletzt war ich als ${r}${c ? " bei " + c : ""} tätig`,
     years: n => ` und bringe insgesamt ${n} Jahre Berufserfahrung mit.`, dot: ".",
     tasks: l => ` Zu meinen Aufgaben zählten: ${l.join("; ")}.`,
@@ -1514,13 +1514,13 @@ const LETTER = {
     }
   },
   en: {
-    subject: j => "Application for the position of " + j, ref: r => " (ref. " + r + ")", attach: "Enclosures:", file: "Application", attn: "Attn: ",
+    subject: (j, a) => a ? "Application for an apprenticeship as " + j : "Application for the position of " + j, ref: r => " (ref. " + r + ")", attach: "Enclosures:", file: "Application", attn: "Attn: ",
     greet: { none: "Dear Sir or Madam,", f: n => "Dear Ms " + n + ",", m: n => "Dear Mr " + n + ",", x: n => "Dear " + n + "," },
     close: { formal: "Yours sincerely,", modern: "Kind regards," }, closeNone: { formal: "Yours faithfully,", modern: "Kind regards," },
     co: "your company",
-    intro: (o) => o.modern
-      ? `The ${o.job} position at ${o.coDat} caught my attention straight away${o.source ? " – I came across it on " + o.source : ""}. I would therefore like to apply.`
-      : (o.source ? `I read your advertisement for the position of ${o.job} on ${o.source} with great interest and would like to apply to ${o.coDat}.` : `I am writing to apply for the position of ${o.job} at ${o.coDat}.`),
+    intro: (o) => o.apprenticeship
+      ? (o.source ? `I read your apprenticeship advertisement for ${o.job} on ${o.source} with great interest and would like to apply.` : `I am writing to apply for an apprenticeship as ${o.job} at ${o.coDat}.`)
+      : (o.modern ? `The ${o.job} position at ${o.coDat} caught my attention straight away${o.source ? " – I came across it on " + o.source : ""}. I would therefore like to apply.` : (o.source ? `I read your advertisement for the position of ${o.job} on ${o.source} with great interest and would like to apply to ${o.coDat}.` : `I am writing to apply for the position of ${o.job} at ${o.coDat}.`)),
     now: (r, c) => `I currently work as ${r}${c ? " at " + c : ""}`, past: (r, c) => `Most recently I worked as ${r}${c ? " at " + c : ""}`,
     years: n => ` and bring ${n} years of professional experience.`, dot: ".",
     tasks: l => ` Highlights of this role: ${l.join("; ")}.`,
@@ -1565,14 +1565,20 @@ const lcStrip = s => String(s || "").trim().replace(/[.;,!\s]+$/, "");
 function letterBody(d, lt) { // Brieftext (ohne Anrede/Gruß) aus Lebenslauf-Daten + Angaben
   const lang = LETTER[d.lang] ? d.lang : "de", modern = lt.tone === "modern", T = modern ? Object.assign({}, LETTER[lang], LETTER[lang].mod) : LETTER[lang];
   const job = (lt.job || "").trim() || (d.headline || "").trim() || "…", company = (lt.company || "").trim();
+  const apprenticeship = /ausbildung|ausbildungsplatz|lehrstelle|apprenticeship/i.test(job);
   const coDat = lang === "hu" ? (company ? `a(z) ${company} cégnél` : T.co) : (company || T.co);
   const source = (lt.source || "").trim();
   const jobs = (d.jobs || []).filter(e => e && (e.role || e.company)), edu = (d.edu || []).filter(e => e && (e.degree || e.school));
   const out = [];
-  out.push(T.intro({ job, coDat, source, modern }));
+  out.push(T.intro({ job, coDat, source, modern, apprenticeship }));
   // Erfahrung
   let p2 = "";
-  if (jobs.length) {
+  if (apprenticeship && jobs.length) {
+    const lj = jobs[0], role = (lj.role || "").replace(/^Schulpraktikum\s*[–-]?\s*/i, "").trim(), comp = (lj.company || "").trim();
+    p2 = `Durch mein Praktikum${role ? " im Bereich " + role : ""}${comp ? " bei " + comp : ""} konnte ich erste Einblicke in den Berufsalltag gewinnen.`;
+    const tk = String(lj.details || "").split("\n").map(lcStrip).filter(Boolean).slice(0, 2);
+    if (tk.length) p2 += " Dabei habe ich " + tk.join(" und ") + ".";
+  } else if (jobs.length) {
     const lj = jobs[0], cur = !(lj.to || "").trim(), role = (lj.role || lj.company || "").trim(), comp = lj.role ? (lj.company || "").trim() : "";
     p2 = (cur ? T.now : T.past)(role, comp);
     const ys = jobs.map(e => parseInt(((e.from || "").match(/(\d{4})/) || [])[1], 10)).filter(Boolean), yrs = ys.length ? new Date().getFullYear() - Math.min.apply(null, ys) : 0;
@@ -1580,6 +1586,10 @@ function letterBody(d, lt) { // Brieftext (ohne Anrede/Gruß) aus Lebenslauf-Dat
     const tk = String(lj.details || "").split("\n").map(lcStrip).filter(Boolean).slice(0, 2);
     if (tk.length) p2 += T.tasks(tk);
   } else if (edu.length) { const e = edu[0]; p2 = T.edu((e.degree || "").trim() || (e.school || "").trim(), e.degree ? (e.school || "").trim() : ""); }
+  if (apprenticeship && edu.length) {
+    const e = edu[0], qualification = String(e.details || "").split("\n").find(x => /abschluss/i.test(x));
+    p2 += (p2 ? " " : "") + `Zurzeit besuche ich ${e.school || "die Schule"}${qualification ? ". " + qualification.replace(/^Voraussichtlicher Abschluss:\s*/i, "Mein voraussichtlicher Abschluss ist ") : ""}.`;
+  }
   // „Thema: Niveau" (z. B. „MS Office: gute Kenntnisse") → das Thema; „Thema: A, B, C" → die genannten Punkte
   const LEVEL = /(grund|gut|sehr|kenntnis|fortgeschritten|experte|expert|basis|anfänger|profi|erfahren|sicher|advanced|basic|good|fluent|proficient|intermediate|beginner|excellent|jó|kiváló|alap|haladó|közép|^[abc][12]\b|\d+\s*%|\d\s*\/\s*\d)/i;
   const its = []; String(d.it || "").split("\n").map(s => s.trim()).filter(Boolean).forEach(l => {
@@ -1679,7 +1689,7 @@ function buildLetterHtml(d, layoutIn, lt, forPrint, fit) {
   const recipient = rec.length ? P(base(fs, "#222222", "margin:0 0 22pt 0;"), rec.map(esc).join("<br>")) : "";
   const dateLine = P(base(fs, "#222222", "margin:0 0 22pt 0;text-align:right;"), esc(X.signLine));
   const job = (lt.job || "").trim() || (d.headline || "").trim();
-  const subj = P(base(fs + 0.5, "#111111", "font-weight:bold;margin:0 0 16pt 0;"), esc(T.subject(job || "…") + ((lt.ref || "").trim() ? T.ref(lt.ref.trim()) : "")));
+  const subj = P(base(fs + 0.5, "#111111", "font-weight:bold;margin:0 0 16pt 0;"), esc(T.subject(job || "…", /ausbildung|ausbildungsplatz|lehrstelle|apprenticeship/i.test(job || "")) + ((lt.ref || "").trim() ? T.ref(lt.ref.trim()) : "")));
   const full = [d.first, d.last].map(s => (s || "").trim()).filter(Boolean).join(" ");
   const gn = (lt.gender || "none");
   const toks = contact.replace(/^(frau|herr|ms|mr|mrs)\.?\s+/i, "").split(/\s+/).filter(Boolean), sur = toks.pop() || "";
@@ -2070,10 +2080,10 @@ const EMPTY = {
 const REPEATERS = {
   jobs: { label: "Position", fields: [
     ["from", "Von", "MM/JJJJ"], ["to", "Bis", "leer = bis heute"], ["role", "Berufsbezeichnung", "z. B. Buchhalter"],
-    ["company", "Firma", "z. B. Muster GmbH"], ["place", "Ort", "z. B. Wien"], ["details", "Aufgaben (eine pro Zeile)", "", "textarea"] ] },
+    ["company", "Firma", "z. B. Muster GmbH"], ["place", "Ort", "z. B. Dresden"], ["details", "Aufgaben (eine pro Zeile)", "", "textarea"] ] },
   edu: { label: "Ausbildung", fields: [
-    ["from", "Von", "MM/JJJJ"], ["to", "Bis", "MM/JJJJ"], ["degree", "Abschluss / Ausbildung", "z. B. Matura, Lehre, Bachelor"],
-    ["school", "Schule / Hochschule", "z. B. HAK Graz"], ["place", "Ort", "z. B. Graz"], ["details", "Details (eine pro Zeile)", "", "textarea"] ] }
+    ["from", "Von", "MM/JJJJ"], ["to", "Bis", "MM/JJJJ"], ["degree", "Abschluss / Ausbildung", "z. B. Realschulabschluss, Ausbildung"],
+    ["school", "Schule", "z. B. Oberschule Dresden"], ["place", "Ort", "z. B. Dresden"], ["details", "Details (eine pro Zeile)", "", "textarea"] ] }
 };
 const QUICK_SEG = {
   photoShape: [["rect", "Rechteck"], ["round", "Rund"]],
