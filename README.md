@@ -48,3 +48,7 @@ Die Anschreiben werden regelbasiert aus den eingegebenen Angaben erstellt, nicht
 ## Lizenz
 
 MIT License.
+
+---
+
+Technische Ausgangsbasis: [Lebenslauf-Ersteller von Brickey8171](https://github.com/Brickey8171/Lebenslauf), MIT-lizenziert und für deutsche Ausbildungsbewerbungen angepasst.
