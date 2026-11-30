@@ -2110,13 +2110,13 @@ const state = { signature: "", signatureLight: "", photo: "", photoSrc: "", phot
 let curDoc = "cv";
 const docLayout = () => curDoc === "letter" ? sanitizeLayout(Object.assign({}, state.layout, { page: "white", columns: "single", header: "plain", structure: "normal" })) : state.layout;
 function collectLetter() {
-  const o = {}; $("[data-lt]").forEach(el => { o[el.dataset.lt] = el.value; });
+  const o = {}; $$("[data-lt]").forEach(el => { o[el.dataset.lt] = el.value; });
   o.place = "Dresden";
   o.edited = $("#ltBody").dataset.edited === "1"; return o;
 }
 function populateLetter(l) {
   l = l || {};
-  $("[data-lt]").forEach(el => { const v = el.dataset.lt === "place" ? "Dresden" : l[el.dataset.lt]; el.value = v == null ? (el.tagName === "SELECT" && el.options[0] ? el.options[0].value : "") : v; });
+  $$("[data-lt]").forEach(el => { const v = el.dataset.lt === "place" ? "Dresden" : l[el.dataset.lt]; el.value = v == null ? (el.tagName === "SELECT" && el.options[0] ? el.options[0].value : "") : v; });
   $("#ltBody").dataset.edited = l.edited ? "1" : "";
 }
 function renderLetterGallery() {
@@ -2194,7 +2194,7 @@ function collect() {
 function populate(d) {
   d = Object.assign({}, EMPTY, d || {});
   d.city = "Dresden"; d.signPlace = "Dresden";
-  $("[data-k]").forEach(el => { const v = d[el.dataset.k]; if (el.type === "checkbox") el.checked = !!v; else el.value = v == null ? "" : v; });
+  $$("[data-k]").forEach(el => { const v = d[el.dataset.k]; if (el.type === "checkbox") el.checked = !!v; else el.value = v == null ? "" : v; });
   applySpell();
   Object.keys(REPEATERS).forEach(key => fillRepeater(key, d[key]));
   state.photoSrc = d.photoSrc || ""; state.photoCrop = d.photoCrop || null;
