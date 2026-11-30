@@ -1,7 +1,7 @@
 {
-  "name": "Lebenslauf-Ersteller",
-  "short_name": "Lebenslauf",
-  "description": "Lebenslauf und Bewerbungsschreiben erstellen – alles bleibt auf deinem Gerät.",
+  "name": "Bewerbungsassistent Dresden",
+  "short_name": "Bewerbung",
+  "description": "Lebensläufe und Anschreiben für Ausbildungsbewerbungen in Deutschland erstellen. Alles bleibt auf deinem Gerät.",
   "lang": "de",
   "id": "./",
   "start_url": "./",
