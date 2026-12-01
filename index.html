@@ -3170,7 +3170,7 @@ function buildWordDocument(lines, accent) {
       "</w:tr>"
     ], [3400, filled, empty, 3980]);
   };
-  const dateRx = /^((?:\d{1,2}\/)?\d{4}\s*[–—-]\s*(?:(?:\d{1,2}\/)?\d{4}|heute|present))\s{2,}(.+)$/i;
+  const dateRx = /^((?:\d{1,2}\/)?\d{4}\s*[–—-]\s*(?:(?:\d{1,2}\/)?\d{4}|heute|present))(?:\s{2,}|\t+)(.+)$/i;
   const out = [banner, wordP("", { after: 60 })];
   let inEntry = false, entryState = 0, skipSkillText = false;
   const skillPairs = raw => String(raw || "").split(/\r?\n/).map(clean).filter(Boolean).map(line => {
@@ -3184,7 +3184,8 @@ function buildWordDocument(lines, accent) {
     pairs.forEach(pair => out.push(skillRow(pair[0], pair[1] || " ")));
   };
   for (let i = 0; i < rest.length; i++) {
-    const line = clean(rest[i]);
+    const rawLine = String(rest[i] || "").trim();
+    const line = clean(rawLine);
     if (!line) continue;
     if (isHeading(line)) {
       const isSkills = /KENNTNISSE|SKILLS|COMPETENC/i.test(line);
@@ -3200,7 +3201,7 @@ function buildWordDocument(lines, accent) {
       continue;
     }
     if (skipSkillText) continue;
-    const dm = line.match(dateRx);
+    const dm = rawLine.match(dateRx);
     if (dm) {
       inEntry = true; entryState = 1;
       out.push(dateRow(dm[1], dm[2]));
