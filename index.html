@@ -2664,8 +2664,8 @@ function showStep(n) {
   bd.screenStep = String(n);
   if (n !== 6) state.prev = n;
   const b4 = $("#back4"); if (b4) b4.dataset.go = String(state.prev || 1);
-  $(".step").forEach(s => s.classList.toggle("active", s.id === "step" + n));
-  $("#stepper button").forEach(b => b.classList.toggle("on", Number(b.dataset.go) === n));
+  $$(".step").forEach(s => s.classList.toggle("active", s.id === "step" + n));
+  $$("#stepper button").forEach(b => b.classList.toggle("on", Number(b.dataset.go) === n));
   const cc = $("#curCv"); if (cc) cc.hidden = n === 6;
   if (n === 1) renderGallery();
   if (n === 6) renderCvList();
