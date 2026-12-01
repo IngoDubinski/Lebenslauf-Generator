@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bewerbungsassistent – Lebenslauf & Ausbildung</title>
+<title>Lebenslauf-Generator</title>
 <meta name="description" content="Lebenslauf und Anschreiben für Ausbildungsbewerbungen in Deutschland erstellen – alles bleibt auf deinem Gerät.">
 <meta name="theme-color" content="#1f4e79">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Lebenslauf">
+<meta name="apple-mobile-web-app-title" content="Lebenslauf-Generator">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCI+CiAgPHJlY3Qgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyOCIgZmlsbD0iIzFmNGU3OSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwIDIwKSI+CiAgICA8cGF0aCBkPSJNNCAwaDM4bDE2IDE2djY4YTQgNCAwIDAgMS00IDRINGE0IDQgMCAwIDEtNC00VjRhNCA0IDAgMCAxIDQtNHoiIGZpbGw9IiNmZmYiLz4KICAgIDxwYXRoIGQ9Ik00MiAwbDE2IDE2SDQ2YTQgNCAwIDAgMS00LTR6IiBmaWxsPSIjYjlkM2VhIi8+CiAgICA8Y2lyY2xlIGN4PSIxOSIgY3k9IjI3IiByPSI4IiBmaWxsPSIjMWY0ZTc5Ii8+CiAgICA8cGF0aCBkPSJNNiA0N2MxLTggNi0xMiAxMy0xMnMxMiA0IDEzIDEyeiIgZmlsbD0iIzFmNGU3OSIvPgogICAgPHJlY3QgeD0iMzgiIHk9IjI2IiB3aWR0aD0iMTQiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiNiOWQzZWEiLz4KICAgIDxyZWN0IHg9IjYiIHk9IjU2IiB3aWR0aD0iNDYiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiNiOWQzZWEiLz4KICAgIDxyZWN0IHg9IjYiIHk9IjY2IiB3aWR0aD0iNDYiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiNiOWQzZWEiLz4KICAgIDxyZWN0IHg9IjYiIHk9Ijc2IiB3aWR0aD0iMjgiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiNmMmE5M2IiLz4KICA8L2c+Cjwvc3ZnPg==">
 <style>
@@ -304,7 +304,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
   <div class="top-in">
     <div class="brand" data-menu role="button" tabindex="0" title="Hauptmenü" aria-label="Hauptmenü">
       <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="42" height="42" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#ffffff"/><g transform="translate(31 21)"><path d="M4 0h36l16 16v66a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#1f4e79"/><path d="M40 0l16 16H44a4 4 0 0 1-4-4z" fill="#8fb4d6"/><circle cx="18" cy="28" r="7.5" fill="#fff"/><path d="M6 46c1-7.500 6-11 12-11s11 3.500 12 11z" fill="#fff"/><rect x="36" y="26" width="14" height="4" rx="2" fill="#8fb4d6"/><rect x="6" y="56" width="44" height="4" rx="2" fill="#8fb4d6"/><rect x="6" y="66" width="44" height="4" rx="2" fill="#8fb4d6"/><rect x="6" y="76" width="26" height="4" rx="2" fill="#f2a93b"/></g></svg></span>
-      <div class="bt"><h1>Lebenslauf-Ersteller</h1>
+      <div class="bt"><h1>Lebenslauf-Generator</h1>
       <p>Bewerbungen für Ausbildungsstellen · alles bleibt auf deinem Gerät</p></div>
     </div>
     <nav class="stepper" id="stepper" aria-label="Schritte">
@@ -794,7 +794,7 @@ window.SAMPLES = {
 (() => {
 "use strict";
 /* ===================================================================
-   Lebenslauf-Ersteller – Layout-Engine (Vorschau und PDF als HTML)
+   Lebenslauf-Generator – Layout-Engine (Vorschau und PDF als HTML)
    =================================================================== */
 const LANGS = {
   de: { personal: "Persönliche Daten", profile: "Kurzprofil", experience: "Praktische Erfahrungen", education: "Schulbildung", vocational: "Berufsausbildung",
@@ -1805,7 +1805,7 @@ const I18N_ROWS = [
   ["Schließen", "Close", "Bezárás"],
   ["Text bearbeiten", "Edit text", "Szöveg szerkesztése"],
   // Kopf
-  ["Lebenslauf-Ersteller", "CV Maker", "Önéletrajz-készítő"],
+  ["Lebenslauf-Generator", "CV Generator", "Önéletrajz-készítő"],
   ["Lebenslauf in 3 Schritten · alles bleibt auf deinem Gerät", "CV in 3 steps · everything stays on your device", "Önéletrajz 3 lépésben · minden az eszközödön marad"],
   ["Schritte", "Steps", "Lépések"],
   ["Vorlage", "Template", "Sablon"],
@@ -2119,7 +2119,7 @@ function setUiLang(lang) {
   if (lang !== "en") lang = "de";
   if (lang === uiLang) return false;
   uiLang = lang; document.documentElement.lang = lang;
-  trBusy = true; try { trElement(document.body); document.title = t("Lebenslauf-Ersteller"); } finally { trBusy = false; trObserver.takeRecords(); }
+  trBusy = true; try { trElement(document.body); document.title = t("Lebenslauf-Generator"); } finally { trBusy = false; trObserver.takeRecords(); }
   return true;
 }
 
