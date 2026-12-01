@@ -223,7 +223,7 @@ label.check small { color: var(--muted); font-size: 12px; }
 @media (max-width: 600px) { .homecards { grid-template-columns: 1fr; } }
 body:not([data-mode="home"]) #home { display: none; }
 body[data-mode="home"] .app, body[data-mode="home"] .stepper { display: none; }
-body[data-mode="letter"] .stepper [data-go="1"], body[data-mode="letter"] .stepper [data-go="2"], body[data-mode="letter"] .stepper [data-go="3"] { display: none; }
+body[data-mode="letter"] .stepper [data-go="1"], body[data-mode="letter"] .stepper [data-go="2"], body[data-mode="letter"] .stepper [data-go="3"], body[data-mode="letter"] .stepper [data-go="4"] { display: none; }
 .stepper button.tabmenu { padding: 7px 14px; }
 body:not([data-mode="cv"]) .brand p { display: none; }
 .homecv .link { color: var(--ui); }
@@ -311,8 +311,9 @@ body:not([data-mode="cv"]) .brand p { display: none; }
       <button type="button" data-menu class="tabmenu">☰ Hauptmenü</button>
       <button type="button" data-go="1" class="on"><span>1</span> Vorlage</button>
       <button type="button" data-go="2"><span>2</span> Daten</button>
-      <button type="button" data-go="3"><span>3</span> Fertig</button>
-      <button type="button" data-go="4" class="tab4" title="Lebensläufe &amp; Sprache" aria-label="Lebensläufe &amp; Sprache">⚙</button>
+      <button type="button" data-go="3"><span>3</span> Vorschau</button>
+      <button type="button" data-go="4"><span>4</span> Formate</button>
+      <button type="button" data-go="6" class="tab4" title="Lebensläufe &amp; Sprache" aria-label="Lebensläufe &amp; Sprache">⚙</button>
     </nav>
   </div>
 </header>
@@ -324,19 +325,19 @@ body:not([data-mode="cv"]) .brand p { display: none; }
     <button type="button" class="homecard" data-open="cv"><span class="hic">📄</span><b>Lebenslauf</b><span class="hd">Vorlage wählen, Daten eingeben und als PDF speichern</span></button>
     <button type="button" class="homecard" data-open="letter"><span class="hic">✉</span><b>Bewerbungsschreiben</b><span class="hd">Ein Anschreiben passend zu deinem Lebenslauf erzeugen</span></button>
   </div>
-  <p class="homecv">Aktueller Lebenslauf: <b id="homeCvName" class="cvn"></b> <button type="button" class="link" data-go="4">Verwalten</button></p>
+  <p class="homecv">Aktueller Lebenslauf: <b id="homeCvName" class="cvn"></b> <button type="button" class="link" data-go="6">Verwalten</button></p>
   <p class="homeinst" id="installRow" hidden><button type="button" class="link" id="installBtn">📲 Als App installieren</button></p>
   <p class="homeinst" id="iosHint" hidden>📲 Auf dem iPhone/iPad: Teilen-Symbol antippen → „Zum Home-Bildschirm“. Dann startet die App wie eine normale App – auch offline.</p>
 </section>
 
 <div class="app">
 <main id="panel">
-  <div class="curcv" id="curCv"><span>Aktueller Lebenslauf:</span> <b id="curCvName" class="cvn"></b> <button type="button" class="link" data-go="4">Wechseln</button></div>
+  <div class="curcv" id="curCv"><span>Aktueller Lebenslauf:</span> <b id="curCvName" class="cvn"></b> <button type="button" class="link" data-go="6">Wechseln</button></div>
 
   <!-- ============ SCHRITT 1 ============ -->
   <section class="step active" id="step1">
     <h2>Vorlage wählen</h2>
-    <p class="lead">Klicke auf eine Vorlage. Die Vorschau rechts zeigt die Vorlage mit Beispieldaten. In Schritt 2 siehst du dann deine eigenen Daten.</p>
+    <p class="lead">Wähle ein Layout aus. Die Karten zeigen eine Beispielansicht. Deine persönlichen Daten trägst du im nächsten Schritt ein; die fertige Vorschau folgt danach.</p>
 
     <div class="chips" id="chips"></div>
     <div id="gallery" class="gallery"></div>
@@ -381,7 +382,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
   <section class="step" id="step2">
     <h2>Deine Daten</h2>
     <div class="box info">
-      <p>Das Formular ist leer – trage deine Angaben ein, die Vorschau rechts aktualisiert sich sofort. Zum Ausprobieren kannst du ein Beispiel laden.</p>
+      <p>Trage deine Angaben ein oder lade zum Ausprobieren ein Beispiel. Im nächsten Schritt prüfst du den fertigen Lebenslauf in Ruhe.</p>
       <div class="inline">
         <select id="sampleSelect" aria-label="Beispiel auswählen"></select>
         <button type="button" id="loadSample">Beispiel laden</button>
@@ -499,37 +500,60 @@ body:not([data-mode="cv"]) .brand p { display: none; }
       </div>
     </details>
 
-    <div class="nav"><button type="button" data-go="1">← Zurück</button><button type="button" class="primary" data-go="3">Weiter: Fertig →</button></div>
+    <div class="nav"><button type="button" data-go="1">← Zurück zur Vorlage</button><button type="button" class="primary" data-go="3">Weiter: Vorschau →</button></div>
   </section>
 
-  <!-- ============ SCHRITT 3 ============ -->
+  <!-- ============ SCHRITT 3: VORSCHAU ============ -->
   <section class="step" id="step3">
-    <h2>Fertig – jetzt speichern</h2>
+    <h2>Vorschau prüfen</h2>
+    <p class="lead">Prüfe Aufbau, Vollständigkeit und Seitenzahl. Über „Zurück“ kannst du deine Angaben oder die Vorlage noch ändern.</p>
     <div id="checks" class="checks"></div>
+    <div class="nav">
+      <button type="button" data-go="2">← Zurück zu den Daten</button>
+      <button type="button" class="primary" data-go="4">Weiter: Dateiformat auswählen →</button>
+    </div>
+  </section>
 
-    <label class="check"><input type="checkbox" class="onePage"> Alles auf einer Seite <small>(verkleinert automatisch)</small></label>
-    <div class="bigbtns">
-      <button type="button" class="btnPdf primary big"><b>Als PDF speichern</b><span>Öffnet den Druckdialog des Browsers</span></button>
-      <button type="button" class="btnPdfDirect big"><b>PDF direkt herunterladen</b><span>Ohne Druckdialog · funktioniert überall, auch am Handy · Text durchsuchbar</span></button>
-      <button type="button" class="btnEditExport" data-format="docx">Word (.docx)</button><button type="button" class="btnEditExport" data-format="odt">OpenDocument (.odt)</button>
-      <button type="button" class="btnEditExport" data-format="docx">Word (.docx)</button><button type="button" class="btnEditExport" data-format="odt">OpenDocument (.odt)</button>
+  <!-- ============ SCHRITT 4: DATEIFORMAT ============ -->
+  <section class="step" id="step4">
+    <h2>Dateiformat auswählen</h2>
+    <p class="lead">Der Lebenslauf ist vorbereitet. Wähle jetzt, wie du ihn speichern möchtest.</p>
+
+    <div class="format-grid">
+      <button type="button" class="btnPdf primary format-card">
+        <b>PDF – Druckdialog</b>
+        <span>Öffnet die Druckansicht. Dort „Als PDF speichern“ wählen.</span>
+      </button>
+      <button type="button" class="btnPdfDirect format-card">
+        <b>PDF – direkt herunterladen</b>
+        <span>Erstellt eine durchsuchbare PDF-Datei ohne Druckdialog.</span>
+      </button>
+      <button type="button" class="btnEditExport format-card" data-format="docx">
+        <b>Word (.docx)</b>
+        <span>Bearbeitbare Textfassung für Microsoft Word und LibreOffice.</span>
+      </button>
+      <button type="button" class="btnEditExport format-card" data-format="odt">
+        <b>OpenDocument (.odt)</b>
+        <span>Bearbeitbare Textfassung für LibreOffice und andere Office-Programme.</span>
+      </button>
     </div>
 
     <details class="more">
-      <summary>So klappt das PDF-Speichern</summary>
+      <summary>Hinweise zum PDF-Speichern</summary>
       <div class="inner">
         <ol>
-          <li data-rich="pdf1">Klicke auf „Als PDF speichern“. Der Druckdialog deines Browsers öffnet sich.</li>
-          <li data-rich="pdf2">Wähle als Drucker <b>„Als PDF speichern“</b> (Chrome/Edge) bzw. unten links <b>„PDF“ → „Als PDF sichern“</b> (Mac/Safari).</li>
-          <li data-rich="pdf3">Papier: <b>A4</b>. Ränder: <b>Standard</b>. Hake <b>„Hintergrundgrafiken“</b> an, damit Farbflächen mitgedruckt werden.</li>
-          <li data-rich="pdf4">Auf „Speichern“ klicken – fertig.</li>
+          <li>Klicke auf „PDF – Druckdialog“. Der Druckdialog deines Browsers öffnet sich.</li>
+          <li>Wähle als Drucker „Als PDF speichern“ (Chrome/Edge) bzw. „PDF“ → „Als PDF sichern“ (Mac/Safari).</li>
+          <li>Papierformat A4 wählen. Aktiviere „Hintergrundgrafiken“, damit Farbflächen mitgedruckt werden.</li>
+          <li>Auf „Speichern“ klicken – fertig.</li>
         </ol>
+        <p class="hint">Die Word- und OpenDocument-Dateien enthalten bearbeitbaren Text. Das ursprüngliche Vorlagenlayout wird dabei vereinfacht; für die unveränderte Gestaltung ist PDF die beste Wahl.</p>
       </div>
     </details>
 
     <div class="box">
       <h3>Daten sichern</h3>
-      <p class="hint">Deine Eingaben werden automatisch in diesem Browser gespeichert. Für einen Gerätewechsel kannst du sie als Datei sichern.</p>
+      <p class="hint">Deine Angaben werden automatisch in diesem Browser gespeichert. Für einen Gerätewechsel kannst du sie als Datei sichern.</p>
       <div class="inline">
         <button type="button" id="backupSave">Daten sichern (Datei)</button>
         <button type="button" id="backupLoad">Daten laden</button>
@@ -538,11 +562,14 @@ body:not([data-mode="cv"]) .brand p { display: none; }
       <div class="inline"><button type="button" id="resetAll" class="danger">Alles zurücksetzen</button></div>
     </div>
 
-    <div class="nav"><button type="button" data-go="2">← Zurück zu den Daten</button><span></span></div>
+    <div class="nav">
+      <button type="button" data-go="3">← Zurück zur Vorschau</button>
+      <span></span>
+    </div>
   </section>
 
-  <!-- ============ TAB 4: LEBENSLÄUFE & SPRACHE ============ -->
-  <section class="step" id="step4">
+  <!-- ============ TAB 6: LEBENSLÄUFE & SPRACHE ============ -->
+  <section class="step" id="step6">
     <h2>Lebensläufe &amp; Sprache</h2>
     <div class="box">
       <h3>Sprache</h3>
@@ -664,18 +691,15 @@ body:not([data-mode="cv"]) .brand p { display: none; }
 
 <section id="stage" aria-label="Vorschau">
   <div class="toolbar">
-    <button type="button" class="btnPdf primary">PDF speichern</button>
-    <button type="button" class="btnPdfDirect">PDF direkt</button>
-    <button type="button" class="btnEditExport" data-format="docx">Word (.docx)</button><button type="button" class="btnEditExport" data-format="odt">OpenDocument (.odt)</button>
-    <label class="check onep"><input type="checkbox" class="onePage"> 1 Seite</label>
+    <label class="check onep"><input type="checkbox" class="onePage"> Alles auf einer Seite</label>
     <span class="grow"><span id="pageInfo"></span> <span id="saved" class="saved"></span></span>
   </div>
   <p class="hint" id="editHint" hidden>💡 Tipp: Klicke in der Vorschau auf einen Text, um ihn direkt zu ändern.</p>
   <div id="sheetWrap"><div id="sheet"></div></div>
-  <div id="status" role="status" aria-live="polite"></div>
   <p class="hint">Die Vorschau ist eine Annäherung. Zeilen- und Seitenumbrüche können im PDF minimal abweichen.</p>
 </section>
 </div>
+<div id="status" role="status" aria-live="polite"></div>
 
 <div id="photoEditor" class="modal" hidden role="dialog" aria-modal="true" aria-label="Foto zuschneiden">
   <div class="modal-box">
@@ -752,47 +776,6 @@ window.SAMPLES = {
   }}
 };
 
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script>
-/* ---------- Bearbeitbare Word-/OpenDocument-Dateien ---------- */
-function xmlEsc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-function editableExportText() {
-  const node = document.querySelector("#sheet");
-  if (!node) return "";
-  return (node.innerText || node.textContent || "").replace(/\u00a0/g," ").split(/\n+/).map(x=>x.trim()).filter(Boolean);
-}
-async function downloadEditable(format) {
-  const lines = editableExportText();
-  if (!lines.length) { status("Keine Vorschau zum Exportieren vorhanden.", "err"); return; }
-  if (!window.JSZip) { status("Die Exportbibliothek konnte nicht geladen werden. Bitte Internetverbindung prüfen und neu laden.", "err"); return; }
-  const d = collect();
-  const isLetter = document.body.dataset.mode === "letter";
-  const base = fileBase(d) + (isLetter ? "-Anschreiben" : "-Lebenslauf");
-  const zip = new JSZip();
-  if (format === "docx") {
-    const paras = lines.map((line,i) => {
-      const pPr = i===0 ? '<w:pPr><w:pStyle w:val="Title"/></w:pPr>' : "";
-      return '<w:p>'+pPr+'<w:r><w:t xml:space="preserve">'+xmlEsc(line)+'</w:t></w:r></w:p>';
-    }).join("");
-    zip.file("[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
-    zip.file("_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
-    zip.file("word/document.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+paras+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>');
-    zip.file("word/styles.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="22"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="32"/></w:rPr></w:style></w:styles>');
-  } else {
-    const paras = lines.map((line,i)=>'<text:p'+(i===0?' text:style-name="Title"':'')+'>'+xmlEsc(line)+'</text:p>').join("");
-    zip.file("mimetype","application/vnd.oasis.opendocument.text",{compression:"STORE"});
-    zip.file("content.xml",'<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.2"><office:body><office:text>'+paras+'</office:text></office:body></office:document-content>');
-    zip.file("styles.xml",'<?xml version="1.0" encoding="UTF-8"?><office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.2"><office:styles><style:style style:name="Title" style:family="paragraph"><style:text-properties fo:font-size="16pt" fo:font-weight="bold"/></style:style></office:styles></office:document-styles>');
-    zip.file("META-INF/manifest.xml",'<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/></manifest:manifest>');
-  }
-  try {
-    const blob = await zip.generateAsync({type:"blob",mimeType:format==="docx"?"application/vnd.openxmlformats-officedocument.wordprocessingml.document":"application/vnd.oasis.opendocument.text"});
-    await saveBlob(blob,base+"."+format);
-    status("Datei "+base+"."+format+" wurde erstellt. Der Text ist in Word/LibreOffice bearbeitbar.", "ok");
-  } catch(e) { status("Export fehlgeschlagen: "+(e.message||e),"err"); }
-}
 </script>
 
 <script>
@@ -2672,13 +2655,20 @@ function showStep(n) {
   if (typeof window.peClose === "function") window.peClose();
   state.step = n; curDoc = n === 5 ? "letter" : "cv"; setDoc(curDoc);
   const bd = document.body.dataset;
-  if (n === 5) { bd.mode = "letter"; } else if (n <= 3) { bd.mode = "cv"; state.cvStep = n; } else if (bd.mode === "home") bd.mode = "cv";
-  if (n !== 4) state.prev = n; const b4 = $("#back4"); if (b4) b4.dataset.go = String(state.prev || 1);
-  $$(".step").forEach(s => s.classList.toggle("active", s.id === "step" + n));
-  $$("#stepper button").forEach(b => b.classList.toggle("on", Number(b.dataset.go) === n));
-  const cc = $("#curCv"); if (cc) cc.hidden = n === 4;
+  if (n === 5) {
+    bd.mode = "letter";
+  } else {
+    bd.mode = "cv";
+    if (n >= 1 && n <= 4) state.cvStep = n;
+  }
+  bd.screenStep = String(n);
+  if (n !== 6) state.prev = n;
+  const b4 = $("#back4"); if (b4) b4.dataset.go = String(state.prev || 1);
+  $(".step").forEach(s => s.classList.toggle("active", s.id === "step" + n));
+  $("#stepper button").forEach(b => b.classList.toggle("on", Number(b.dataset.go) === n));
+  const cc = $("#curCv"); if (cc) cc.hidden = n === 6;
   if (n === 1) renderGallery();
-  if (n === 4) renderCvList();
+  if (n === 6) renderCvList();
   if (n === 5) renderLetterGallery();
   renderPreview();
   const top = $("#panel").getBoundingClientRect().top + window.scrollY - 60;
@@ -2882,7 +2872,29 @@ async function renderPdfBlob(d, layout, fit) {
     await (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve());
     const words = collectWords(node, box), K = 595.28 / W;
     const xml = new XMLSerializer().serializeToString(node);
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject x="0" y="0" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;font:15px/1.45 'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#1f2933;"><style>*{box-sizing:border-box}h1,h2,h3,h4,p{margin:0}</style>${xml}</div></foreignObject></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject x="0" y="0" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${W}px;font:15px/1.45 'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#1f2933;"><style>*{box-sizing:border-box}h1,h2,h3,h4,p{margin:0}
+/* Aufgeräumter Vier-Schritte-Ablauf */
+body[data-mode="cv"] .app { grid-template-columns: minmax(0, 1fr); }
+body[data-mode="cv"] #stage { display: none; }
+body[data-mode="cv"][data-screen-step="3"] .app { grid-template-columns: minmax(280px, 320px) minmax(0, 1fr); }
+body[data-mode="cv"][data-screen-step="3"] #stage { display: block; }
+body[data-mode="cv"][data-screen-step="3"] #panel { padding: 16px; }
+.format-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.format-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 7px; min-height: 112px; padding: 18px; text-align: left; border: 1px solid var(--line); background: var(--card); }
+.format-card b { font-size: 17px; }
+.format-card span { display: block; font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--muted); }
+.format-card.primary span { color: rgba(255,255,255,.9); }
+#status { position: fixed; z-index: 300; left: 50%; bottom: 14px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); margin: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); box-shadow: 0 5px 24px rgba(0,0,0,.18); pointer-events: none; }
+#status:empty { display: none; }
+#status.ok { border-left: 4px solid var(--ok); }
+#status.err { border-left: 4px solid var(--err); }
+@media (max-width: 900px) {
+  body[data-mode="cv"][data-screen-step="3"] .app { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .format-grid { grid-template-columns: minmax(0, 1fr); }
+}
+</style>${xml}</div></foreignObject></svg>`;
     const img = new Image();
     await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error("Die Seite konnte nicht als Bild erzeugt werden.")); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
     // reines Hintergrundbild (ohne Inhalt) für die Seitenränder
@@ -2943,6 +2955,115 @@ function printCv() {
 }
 let dlCap = null;
 try { if (window.claude && window.claude.use) window.claude.use("downloads").then(c => { dlCap = c || null; }, () => {}); } catch (e) {}
+function editableExportText() {
+  const node = document.querySelector("#sheet");
+  if (!node) return [];
+  return String(node.innerText || node.textContent || "")
+    .replace(/\u00a0/g, " ")
+    .split(/\n+/)
+    .map(x => x.trim())
+    .filter(Boolean);
+}
+function xmlEsc(value) {
+  return String(value)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function zipStore(entries) {
+  const encoder = new TextEncoder();
+  const crcTable = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    crcTable[n] = c >>> 0;
+  }
+  const crc32 = data => {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < data.length; i++) c = crcTable[(c ^ data[i]) & 255] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  };
+  const locals = [], centrals = [];
+  let offset = 0;
+  for (const entry of entries) {
+    const name = encoder.encode(entry.name);
+    const data = encoder.encode(entry.content);
+    const crc = crc32(data);
+    const local = new Uint8Array(30), lv = new DataView(local.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true); lv.setUint16(6, 0, true); lv.setUint16(8, 0, true);
+    lv.setUint16(10, 0, true); lv.setUint16(12, 33, true);
+    lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+    lv.setUint16(26, name.length, true); lv.setUint16(28, 0, true);
+    locals.push(local, name, data);
+
+    const central = new Uint8Array(46), cv = new DataView(central.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0, true);
+    cv.setUint16(10, 0, true); cv.setUint16(12, 0, true); cv.setUint16(14, 33, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, name.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    centrals.push(central, name);
+    offset += local.length + name.length + data.length;
+  }
+  const centralSize = centrals.reduce((sum, part) => sum + part.length, 0);
+  const end = new Uint8Array(22), ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+  return new Blob([...locals, ...centrals, end], { type: "application/zip" });
+}
+async function downloadEditable(format) {
+  if (format !== "docx" && format !== "odt") { status("Dieses Dateiformat wird nicht unterstützt.", "err"); return; }
+  const lines = editableExportText();
+  if (!lines.length) { status("Keine Vorschau zum Exportieren vorhanden.", "err"); return; }
+  const d = collect();
+  const isLetter = document.body.dataset.mode === "letter";
+  const base = fileBase(d) + (isLetter ? "-Anschreiben" : "-Lebenslauf");
+  const paragraphs = lines.map((line, i) => {
+    const text = xmlEsc(line);
+    if (format === "docx") {
+      const props = i === 0
+        ? '<w:pPr><w:pStyle w:val="Title"/></w:pPr>'
+        : '<w:pPr><w:spacing w:after="100" w:line="276" w:lineRule="auto"/></w:pPr>';
+      return '<w:p>' + props + '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + text + '</w:t></w:r></w:p>';
+    }
+    return '<text:p text:style-name="' + (i === 0 ? "Title" : "Standard") + '">' + text + '</text:p>';
+  }).join("");
+
+  let entries;
+  let mime;
+  if (format === "docx") {
+    mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+    entries = [
+      { name: "[Content_Types].xml", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>' },
+      { name: "_rels/.rels", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>' },
+      { name: "word/_rels/document.xml.rels", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+      { name: "word/document.xml", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + paragraphs + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>' },
+      { name: "word/styles.xml", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="240"/></w:pPr><w:rPr><w:b/><w:sz w:val="36"/><w:color w:val="1F4E79"/></w:rPr></w:style></w:styles>' }
+    ];
+  } else {
+    mime = "application/vnd.oasis.opendocument.text";
+    entries = [
+      { name: "mimetype", content: mime },
+      { name: "content.xml", content: '<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.2"><office:automatic-styles><style:style style:name="Standard" style:family="paragraph"><style:paragraph-properties fo:margin-bottom="0.08in"/><style:text-properties fo:font-family="Arial" fo:font-size="11pt"/></style:style><style:style style:name="Title" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-bottom="0.2in"/><style:text-properties fo:font-family="Arial" fo:font-size="18pt" fo:font-weight="bold" fo:color="#1F4E79"/></style:style></office:automatic-styles><office:body><office:text>' + paragraphs + '</office:text></office:body></office:document-content>' },
+      { name: "styles.xml", content: '<?xml version="1.0" encoding="UTF-8"?><office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.2"><office:styles><style:default-style style:family="paragraph"><style:paragraph-properties fo:margin-bottom="0.08in"/><style:text-properties fo:font-family="Arial" fo:font-size="11pt"/></style:default-style><style:style style:name="Title" style:family="paragraph"><style:text-properties fo:font-size="18pt" fo:font-weight="bold" fo:color="#1F4E79"/></style:style></office:styles></office:document-styles>' },
+      { name: "META-INF/manifest.xml", content: '<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/></manifest:manifest>' }
+    ];
+  }
+  try {
+    const blob = new Blob([zipStore(entries)], { type: mime });
+    const saved = await saveBlob(blob, base + "." + format);
+    if (saved === false) { status("Speichern abgebrochen.", "err"); return; }
+    status("Datei " + base + "." + format + " wurde erstellt. Der Text ist bearbeitbar.", "ok");
+  } catch (e) {
+    status("Export fehlgeschlagen: " + (e && e.message ? e.message : e), "err");
+  }
+}
+
 async function saveBlob(blob, name) {
   if (dlCap) { // veröffentlichtes Artefakt: Speichern über den Viewer
     try { await dlCap.save({ filename: name, data: blob }); return true; }
