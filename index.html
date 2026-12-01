@@ -2467,7 +2467,7 @@ function renderPreview() {
   state.fit = fr.f;
   sheet.style.background = pageBackground(dl);
   sheet.innerHTML = docHtml(data, dl, false, fr.f);
-  { const ed = state.step === 2 && curDoc === "cv"; $("#stage").classList.toggle("editable", ed); const eh = $("#editHint"); if (eh) eh.hidden = !ed; if (typeof window.peClose === "function" && !ed) window.peClose(); const hv = $("#editHover"); if (hv) hv.hidden = true; }
+  { const ed = state.step === 3 && curDoc === "cv"; $("#stage").classList.toggle("editable", ed); const eh = $("#editHint"); if (eh) eh.hidden = !ed; if (typeof window.peClose === "function" && !ed) window.peClose(); const hv = $("#editHover"); if (hv) hv.hidden = true; }
   const k = wrap.clientWidth ? Math.min(1.25, wrap.clientWidth / PAGE_PX) : 1;
   sheet.style.transform = `scale(${k})`;
   wrap.style.height = Math.ceil(sheet.offsetHeight * k) + "px";
@@ -3251,7 +3251,7 @@ function peResolve(text) {
 function initPreviewEdit() {
   const sheet = $("#sheet"), pop = $("#editPop"), hov = $("#editHover"), body = $(".ep-body", pop);
   let cur = null;
-  const active = () => state.step === 2 && curDoc === "cv" && document.body.dataset.mode === "cv";
+  const active = () => state.step === 3 && curDoc === "cv" && document.body.dataset.mode === "cv";
   const hideHover = () => { hov.hidden = true; sheet.style.cursor = ""; };
   window.peClose = () => { pop.hidden = true; cur = null; hideHover(); };
   const textAt = (x, y) => {
