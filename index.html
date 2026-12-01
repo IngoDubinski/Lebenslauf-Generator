@@ -3172,30 +3172,34 @@ function buildWordDocument(lines, accent) {
   };
   const dateRx = /^((?:\d{1,2}\/)?\d{4}\s*[–—-]\s*(?:(?:\d{1,2}\/)?\d{4}|heute|present))\s{2,}(.+)$/i;
   const out = [banner, wordP("", { after: 60 })];
-  let skills = false, inEntry = false, entryState = 0, skillGroup = false, pendingSkill = "";
+  let inEntry = false, entryState = 0, skipSkillText = false;
+  const skillPairs = raw => String(raw || "").split(/\r?\n/).map(clean).filter(Boolean).map(line => {
+    const m = line.match(/^(.+?)\s*(?:–|—|-|:)\s*(.+)$/);
+    return m ? [m[1], m[2]] : [line, ""];
+  });
+  const addSkillGroup = (title, raw) => {
+    const pairs = skillPairs(raw);
+    if (!pairs.length) return;
+    out.push(wordP(title, { bold: true, color: safeAccent, size: 19, before: 110, after: 35, keep: true }));
+    pairs.forEach(pair => out.push(skillRow(pair[0], pair[1] || " ")));
+  };
   for (let i = 0; i < rest.length; i++) {
     const line = clean(rest[i]);
     if (!line) continue;
     if (isHeading(line)) {
-      skills = /KENNTNISSE|SKILLS|COMPETENC/i.test(line);
+      const isSkills = /KENNTNISSE|SKILLS|COMPETENC/i.test(line);
       inEntry = /BERUFSERFAHRUNG|PRAKTISCHE ERFAHRUNG|SCHULBILDUNG|AUSBILDUNG|EDUCATION|EXPERIENCE/i.test(line);
-      entryState = 0; skillGroup = false; pendingSkill = "";
+      entryState = 0;
       out.push(section(line));
+      skipSkillText = isSkills;
+      if (isSkills) {
+        addSkillGroup(d.lang === "en" ? "Languages" : "Sprachen", d.languages);
+        addSkillGroup(d.lang === "en" ? "IT / technical skills" : "EDV / Fachkenntnisse", d.it);
+        if (d.licence) out.push(wordP((d.lang === "en" ? "Driving licence: " : "Führerschein: ") + d.licence, { size: 18, after: 45 }));
+      }
       continue;
     }
-    if (skills) {
-      if (/^(Sprachen|Languages|EDV\s*\/\s*Fachkenntnisse|IT\s*\/\s*technical skills)$/i.test(line)) {
-        if (pendingSkill) { out.push(wordP(pendingSkill, { after: 35 })); pendingSkill = ""; }
-        skillGroup = true;
-        out.push(wordP(line, { bold: true, color: safeAccent, size: 19, before: 110, after: 35, keep: true }));
-        continue;
-      }
-      if (skillGroup) {
-        if (!pendingSkill) pendingSkill = line;
-        else { out.push(skillRow(pendingSkill, line)); pendingSkill = ""; }
-        continue;
-      }
-    }
+    if (skipSkillText) continue;
     const dm = line.match(dateRx);
     if (dm) {
       inEntry = true; entryState = 1;
@@ -3215,17 +3219,8 @@ function buildWordDocument(lines, accent) {
       out.push(wordP("• " + line, { size: 19, left: 240, after: 55 }));
       continue;
     }
-    if (/^(Sprachen|Languages|EDV\s*\/\s*Fachkenntnisse)$/i.test(line)) {
-      out.push(wordP(line, { bold: true, color: safeAccent, size: 19, before: 100, after: 35 }));
-      continue;
-    }
-    if (/^(Deutsch|Englisch|Microsoft Word|Microsoft Excel|PowerPoint)$/i.test(line)) {
-      out.push(wordP(line, { bold: true, size: 19, after: 20 }));
-      continue;
-    }
     out.push(wordP(line, { size: 19, color: "263445", after: 55, left: inEntry ? 260 : 0 }));
   }
-  if (pendingSkill) out.push(wordP(pendingSkill, { size: 18 }));
   return { body: out.join(""), pattern };
 }
 function zipStore(entries) {
