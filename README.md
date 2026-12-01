@@ -1,4 +1,4 @@
-# Lebenslauf- & Bewerbungsassistent
+# Lebenslauf-Generator
 
 Ein kostenloser, lokal arbeitender Generator für Lebensläufe und Anschreiben – mit Schwerpunkt auf **Bewerbungen um Ausbildungsplätze in Deutschland**.
 
