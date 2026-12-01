@@ -700,6 +700,10 @@ body:not([data-mode="cv"]) .brand p { display: none; }
 </section>
 </div>
 <div id="status" role="status" aria-live="polite"></div>
+<footer class="app-footer" aria-label="Datenschutz und Urheberhinweis">
+  <span class="privacy">Deine persönlichen Daten werden ausschließlich lokal in deinem Browser verarbeitet und nicht an einen Server übertragen.</span>
+  <span class="maker">made with <span aria-label="Liebe">♥</span> in Klotzsche</span>
+</footer>
 
 <div id="photoEditor" class="modal" hidden role="dialog" aria-modal="true" aria-label="Foto zuschneiden">
   <div class="modal-box">
@@ -2899,6 +2903,29 @@ body[data-mode="cv"][data-screen-step="4"] .format-grid { grid-template-columns:
 @media (max-width: 600px) {
   .format-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Datenschutz- und Urheberhinweis auf jeder App-Ansicht */
+body[data-mode="home"] .home { padding-bottom: 104px; }
+body[data-mode="cv"] .app, body[data-mode="letter"] .app { padding-bottom: 104px; }
+body[data-mode="cv"] #stage { max-height: calc(100vh - 104px); }
+.app-footer {
+  position: fixed; z-index: 80; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 18px;
+  min-height: 54px; padding: 8px 18px;
+  background: rgba(255,255,255,.97); color: #475569;
+  border-top: 1px solid #d7dde5; box-shadow: 0 -3px 14px rgba(15,23,42,.06);
+  font-size: 11.5px; line-height: 1.35;
+}
+.app-footer .privacy { flex: 1 1 auto; }
+.app-footer .maker { flex: 0 0 auto; color: #1f4e79; font-weight: 650; white-space: nowrap; }
+@media (max-width: 650px) {
+  .app-footer { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; padding: 7px 12px; font-size: 10.5px; }
+  body[data-mode="home"] .home, body[data-mode="cv"] .app, body[data-mode="letter"] .app { padding-bottom: 112px; }
+  body[data-mode="cv"] #stage { max-height: none; }
+}
+@media print {
+  .app-footer { display: none !important; }
+}
 </style>${xml}</div></foreignObject></svg>`;
     const img = new Image();
     await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error("Die Seite konnte nicht als Bild erzeugt werden.")); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
@@ -2919,6 +2946,16 @@ body[data-mode="cv"][data-screen-step="4"] .format-grid { grid-template-columns:
       c.drawImage(big, 0, a * SC, big.width, (b - a) * SC, 0, top * SC, pc.width, (b - a) * SC);
       const used = top + (b - a), rem = PH - used;
       if (rem > 0) { const sy = Math.max(0, Math.min(H - rem, b)); c.drawImage(bg, 0, sy * SC, bg.width, Math.min(rem, H - sy) * SC, 0, used * SC, pc.width, Math.min(rem, H - sy) * SC); }
+      // Wiederholter Footer in jeder A4-PDF-Seite.
+      c.save();
+      c.scale(SC, SC);
+      c.strokeStyle = "#cbd5e1"; c.lineWidth = 0.6;
+      c.beginPath(); c.moveTo(52, PH - 38); c.lineTo(W - 52, PH - 38); c.stroke();
+      c.font = "10px Arial, sans-serif"; c.fillStyle = "#64748b"; c.textAlign = "left";
+      c.fillText("Persönliche Daten werden lokal im Browser verarbeitet – keine Serverübertragung.", 52, PH - 20, W - 230);
+      c.font = "10px Arial, sans-serif"; c.fillStyle = "#1f4e79"; c.textAlign = "right";
+      c.fillText("made with ♥ in Klotzsche", W - 52, PH - 20);
+      c.restore();
       const blob = await new Promise(r => pc.toBlob(r, "image/jpeg", 0.92));
       const pw = words.filter(w => w.cy >= a && w.cy < b).map(w => ({ x: w.left * K, y: 841.89 - (top + w.base - a) * K, size: w.size, tz: Math.max(30, Math.min(300, w.wpt / (w.mw || 1) * 100)), hex: winHex(w.word) + "20" }));
       out.push({ jpeg: new Uint8Array(await blob.arrayBuffer()), w: pc.width, h: pc.height, words: pw });
@@ -2943,13 +2980,14 @@ function printCv() {
   const d = collect(), old = document.title;
   const fitV = currentFit(d), one = state.onePage;
   // „Alles auf einer Seite": harte Höhe, damit auch bei abweichender Schrift/Druckengine keine 2. Seite entsteht
-  $("#printArea").innerHTML = one
+  const printFooter = '<div class="print-footer"><span>Persönliche Daten werden ausschließlich lokal im Browser verarbeitet – keine Übertragung an einen Server.</span><span>made with ♥ in Klotzsche</span></div>';
+  $("#printArea").innerHTML = (one
     ? `<div style="height:296mm;overflow:hidden;break-after:avoid;page-break-after:avoid;break-inside:avoid;">${docHtml(d, docLayout(), true, fitV)}</div>`
-    : docHtml(d, docLayout(), true, fitV);
+    : docHtml(d, docLayout(), true, fitV)) + printFooter;
   let pst = null;
   { // immer randlos (@page-Rand 0): so blendet der Browser Adresse/Datum/Seitenzahl nicht ein; Rand kommt aus dem Inhalt
     pst = document.createElement("style");
-    pst.textContent = `@page{size:A4;margin:0}@media print{html,body{background:${pageBackground(docLayout())} !important;}}`;
+    pst.textContent = `@page{size:A4;margin:0}@media print{html,body{background:${pageBackground(docLayout())} !important;}#printArea .print-footer{position:fixed;left:14mm;right:14mm;bottom:5mm;display:flex;justify-content:space-between;gap:8mm;border-top:.5pt solid #cbd5e1;padding-top:2mm;font:7.5pt Arial,sans-serif;color:#64748b;background:transparent;}#printArea .print-footer span:last-child{white-space:nowrap;color:#1f4e79;font-weight:600;}}`;
     document.head.appendChild(pst);
   }
   document.title = fileBase(d); // wird zum Standard-Dateinamen des PDFs
@@ -3028,6 +3066,8 @@ async function downloadEditable(format) {
   const d = collect();
   const isLetter = document.body.dataset.mode === "letter";
   const base = fileBase(d) + (isLetter ? "-Anschreiben" : "-Lebenslauf");
+  const privacyFooter = "Persönliche Daten werden ausschließlich lokal im Browser verarbeitet – keine Übertragung an einen Server.";
+  const makerFooter = "made with ♥ in Klotzsche";
   const paragraphs = lines.map((line, i) => {
     const text = xmlEsc(line);
     if (format === "docx") {
@@ -3044,10 +3084,11 @@ async function downloadEditable(format) {
   if (format === "docx") {
     mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
     entries = [
-      { name: "[Content_Types].xml", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>' },
+      { name: "[Content_Types].xml", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>' },
       { name: "_rels/.rels", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>' },
-      { name: "word/_rels/document.xml.rels", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
-      { name: "word/document.xml", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + paragraphs + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr></w:body></w:document>' },
+      { name: "word/_rels/document.xml.rels", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>' },
+      { name: "word/footer1.xml", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:pBdr><w:top w:val="single" w:sz="4" w:space="6" w:color="CBD5E1"/></w:pBdr><w:tabs><w:tab w:val="right" w:pos="9360"/></w:tabs></w:pPr><w:r><w:rPr><w:color w:val="64748B"/><w:sz w:val="16"/></w:rPr><w:t>' + xmlEsc(privacyFooter) + '</w:t></w:r><w:r><w:tab/></w:r><w:r><w:rPr><w:color w:val="1F4E79"/><w:b/><w:sz w:val="16"/></w:rPr><w:t>' + xmlEsc(makerFooter) + '</w:t></w:r></w:p></w:ftr>' },
+      { name: "word/document.xml", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>' + paragraphs + '<w:sectPr><w:footerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:footer="567"/></w:sectPr></w:body></w:document>' },
       { name: "word/styles.xml", content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="240"/></w:pPr><w:rPr><w:b/><w:sz w:val="36"/><w:color w:val="1F4E79"/></w:rPr></w:style></w:styles>' }
     ];
   } else {
@@ -3055,7 +3096,7 @@ async function downloadEditable(format) {
     entries = [
       { name: "mimetype", content: mime },
       { name: "content.xml", content: '<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.2"><office:automatic-styles><style:style style:name="Standard" style:family="paragraph"><style:paragraph-properties fo:margin-bottom="0.08in"/><style:text-properties fo:font-family="Arial" fo:font-size="11pt"/></style:style><style:style style:name="Title" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-bottom="0.2in"/><style:text-properties fo:font-family="Arial" fo:font-size="18pt" fo:font-weight="bold" fo:color="#1F4E79"/></style:style></office:automatic-styles><office:body><office:text>' + paragraphs + '</office:text></office:body></office:document-content>' },
-      { name: "styles.xml", content: '<?xml version="1.0" encoding="UTF-8"?><office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.2"><office:styles><style:default-style style:family="paragraph"><style:paragraph-properties fo:margin-bottom="0.08in"/><style:text-properties fo:font-family="Arial" fo:font-size="11pt"/></style:default-style><style:style style:name="Title" style:family="paragraph"><style:text-properties fo:font-size="18pt" fo:font-weight="bold" fo:color="#1F4E79"/></style:style></office:styles></office:document-styles>' },
+      { name: "styles.xml", content: '<?xml version="1.0" encoding="UTF-8"?><office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.2"><office:styles><style:default-style style:family="paragraph"><style:paragraph-properties fo:margin-bottom="0.08in"/><style:text-properties fo:font-family="Arial" fo:font-size="11pt"/></style:default-style><style:style style:name="Title" style:family="paragraph"><style:text-properties fo:font-size="18pt" fo:font-weight="bold" fo:color="#1F4E79"/></style:style><style:style style:name="Footer" style:family="paragraph"><style:paragraph-properties fo:border-top="0.5pt solid #CBD5E1" fo:padding-top="0.06in"><style:tab-stops><style:tab-stop style:position="17cm" style:type="right"/></style:tab-stops></style:paragraph-properties><style:text-properties fo:font-family="Arial" fo:font-size="8pt" fo:color="#64748B"/></style:style></office:styles><office:automatic-styles><style:page-layout style:name="Mpm1"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" style:print-orientation="portrait" fo:margin-top="2cm" fo:margin-bottom="2cm" fo:margin-left="2cm" fo:margin-right="2cm"/></style:page-layout></office:automatic-styles><office:master-styles><style:master-page style:name="Standard" style:page-layout-name="Mpm1"><style:footer><text:p text:style-name="Footer">' + xmlEsc(privacyFooter) + '<text:tab/>' + xmlEsc(makerFooter) + '</text:p></style:footer></style:master-page></office:master-styles></office:document-styles>' },
       { name: "META-INF/manifest.xml", content: '<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/></manifest:manifest>' }
     ];
   }
