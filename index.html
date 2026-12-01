@@ -3168,7 +3168,7 @@ function buildWordDocument(lines, accent) {
       wordCell(blank, empty, { fill: "E2E8F0", padX: 0, padY: 0 }) +
       '</w:tr>'
     ], [filled, empty]);
-    const barCell = '<w:tc><w:tcPr><w:tcW w:w="10080" w:type="dxa"/><w:gridSpan w:val="2"/><w:tcMar><w:top w:w="0" w:type="dxa"/><w:bottom w:w="20" w:type="dxa"/><w:start w:w="90" w:type="dxa"/><w:end w:w="90" w:type="dxa"/></w:tcMar></w:tcPr>' + meter + '</w:tc>';
+    const barCell = '<w:tc><w:tcPr><w:tcW w:w="10080" w:type="dxa"/><w:gridSpan w:val="2"/><w:tcMar><w:top w:w="0" w:type="dxa"/><w:start w:w="90" w:type="dxa"/><w:bottom w:w="20" w:type="dxa"/><w:end w:w="90" w:type="dxa"/></w:tcMar></w:tcPr>' + meter + '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="1" w:lineRule="exact"/></w:pPr></w:p></w:tc>';
     return wordTable([
       '<w:tr><w:trPr><w:cantSplit/></w:trPr>' +
       wordCell(wordP(label, { size: 18, color: "263445", after: 0 }), 3400, { padX: 90, padY: 25, valign: "center" }) +
