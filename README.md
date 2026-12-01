@@ -20,7 +20,7 @@ Ein kostenloser, lokal arbeitender Generator für Lebensläufe und Anschreiben �
 
 Alle persönlichen Angaben, Fotos und Unterschriften werden ausschließlich lokal im Browser auf dem eigenen Gerät verarbeitet. Die Anwendung überträgt diese persönlichen Daten nicht an einen Server. Es gibt keinen Account und keine Analyse- oder Trackingdienste. PDFs werden ebenfalls lokal erstellt.
 
-Auf jeder Ansicht und in den exportierten Dokumenten erscheint der Hinweis zur lokalen Verarbeitung. Der Footer lautet „made with ♥ in Klotzsche“.
+Auf jeder Ansicht und in den exportierten Dokumenten erscheint der Hinweis zur lokalen Verarbeitung. Der Footer lautet „made with ❤️ in Klotzsche“.
 
 Wichtig: Bei gemeinsam genutzten Geräten nach dem Erstellen der Bewerbung die Daten sichern und anschließend bei Bedarf aus dem Browser löschen.
 
