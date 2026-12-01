@@ -3078,15 +3078,15 @@ function wordCell(text, width, opts) {
   opts = opts || {};
   const tc = ['<w:tcW w:w="' + width + '" w:type="dxa"/>'];
   if (opts.fill) tc.push('<w:shd w:fill="' + opts.fill + '"/>');
+  tc.push('<w:tcMar><w:top w:w="' + (opts.padY == null ? 80 : opts.padY) + '" w:type="dxa"/><w:start w:w="' + (opts.padX == null ? 120 : opts.padX) + '" w:type="dxa"/><w:bottom w:w="' + (opts.padY == null ? 80 : opts.padY) + '" w:type="dxa"/><w:end w:w="' + (opts.padX == null ? 120 : opts.padX) + '" w:type="dxa"/></w:tcMar>');
   if (opts.valign) tc.push('<w:vAlign w:val="' + opts.valign + '"/>');
-  tc.push('<w:tcMar><w:top w:w="' + (opts.padY == null ? 80 : opts.padY) + '" w:type="dxa"/><w:bottom w:w="' + (opts.padY == null ? 80 : opts.padY) + '" w:type="dxa"/><w:start w:w="' + (opts.padX == null ? 120 : opts.padX) + '" w:type="dxa"/><w:end w:w="' + (opts.padX == null ? 120 : opts.padX) + '" w:type="dxa"/></w:tcMar>');
   return "<w:tc><w:tcPr>" + tc.join("") + "</w:tcPr>" + text + "</w:tc>";
 }
 function wordTable(rows, widths, options) {
   options = options || {};
   const borders = options.borders || '<w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/>';
   const grid = widths.map(w => '<w:gridCol w:w="' + w + '"/>').join("");
-  return '<w:tbl><w:tblPr><w:tblW w:w="10080" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>' + borders + '</w:tblBorders><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:start w:w="0" w:type="dxa"/><w:end w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' + grid + '</w:tblGrid>' + rows.join("") + "</w:tbl>";
+  return '<w:tbl><w:tblPr><w:tblW w:w="10080" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>' + borders + '</w:tblBorders><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:start w:w="0" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:end w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' + grid + '</w:tblGrid>' + rows.join("") + "</w:tbl>";
 }
 function wordPictureXml(relId, cx, cy) {
   return '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="1" name="Dekoratives Hexagonmuster" descr="Dekorative geometrische Grafik"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="Hexagonmuster"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="' + relId + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
