@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1f4e79">
+  <title>Lebenslauf-Generator aktualisieren</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#eef1f5;color:#1f2937;font:16px/1.5 system-ui,sans-serif}
+    main{width:min(100%,520px);padding:30px;border:1px solid #d7dde5;border-radius:16px;background:#fff;box-shadow:0 12px 40px #1f293714}
+    h1{margin:0 0 12px;color:#1f4e79;font-size:24px}
+    p{margin:0 0 12px}
+    #status{color:#475569;font-size:14px}
+    a{color:#1f4e79}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Lebenslauf-Generator</h1>
+    <p>Der alte Offline-Zwischenspeicher wird entfernt. Anschließend öffnet sich automatisch die aktuelle Version.</p>
+    <p id="status" role="status" aria-live="polite">Aktualisierung läuft …</p>
+    <noscript>Bitte JavaScript aktivieren und danach die <a href="./?refresh=22">aktuelle Version öffnen</a>.</noscript>
+  </main>
+  <script>
+    (async function () {
+      const status = document.getElementById("status");
+      try {
+        if ("serviceWorker" in navigator) {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(registrations.map(registration => registration.unregister()));
+        }
+        if ("caches" in window) {
+          const names = await caches.keys();
+          const oldAppCaches = names.filter(name => /^lebenslauf-de-v/i.test(name));
+          await Promise.all(oldAppCaches.map(name => caches.delete(name)));
+        }
+        status.textContent = "Zwischenspeicher entfernt. Die aktuelle Version wird geöffnet …";
+        const target = new URL("./", location.href);
+        target.searchParams.set("refresh", String(Date.now()));
+        location.replace(target.href);
+      } catch (error) {
+        status.textContent = "Automatische Aktualisierung nicht möglich. Bitte direkt die aktuelle Version öffnen: ";
+        const link = document.createElement("a");
+        link.href = "./?refresh=" + Date.now();
+        link.textContent = "Lebenslauf-Generator öffnen";
+        status.appendChild(link);
+      }
+    })();
+  </script>
+</body>
+</html>
