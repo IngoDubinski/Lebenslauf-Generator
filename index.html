@@ -3458,8 +3458,8 @@ function init() {
   $$("details.acc").forEach(d => d.addEventListener("toggle", () => { if (d.open) $$("details.acc").forEach(o => { if (o !== d) o.open = false; }); }));
   // Export
   $$(".btnPdf").forEach(b => b.addEventListener("click", printCv));
-  $(".btnPdfDirect").forEach(b => b.addEventListener("click", downloadPdfDirect));
-  $(".btnEditExport").forEach(b => b.addEventListener("click", () => downloadEditable(b.dataset.format)));
+  $$(".btnPdfDirect").forEach(b => b.addEventListener("click", downloadPdfDirect));
+  $$(".btnEditExport").forEach(b => b.addEventListener("click", () => downloadEditable(b.dataset.format)));
   const fitPref = lsGet(KEY_FIT); state.onePage = !!(fitPref && fitPref.on);
   $$(".onePage").forEach(cb => { cb.checked = state.onePage; cb.addEventListener("change", () => { state.onePage = cb.checked; $$(".onePage").forEach(o => { o.checked = state.onePage; }); lsSet(KEY_FIT, { on: state.onePage }); renderPreview(); }); });
   $("#backupSave").addEventListener("click", backupSave);
