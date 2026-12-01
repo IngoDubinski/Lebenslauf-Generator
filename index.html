@@ -702,7 +702,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
 <div id="status" role="status" aria-live="polite"></div>
 <footer class="app-footer" aria-label="Datenschutz und Urheberhinweis">
   <span class="privacy">Deine persönlichen Daten werden ausschließlich lokal in deinem Browser verarbeitet und nicht an einen Server übertragen.</span>
-  <span class="maker">made with <span aria-label="Liebe">♥</span> in Klotzsche</span>
+  <span class="maker">made with <span aria-label="Liebe">❤️</span> in Klotzsche</span>
 </footer>
 
 <div id="photoEditor" class="modal" hidden role="dialog" aria-modal="true" aria-label="Foto zuschneiden">
@@ -2955,7 +2955,7 @@ body[data-mode="cv"] #stage { max-height: calc(100vh - 104px); }
       c.font = "10px Arial, sans-serif"; c.fillStyle = "#64748b"; c.textAlign = "left";
       c.fillText("Persönliche Daten werden lokal im Browser verarbeitet – keine Serverübertragung.", 52, PH - 20, W - 230);
       c.font = "10px Arial, sans-serif"; c.fillStyle = "#1f4e79"; c.textAlign = "right";
-      c.fillText("made with ♥ in Klotzsche", W - 52, PH - 20);
+      c.fillText("made with ❤️ in Klotzsche", W - 52, PH - 20);
       c.restore();
       const blob = await new Promise(r => pc.toBlob(r, "image/jpeg", 0.92));
       const pw = words.filter(w => w.cy >= a && w.cy < b).map(w => ({ x: w.left * K, y: 841.89 - (top + w.base - a) * K, size: w.size, tz: Math.max(30, Math.min(300, w.wpt / (w.mw || 1) * 100)), hex: winHex(w.word) + "20" }));
@@ -2981,7 +2981,7 @@ function printCv() {
   const d = collect(), old = document.title;
   const fitV = currentFit(d), one = state.onePage;
   // „Alles auf einer Seite": harte Höhe, damit auch bei abweichender Schrift/Druckengine keine 2. Seite entsteht
-  const printFooter = '<div class="print-footer"><span>Persönliche Daten werden ausschließlich lokal im Browser verarbeitet – keine Übertragung an einen Server.</span><span>made with ♥ in Klotzsche</span></div>';
+  const printFooter = '<div class="print-footer"><span>Persönliche Daten werden ausschließlich lokal im Browser verarbeitet – keine Übertragung an einen Server.</span><span>made with ❤️ in Klotzsche</span></div>';
   $("#printArea").innerHTML = (one
     ? `<div style="height:296mm;overflow:hidden;break-after:avoid;page-break-after:avoid;break-inside:avoid;">${docHtml(d, docLayout(), true, fitV)}</div>`
     : docHtml(d, docLayout(), true, fitV)) + printFooter;
@@ -3068,7 +3068,7 @@ async function downloadEditable(format) {
   const isLetter = document.body.dataset.mode === "letter";
   const base = fileBase(d) + (isLetter ? "-Anschreiben" : "-Lebenslauf");
   const privacyFooter = "Persönliche Daten werden ausschließlich lokal im Browser verarbeitet – keine Übertragung an einen Server.";
-  const makerFooter = "made with ♥ in Klotzsche";
+  const makerFooter = "made with ❤️ in Klotzsche";
   const paragraphs = lines.map((line, i) => {
     const text = xmlEsc(line);
     if (format === "docx") {
