@@ -2876,9 +2876,13 @@ async function renderPdfBlob(d, layout, fit) {
 /* Aufgeräumter Vier-Schritte-Ablauf */
 body[data-mode="cv"] .app { grid-template-columns: minmax(0, 1fr); }
 body[data-mode="cv"] #stage { display: none; }
-body[data-mode="cv"][data-screen-step="3"] .app { grid-template-columns: minmax(280px, 320px) minmax(0, 1fr); }
-body[data-mode="cv"][data-screen-step="3"] #stage { display: block; }
-body[data-mode="cv"][data-screen-step="3"] #panel { padding: 16px; }
+body[data-mode="cv"][data-screen-step="3"] .app,
+body[data-mode="cv"][data-screen-step="4"] .app { grid-template-columns: minmax(280px, 320px) minmax(0, 1fr); }
+body[data-mode="cv"][data-screen-step="3"] #stage,
+body[data-mode="cv"][data-screen-step="4"] #stage { display: block; }
+body[data-mode="cv"][data-screen-step="3"] #panel,
+body[data-mode="cv"][data-screen-step="4"] #panel { padding: 16px; }
+body[data-mode="cv"][data-screen-step="4"] .format-grid { grid-template-columns: minmax(0, 1fr); }
 .format-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
 .format-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 7px; min-height: 112px; padding: 18px; text-align: left; border: 1px solid var(--line); background: var(--card); }
 .format-card b { font-size: 17px; }
@@ -2889,7 +2893,8 @@ body[data-mode="cv"][data-screen-step="3"] #panel { padding: 16px; }
 #status.ok { border-left: 4px solid var(--ok); }
 #status.err { border-left: 4px solid var(--err); }
 @media (max-width: 900px) {
-  body[data-mode="cv"][data-screen-step="3"] .app { grid-template-columns: minmax(0, 1fr); }
+  body[data-mode="cv"][data-screen-step="3"] .app,
+  body[data-mode="cv"][data-screen-step="4"] .app { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .format-grid { grid-template-columns: minmax(0, 1fr); }
