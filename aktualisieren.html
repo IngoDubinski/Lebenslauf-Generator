@@ -12,39 +12,59 @@
     main{width:min(100%,520px);padding:30px;border:1px solid #d7dde5;border-radius:16px;background:#fff;box-shadow:0 12px 40px #1f293714}
     h1{margin:0 0 12px;color:#1f4e79;font-size:24px}
     p{margin:0 0 12px}
-    #status{color:#475569;font-size:14px}
+    #status{color:#475569;font-size:14px;overflow-wrap:anywhere}
     a{color:#1f4e79}
   </style>
 </head>
 <body>
   <main>
     <h1>Lebenslauf-Generator</h1>
-    <p>Der alte Offline-Zwischenspeicher wird entfernt. Anschließend öffnet sich automatisch die aktuelle Version.</p>
-    <p id="status" role="status" aria-live="polite">Aktualisierung läuft …</p>
-    <noscript>Bitte JavaScript aktivieren und danach die <a href="./?refresh=22">aktuelle Version öffnen</a>.</noscript>
+    <p>Die neue Offline-Version wird installiert und die veröffentlichte Startseite geprüft.</p>
+    <p id="status" role="status" aria-live="polite">Prüfung wird gestartet …</p>
   </main>
   <script>
     (async function () {
       const status = document.getElementById("status");
-      try {
-        if ("serviceWorker" in navigator) {
-          const registrations = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(registrations.map(registration => registration.unregister()));
-        }
-        if ("caches" in window) {
-          const names = await caches.keys();
-          const oldAppCaches = names.filter(name => /^lebenslauf-de-v/i.test(name));
-          await Promise.all(oldAppCaches.map(name => caches.delete(name)));
-        }
-        status.textContent = "Zwischenspeicher entfernt. Die aktuelle Version wird geöffnet …";
+      const VERSION = "lebenslauf-de-v23";
+      const waitForWorker = worker => new Promise((resolve, reject) => {
+        if (worker.state === "activated") return resolve();
+        const onChange = () => {
+          if (worker.state === "activated") { worker.removeEventListener("statechange", onChange); resolve(); }
+          else if (worker.state === "redundant") { worker.removeEventListener("statechange", onChange); reject(new Error("Service Worker wurde nicht aktiviert.")); }
+        };
+        worker.addEventListener("statechange", onChange);
+        onChange();
+      });
+      const openCurrent = () => {
         const target = new URL("./", location.href);
-        target.searchParams.set("refresh", String(Date.now()));
+        target.searchParams.set("update", VERSION + "-" + Date.now());
         location.replace(target.href);
+      };
+      try {
+        if (!("serviceWorker" in navigator)) throw new Error("Dieser Browser unterstützt keine Service Worker.");
+        status.textContent = "Neue Offline-Version wird geladen …";
+        const registration = await navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" });
+        await registration.update();
+        const worker = registration.installing || registration.waiting;
+        if (worker) await waitForWorker(worker);
+        if (!registration.active || registration.active.state !== "activated") {
+          throw new Error("Die neue Offline-Version wurde nicht aktiviert.");
+        }
+        status.textContent = "Prüfe die veröffentlichte Startseite …";
+        const response = await fetch("./index.html?verify=" + VERSION + "-" + Date.now(), { cache: "no-store" });
+        if (!response.ok) throw new Error("Die Startseite antwortet mit HTTP " + response.status + ".");
+        const source = await response.text();
+        if (!source.includes("<title>Lebenslauf-Generator</title>") || !source.includes("<h1>Lebenslauf-Generator</h1>")) {
+          throw new Error("GitHub Pages liefert noch nicht die erwartete Startseite aus.");
+        }
+        status.textContent = "Neue Version bestätigt. Die Anwendung wird geöffnet …";
+        openCurrent();
       } catch (error) {
-        status.textContent = "Automatische Aktualisierung nicht möglich. Bitte direkt die aktuelle Version öffnen: ";
+        status.textContent = "Aktualisierung nicht abgeschlossen: " + (error && error.message ? error.message : String(error));
         const link = document.createElement("a");
-        link.href = "./?refresh=" + Date.now();
-        link.textContent = "Lebenslauf-Generator öffnen";
+        link.href = "./index.html?verify=" + Date.now();
+        link.textContent = "Startseite direkt öffnen";
+        status.appendChild(document.createTextNode(" "));
         status.appendChild(link);
       }
     })();
