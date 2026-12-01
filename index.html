@@ -3127,7 +3127,7 @@ function buildWordDocument(lines, accent) {
   const headName = head[0] || "";
   const headSub = head[1] || "";
   const headDetails = head.slice(2);
-  const safeAccent = /^#[0-9a-f]{6}$/i.test(state.layout && state.layout.accent || "") ? state.layout.accent.slice(1).toUpperCase() : (accent || "1F4E79");
+  const safeAccent = /^#[0-9a-f]{6}$/i.test(accent || "") ? accent.slice(1).toUpperCase() : "1F4E79";
   const pattern = makeWordHeaderPattern();
   const cx = 1645920, cy = 787400; // 1.8 x 0.86 inch
   const headLeft = wordP(headName, { bold: true, color: "FFFFFF", size: 42, after: 100 }) +
@@ -3279,7 +3279,8 @@ async function downloadEditable(format) {
   const base = fileBase(d) + (isLetter ? "-Anschreiben" : "-Lebenslauf");
   const privacyFooter = "Persönliche Daten werden ausschließlich lokal im Browser verarbeitet – keine Übertragung an einen Server.";
   const makerLead = "made with ", makerTail = " in Klotzsche";
-  const wordDoc = format === "docx" ? buildWordDocument(lines, state.layout && state.layout.accent) : null;
+  const activeLayout = window.LebenslaufApp && window.LebenslaufApp.state ? window.LebenslaufApp.state.layout : null;
+  const wordDoc = format === "docx" ? buildWordDocument(lines, activeLayout && activeLayout.accent) : null;
   const paragraphs = lines.map((line, i) => {
     const text = xmlEsc(line);
     return '<text:p text:style-name="' + (i === 0 ? "Title" : "Standard") + '">' + text + '</text:p>';
