@@ -1,6 +1,6 @@
 {
-  "name": "Bewerbungsassistent Dresden",
-  "short_name": "Bewerbung",
+  "name": "Lebenslauf-Generator",
+  "short_name": "Lebenslauf",
   "description": "Lebensläufe und Anschreiben für Ausbildungsbewerbungen in Deutschland erstellen. Alles bleibt auf deinem Gerät.",
   "lang": "de",
   "id": "./",
