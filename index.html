@@ -2160,6 +2160,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const PAGE_W = 640, PAGE_PX = 794, PAD_PX = 76, PAGE_CONTENT_PX = 971; // A4 bei 96 dpi, 2 cm Rand
 const KEY_FIT = "lebenslauf.einseitig.v1", KEY_DRAFT = "lebenslauf.daten.v4", KEY_LAYOUTS = "lebenslauf.vorlagen.v1", KEY_CUR = "lebenslauf.vorlage.aktuell.v1", KEY_CVS = "lebenslauf.lebenslaeufe.v1", KEY_FAV = "lebenslauf.favoriten.v1";
+const KEY_SIGNATURE_MIGRATION = "lebenslauf.unterschrift.standard.v1";
 const lsGet = k => { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : null; } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 const lsDel = k => { try { localStorage.removeItem(k); } catch (e) { /* ignorieren */ } };
@@ -3662,6 +3663,14 @@ function initCvs() {
   if (!cvs.list.length) { // Übernahme der bisherigen Einzel-Daten
     const cur = lsGet(KEY_CUR) || {};
     cvs.list = [{ id: newCvId(), name: "Mein Lebenslauf", data: lsGet(KEY_DRAFT) || JSON.parse(JSON.stringify(EMPTY)), layoutId: cur.id || "classic", layout: cur.layout || DEFAULT_LAYOUT, updated: Date.now() }];
+  }
+  // Einmalige Migration: ältere Beispiel-Lebensläufe hatten die Unterschriftszeile ausgeschaltet.
+  if (!lsGet(KEY_SIGNATURE_MIGRATION)) {
+    cvs.list.forEach(c => {
+      if (c.data && c.data.showSignature === false) c.data.showSignature = true;
+    });
+    lsSet(KEY_CVS, { cur: cvs.cur, list: cvs.list });
+    lsSet(KEY_SIGNATURE_MIGRATION, true);
   }
   if (!cvEntry()) cvs.cur = cvs.list[0].id;
   const e = cvEntry();
