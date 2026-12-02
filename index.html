@@ -222,8 +222,10 @@ label.check small { color: var(--muted); font-size: 12px; }
 .homecv .link { margin-left: 6px; }
 @media (max-width: 600px) { .homecards { grid-template-columns: 1fr; } }
 body:not([data-mode="home"]) #home { display: none; }
-body[data-mode="home"] .app, body[data-mode="home"] .stepper { display: none; }
-body[data-mode="letter"] .stepper [data-go="1"], body[data-mode="letter"] .stepper [data-go="2"], body[data-mode="letter"] .stepper [data-go="3"], body[data-mode="letter"] .stepper [data-go="4"] { display: none; }
+body[data-mode="home"] .app { display: none; }
+body[data-mode="home"] .stepper [data-menu],
+body[data-mode="home"] .stepper [data-go="6"] { display: none; }
+/* Die vier Arbeitsschritte bleiben auch im Anschreiben-Modus sichtbar. */
 .stepper button.tabmenu { padding: 7px 14px; }
 body:not([data-mode="cv"]) .brand p { display: none; }
 .homecv .link { color: var(--ui); }
@@ -253,6 +255,7 @@ body:not([data-mode="cv"]) .brand p { display: none; }
 
 /* Kopfzeile */
 .top { background: linear-gradient(135deg, #24598a 0%, #1b4469 100%); box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 2px 8px rgba(0,0,0,.18); }
+.top { position: sticky; top: 0; z-index: 100; }
 .top-in { padding: 10px 18px; }
 .brand { gap: 12px; }
 .brand .logo svg { width: 42px; height: 42px; border-radius: 11px; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
@@ -565,11 +568,11 @@ footer.app-footer .heart { color: #dc2626 !important; font-weight: 700; }
       </button>
       <button type="button" class="btnEditExport format-card" data-format="docx">
         <b>Word (.docx)</b>
-        <span>Bearbeitbare Textfassung für Microsoft Word und LibreOffice.</span>
+        <span>Bearbeitbares Dokument mit farbigem Kopfbereich und gestalteten Abschnitten.</span>
       </button>
       <button type="button" class="btnEditExport format-card" data-format="odt">
         <b>OpenDocument (.odt)</b>
-        <span>Bearbeitbare Textfassung für LibreOffice und andere Office-Programme.</span>
+        <span>Bearbeitbares Dokument mit Kopfbereich, Abschnittsbalken und strukturierten Einträgen.</span>
       </button>
     </div>
 
@@ -582,7 +585,7 @@ footer.app-footer .heart { color: #dc2626 !important; font-weight: 700; }
           <li>Papierformat A4 wählen. Aktiviere „Hintergrundgrafiken“, damit Farbflächen mitgedruckt werden.</li>
           <li>Auf „Speichern“ klicken – fertig.</li>
         </ol>
-        <p class="hint">Die Word- und OpenDocument-Dateien enthalten bearbeitbaren Text. Das ursprüngliche Vorlagenlayout wird dabei vereinfacht; für die unveränderte Gestaltung ist PDF die beste Wahl.</p>
+        <p class="hint">Word und OpenDocument enthalten weiterhin bearbeitbaren Text und zusätzliche Gestaltungselemente. Die Office-Dateien sind übersichtlich und editierbar aufgebaut; die PDF-Datei bildet die gewählte Vorlage am genauesten ab.</p>
       </div>
     </details>
 
@@ -3143,7 +3146,8 @@ function makeWordHeaderPattern() {
   for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
   return bytes;
 }
-function buildWordDocument(lines, accent) {
+function buildWordDocument(lines, accent, data) {
+  const d = data || {};
   const isHeading = line => /^[A-ZÄÖÜ0-9][A-ZÄÖÜ0-9 &/.,()–—-]{2,}$/.test(line) && /[A-ZÄÖÜ]/.test(line);
   let splitAt = lines.findIndex(isHeading);
   if (splitAt < 1) splitAt = Math.min(lines.length, 4);
@@ -3255,6 +3259,198 @@ function buildWordDocument(lines, accent) {
   }
   return { body: out.join(""), pattern };
 }
+function buildOpenDocument(lines, accent, data, isLetter) {
+  data = data || {};
+  const clean = v => String(v || "").replace(/\s+/g, " ").trim();
+  const safeAccent = /^#[0-9a-f]{6}$/i.test(accent || "") ? accent.toUpperCase() : "#1F4E79";
+  const pattern = makeWordHeaderPattern();
+  const p = (value, style) => '<text:p text:style-name="' + style + '">' + xmlEsc(value) + '</text:p>';
+  const pRaw = (value, style) => '<text:p text:style-name="' + style + '">' + value + '</text:p>';
+  const colStyle = (name, width) => '<style:style style:name="' + name + '" style:family="table-column"><style:table-column-properties style:column-width="' + width + '"/></style:style>';
+  const tableStyle = (name, marginTop, marginBottom) =>
+    '<style:style style:name="' + name + '" style:family="table"><style:table-properties table:align="margins" style:width="17cm" fo:margin-top="' + marginTop + '" fo:margin-bottom="' + marginBottom + '"/></style:style>';
+  const cellStyle = (name, fill, padding, border) =>
+    '<style:style style:name="' + name + '" style:family="table-cell"><style:table-cell-properties fo:background-color="' + fill + '" fo:padding="' + padding + '" fo:border="' + (border || "none") + '" style:vertical-align="middle"/></style:style>';
+
+  const auto = [];
+  auto.push(
+    '<style:style style:name="PBody" style:family="paragraph"><style:paragraph-properties fo:margin-top="0cm" fo:margin-bottom="0.12cm" fo:line-height="115%"/><style:text-properties fo:font-family="Arial" fo:font-size="10pt" fo:color="#263445"/></style:style>',
+    '<style:style style:name="PName" style:family="paragraph"><style:paragraph-properties fo:margin-top="0cm" fo:margin-bottom="0.08cm"/><style:text-properties fo:font-family="Arial" fo:font-size="22pt" fo:font-weight="bold" fo:color="#FFFFFF"/></style:style>',
+    '<style:style style:name="PSub" style:family="paragraph"><style:paragraph-properties fo:margin-top="0cm" fo:margin-bottom="0.08cm"/><style:text-properties fo:font-family="Arial" fo:font-size="11pt" fo:color="#FFFFFF"/></style:style>',
+    '<style:style style:name="PDetail" style:family="paragraph"><style:paragraph-properties fo:margin-top="0cm" fo:margin-bottom="0.04cm"/><style:text-properties fo:font-family="Arial" fo:font-size="8.5pt" fo:color="#EAF2F8"/></style:style>',
+    '<style:style style:name="PImage" style:family="paragraph"><style:paragraph-properties fo:margin="0cm" fo:text-align="center"/><style:text-properties fo:font-size="1pt"/></style:style>',
+    '<style:style style:name="PSection" style:family="paragraph"><style:paragraph-properties fo:margin="0cm" fo:keep-with-next="always"/><style:text-properties fo:font-family="Arial" fo:font-size="10pt" fo:font-weight="bold" fo:color="#FFFFFF"/></style:style>',
+    '<style:style style:name="PEntry" style:family="paragraph"><style:paragraph-properties fo:margin="0cm" fo:line-height="115%"/><style:text-properties fo:font-family="Arial" fo:font-size="10.5pt" fo:font-weight="bold" fo:color="#202938"/></style:style>',
+    '<style:style style:name="PDate" style:family="paragraph"><style:paragraph-properties fo:margin="0cm"/><style:text-properties fo:font-family="Arial" fo:font-size="9pt" fo:font-weight="bold" fo:color="' + safeAccent + '"/></style:style>',
+    '<style:style style:name="PCompany" style:family="paragraph"><style:paragraph-properties fo:margin-left="0.45cm" fo:margin-top="0cm" fo:margin-bottom="0.08cm"/><style:text-properties fo:font-family="Arial" fo:font-size="9pt" fo:font-style="italic" fo:color="#64748B"/></style:style>',
+    '<style:style style:name="PBullet" style:family="paragraph"><style:paragraph-properties fo:margin-left="0.55cm" fo:margin-top="0cm" fo:margin-bottom="0.06cm"/><style:text-properties fo:font-family="Arial" fo:font-size="9.5pt" fo:color="#334155"/></style:style>',
+    '<style:style style:name="PSubHeading" style:family="paragraph"><style:paragraph-properties fo:margin-top="0.16cm" fo:margin-bottom="0.05cm" fo:keep-with-next="always"/><style:text-properties fo:font-family="Arial" fo:font-size="9.5pt" fo:font-weight="bold" fo:color="' + safeAccent + '"/></style:style>',
+    '<style:style style:name="PSkillLabel" style:family="paragraph"><style:paragraph-properties fo:margin="0cm"/><style:text-properties fo:font-family="Arial" fo:font-size="9pt" fo:font-weight="bold" fo:color="#263445"/></style:style>',
+    '<style:style style:name="PSkillValue" style:family="paragraph"><style:paragraph-properties fo:margin="0cm" fo:text-align="end"/><style:text-properties fo:font-family="Arial" fo:font-size="8.5pt" fo:color="#64748B"/></style:style>',
+    '<style:style style:name="PBar" style:family="paragraph"><style:paragraph-properties fo:margin="0cm" fo:line-height="1pt"/><style:text-properties fo:font-size="1pt"/></style:style>',
+    '<style:style style:name="PSpacer" style:family="paragraph"><style:paragraph-properties fo:margin-top="0cm" fo:margin-bottom="0.10cm"/><style:text-properties fo:font-size="2pt"/></style:style>',
+    '<style:style style:name="ImageFrame" style:family="graphic"><style:graphic-properties draw:stroke="none" draw:fill="none"/></style:style>'
+  );
+  auto.push(
+    tableStyle("HeaderTableStyle", "0cm", "0.24cm"),
+    tableStyle("SectionTableStyle", "0.16cm", "0.07cm"),
+    tableStyle("EntryTableStyle", "0.03cm", "0.02cm"),
+    tableStyle("SkillTableStyle", "0.02cm", "0cm"),
+    tableStyle("MeterTableStyle", "0cm", "0.10cm"),
+    colStyle("HeaderMainCol", "12.8cm"), colStyle("HeaderDecorCol", "4.2cm"),
+    colStyle("FullCol", "17cm"), colStyle("DateCol", "4.1cm"), colStyle("EntryCol", "12.9cm"),
+    colStyle("SkillLabelCol", "6cm"), colStyle("SkillValueCol", "11cm"),
+    colStyle("MeterCol", "1.7cm"),
+    cellStyle("HeaderMainCell", safeAccent, "0.28cm", "none"),
+    cellStyle("HeaderDecorCell", safeAccent, "0.12cm", "none"),
+    cellStyle("SectionCell", safeAccent, "0.12cm 0.18cm", "none"),
+    cellStyle("DateCell", "#F1F5F9", "0.08cm 0.12cm", "none"),
+    cellStyle("EntryCell", "#FFFFFF", "0.08cm 0.14cm", "none"),
+    cellStyle("SkillCell", "#FFFFFF", "0.04cm 0.12cm", "none"),
+    cellStyle("MeterFillCell", safeAccent, "0cm", "none"),
+    cellStyle("MeterEmptyCell", "#E2E8F0", "0cm", "none"),
+    '<style:style style:name="MeterRow" style:family="table-row"><style:table-row-properties style:row-height="0.12cm" style:use-optimal-row-height="false"/></style:style>'
+  );
+
+  let tableNo = 0;
+  const tableStart = (style, name) => '<table:table table:name="' + name + '" table:style-name="' + style + '">';
+  const tableEnd = '</table:table>';
+  const header = lines.slice(0, (() => {
+    const ix = lines.findIndex(line => /^[A-ZÄÖÜ0-9][A-ZÄÖÜ0-9 &/.,()–—-]{2,}$/.test(line) && /[A-ZÄÖÜ]/.test(line));
+    return ix > 0 ? ix : Math.min(lines.length, isLetter ? 2 : 4);
+  })());
+  const splitAt = header.length;
+  const rest = lines.slice(splitAt);
+  const headName = header[0] || "";
+  const headSub = header[1] || "";
+  const headDetails = header.slice(2);
+  const headLeft = p(headName, "PName") + (headSub ? p(headSub, "PSub") : "") + headDetails.map(x => p(x, "PDetail")).join("");
+  const pictureP = pattern
+    ? pRaw('<draw:frame draw:name="Dekoratives Hexagonmuster" draw:style-name="ImageFrame" text:anchor-type="as-char" svg:width="3.9cm" svg:height="1.86cm"><draw:image xlink:href="Pictures/header-pattern.png" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame>', "PImage")
+    : p(" ", "PImage");
+  const headerXml = tableStart("HeaderTableStyle", "HeaderBanner") +
+    '<table:table-column table:style-name="HeaderMainCol"/><table:table-column table:style-name="HeaderDecorCol"/>' +
+    '<table:table-row><table:table-cell table:style-name="HeaderMainCell">' + headLeft + '</table:table-cell>' +
+    '<table:table-cell table:style-name="HeaderDecorCell">' + pictureP + '</table:table-cell></table:table-row>' + tableEnd;
+
+  const section = title => {
+    tableNo++;
+    return tableStart("SectionTableStyle", "Section" + tableNo) +
+      '<table:table-column table:style-name="FullCol"/><table:table-row><table:table-cell table:style-name="SectionCell">' +
+      p(title, "PSection") + '</table:table-cell></table:table-row>' + tableEnd;
+  };
+  const dateRow = (date, title) => {
+    tableNo++;
+    return tableStart("EntryTableStyle", "Entry" + tableNo) +
+      '<table:table-column table:style-name="DateCol"/><table:table-column table:style-name="EntryCol"/>' +
+      '<table:table-row><table:table-cell table:style-name="DateCell">' + p(date, "PDate") +
+      '</table:table-cell><table:table-cell table:style-name="EntryCell">' + p(title, "PEntry") +
+      '</table:table-cell></table:table-row>' + tableEnd;
+  };
+  const skillPairs = raw => String(raw || "").split(/\r?\n/).map(clean).filter(Boolean).map(line => {
+    const m = line.match(/^(.+?)\s*(?:–|—|-|:)\s*(.+)$/);
+    return m ? [m[1], m[2]] : [line, ""];
+  });
+  const skillPercent = value => {
+    const v = clean(value);
+    if (/mutter|native|c2|fließend|fliessend|sehr gut|excellent/i.test(v)) return 1;
+    if (/c1|fortgeschritten|sehr sicher/i.test(v)) return .9;
+    if (/b2|gut|proficient/i.test(v)) return .75;
+    if (/b1|intermediate/i.test(v)) return .65;
+    if (/a2|grund|basic|beginner/i.test(v)) return .38;
+    if (/a1/i.test(v)) return .25;
+    return .5;
+  };
+  const skillRow = (label, value) => {
+    tableNo++;
+    const row = tableStart("SkillTableStyle", "Skill" + tableNo) +
+      '<table:table-column table:style-name="SkillLabelCol"/><table:table-column table:style-name="SkillValueCol"/>' +
+      '<table:table-row><table:table-cell table:style-name="SkillCell">' + p(label, "PSkillLabel") +
+      '</table:table-cell><table:table-cell table:style-name="SkillCell">' + p(value || " ", "PSkillValue") +
+      '</table:table-cell></table:table-row>' + tableEnd;
+    const filled = Math.max(1, Math.round(skillPercent(value) * 10));
+    tableNo++;
+    const meter = tableStart("MeterTableStyle", "Meter" + tableNo) +
+      Array.from({length:10}, () => '<table:table-column table:style-name="MeterCol"/>').join("") +
+      '<table:table-row table:style-name="MeterRow">' +
+      Array.from({length:10}, (_, i) => '<table:table-cell table:style-name="' + (i < filled ? "MeterFillCell" : "MeterEmptyCell") + '">' + p(" ", "PBar") + '</table:table-cell>').join("") +
+      '</table:table-row>' + tableEnd;
+    return row + meter;
+  };
+  const addSkillGroup = (title, raw, out) => {
+    const pairs = skillPairs(raw);
+    if (!pairs.length) return;
+    out.push(p(title, "PSubHeading"));
+    pairs.forEach(pair => out.push(skillRow(pair[0], pair[1])));
+  };
+
+  const out = [headerXml, p(" ", "PSpacer")];
+  const isHeading = line => /^[A-ZÄÖÜ0-9][A-ZÄÖÜ0-9 &/.,()–—-]{2,}$/.test(line) && /[A-ZÄÖÜ]/.test(line);
+  const dateRx = /^((?:\d{1,2}\/)?\d{4}\s*[–—-]\s*(?:(?:\d{1,2}\/)?\d{4}|heute|present))(?:\s{2,}|\t+)(.+)$/i;
+  let inEntry = false, entryState = 0, skipSkillText = false;
+  for (let i = 0; i < rest.length; i++) {
+    const rawLine = String(rest[i] || "").trim();
+    const line = clean(rawLine);
+    if (!line) continue;
+    if (isHeading(line)) {
+      const isSkills = /KENNTNISSE|SKILLS|COMPETENC/i.test(line);
+      inEntry = /BERUFSERFAHRUNG|PRAKTISCHE ERFAHRUNG|SCHULBILDUNG|AUSBILDUNG|EDUCATION|EXPERIENCE/i.test(line);
+      entryState = 0;
+      out.push(section(line));
+      skipSkillText = isSkills;
+      if (isSkills) {
+        addSkillGroup(data.lang === "en" ? "Languages" : "Sprachen", data.languages, out);
+        addSkillGroup(data.lang === "en" ? "IT / technical skills" : "EDV / Fachkenntnisse", data.it, out);
+        if (data.licence) out.push(p((data.lang === "en" ? "Driving licence: " : "Führerschein: ") + data.licence, "PBody"));
+      }
+      continue;
+    }
+    if (skipSkillText) continue;
+    const dm = rawLine.match(dateRx);
+    if (dm) {
+      inEntry = true; entryState = 1;
+      out.push(dateRow(dm[1], dm[2]));
+      continue;
+    }
+    if (inEntry && entryState === 1) {
+      out.push(p(line, "PCompany")); entryState = 2; continue;
+    }
+    if (inEntry && entryState === 2) {
+      out.push(p("• " + line, "PBullet")); continue;
+    }
+    if (/^(ZERTIFIKATE|CERTIFICATES|WEITERBILDUNG)/i.test(line)) {
+      out.push(p("• " + line, "PBullet")); continue;
+    }
+    out.push(p(line, "PBody"));
+  }
+
+  const contentXml = '<?xml version="1.0" encoding="UTF-8"?>' +
+    '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.2">' +
+    '<office:font-face-decls><style:font-face style:name="Arial" svg:font-family="Arial"/></office:font-face-decls>' +
+    '<office:automatic-styles>' + auto.join("") + '</office:automatic-styles>' +
+    '<office:body><office:text>' + out.join("") + '</office:text></office:body></office:document-content>';
+
+  const privacyFooter = "Deine persönlichen Daten werden ausschließlich lokal in deinem Browser verarbeitet und nicht an einen Server übertragen.";
+  const stylesXml = '<?xml version="1.0" encoding="UTF-8"?>' +
+    '<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.2">' +
+    '<office:styles><style:default-style style:family="paragraph"><style:paragraph-properties fo:margin-bottom="0.10cm"/><style:text-properties fo:font-family="Arial" fo:font-size="10pt"/></style:default-style>' +
+    '<style:style style:name="Footer" style:family="paragraph"><style:paragraph-properties fo:text-align="center" fo:border-top="0.5pt solid #CBD5E1" fo:padding-top="0.06in"/><style:text-properties fo:font-family="Arial" fo:font-size="7.5pt" fo:color="#64748B"/></style:style>' +
+    '<style:style style:name="HeartRed" style:family="text"><style:text-properties fo:color="#DC2626" fo:font-weight="bold"/></style:style></office:styles>' +
+    '<office:automatic-styles><style:page-layout style:name="PageLayout"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" style:print-orientation="portrait" fo:margin-top="1.5cm" fo:margin-bottom="1.8cm" fo:margin-left="2cm" fo:margin-right="2cm"/></style:page-layout></office:automatic-styles>' +
+    '<office:master-styles><style:master-page style:name="Standard" style:page-layout-name="PageLayout"><style:footer><text:p text:style-name="Footer">' +
+    xmlEsc(privacyFooter) + ' ' + xmlEsc("made with ") + '<text:span text:style-name="HeartRed">♥</text:span>' + xmlEsc(" in Klotzsche") +
+    '</text:p></style:footer></style:master-page></office:master-styles></office:document-styles>';
+
+  const pictureManifest = pattern ? '<manifest:file-entry manifest:full-path="Pictures/header-pattern.png" manifest:media-type="image/png"/>' : "";
+  const manifestXml = '<?xml version="1.0" encoding="UTF-8"?>' +
+    '<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2">' +
+    '<manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/>' +
+    '<manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>' +
+    '<manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/>' + pictureManifest +
+    '</manifest:manifest>';
+  return { content: contentXml, styles: stylesXml, manifest: manifestXml, pattern: pattern };
+}
+
 function zipStore(entries) {
   const encoder = new TextEncoder();
   const crcTable = new Uint32Array(256);
@@ -3310,12 +3506,10 @@ async function downloadEditable(format) {
   const base = fileBase(d) + (isLetter ? "-Anschreiben" : "-Lebenslauf");
   const privacyFooter = "Deine persönlichen Daten werden ausschließlich lokal in deinem Browser verarbeitet und nicht an einen Server übertragen.";
   const makerLead = "made with ", makerTail = " in Klotzsche";
-  const activeLayout = window.LebenslaufApp && window.LebenslaufApp.state ? window.LebenslaufApp.state.layout : null;
-  const wordDoc = format === "docx" ? buildWordDocument(lines, activeLayout && activeLayout.accent) : null;
-  const paragraphs = lines.map((line, i) => {
-    const text = xmlEsc(line);
-    return '<text:p text:style-name="' + (i === 0 ? "Title" : "Standard") + '">' + text + '</text:p>';
-  }).join("");
+  const activeLayout = isLetter ? collectLetter() : state.layout;
+  const exportAccent = activeLayout && activeLayout.accent;
+  const wordDoc = format === "docx" ? buildWordDocument(lines, exportAccent, d) : null;
+  const odtDoc = format === "odt" ? buildOpenDocument(lines, exportAccent, d, isLetter) : null;
 
   let entries;
   let mime;
@@ -3334,16 +3528,17 @@ async function downloadEditable(format) {
     mime = "application/vnd.oasis.opendocument.text";
     entries = [
       { name: "mimetype", content: mime },
-      { name: "content.xml", content: '<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.2"><office:automatic-styles><style:style style:name="Standard" style:family="paragraph"><style:paragraph-properties fo:margin-bottom="0.08in"/><style:text-properties fo:font-family="Arial" fo:font-size="11pt"/></style:style><style:style style:name="Title" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-bottom="0.2in"/><style:text-properties fo:font-family="Arial" fo:font-size="18pt" fo:font-weight="bold" fo:color="#1F4E79"/></style:style></office:automatic-styles><office:body><office:text>' + paragraphs + '</office:text></office:body></office:document-content>' },
-      { name: "styles.xml", content: '<?xml version="1.0" encoding="UTF-8"?><office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.2"><office:styles><style:default-style style:family="paragraph"><style:paragraph-properties fo:margin-bottom="0.08in"/><style:text-properties fo:font-family="Arial" fo:font-size="11pt"/></style:default-style><style:style style:name="Title" style:family="paragraph"><style:text-properties fo:font-size="18pt" fo:font-weight="bold" fo:color="#1F4E79"/></style:style><style:style style:name="Footer" style:family="paragraph"><style:paragraph-properties fo:text-align="center" fo:border-top="0.5pt solid #CBD5E1" fo:padding-top="0.06in"/><style:text-properties fo:font-family="Arial" fo:font-size="8pt" fo:color="#64748B"/></style:style><style:style style:name="HeartRed" style:family="text"><style:text-properties fo:color="#DC2626" fo:font-weight="bold"/></style:style></office:styles><office:automatic-styles><style:page-layout style:name="Mpm1"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" style:print-orientation="portrait" fo:margin-top="2cm" fo:margin-bottom="2cm" fo:margin-left="2cm" fo:margin-right="2cm"/></style:page-layout></office:automatic-styles><office:master-styles><style:master-page style:name="Standard" style:page-layout-name="Mpm1"><style:footer><text:p text:style-name="Footer">' + xmlEsc(privacyFooter) + ' ' + xmlEsc(makerLead) + '<text:span text:style-name="HeartRed">♥</text:span>' + xmlEsc(makerTail) + '</text:p></style:footer></style:master-page></office:master-styles></office:document-styles>' },
-      { name: "META-INF/manifest.xml", content: '<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/></manifest:manifest>' }
+      { name: "content.xml", content: odtDoc.content },
+      { name: "styles.xml", content: odtDoc.styles },
+      ...(odtDoc.pattern ? [{ name: "Pictures/header-pattern.png", data: odtDoc.pattern }] : []),
+      { name: "META-INF/manifest.xml", content: odtDoc.manifest }
     ];
   }
   try {
     const blob = new Blob([zipStore(entries)], { type: mime });
     const saved = await saveBlob(blob, base + "." + format);
     if (saved === false) { status("Speichern abgebrochen.", "err"); return; }
-    status("Datei " + base + "." + format + " wurde erstellt. Der Text ist bearbeitbar.", "ok");
+    status("Datei " + base + "." + format + " wurde erstellt. Text und Gestaltung sind bearbeitbar.", "ok");
   } catch (e) {
     status("Export fehlgeschlagen: " + (e && e.message ? e.message : e), "err");
   }
