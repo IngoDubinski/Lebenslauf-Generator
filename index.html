@@ -521,7 +521,7 @@ footer.app-footer .heart { color: #dc2626 !important; font-weight: 700; }
     <details class="acc" id="acc_end">
       <summary>Ort, Datum &amp; Unterschrift</summary>
       <div class="inner">
-        <label class="check"><input type="checkbox" data-k="showSignature"> Ort, Datum und Unterschriftszeile am Ende anfügen</label>
+        <label class="check"><input type="checkbox" data-k="showSignature"> Ort, Datum und Unterschriftszeile am Ende anzeigen</label>
         <div class="photo-row sigrow">
           <img class="sigThumb" alt="" hidden>
           <div>
@@ -791,7 +791,7 @@ window.SAMPLES = {
       {from:"08/2023",to:"06/2027",degree:"Oberschule – Realschulbildungsgang",school:"82. Oberschule Dresden",place:"Dresden",details:"Voraussichtlicher Abschluss: Realschulabschluss\nLieblingsfächer: Deutsch, Mathematik und Informatik"},
       {from:"08/2019",to:"07/2023",degree:"Grundschule",school:"Grundschule Dresden",place:"Dresden",details:""}],
     languages:"Deutsch – Muttersprache\nEnglisch – A2 (Grundkenntnisse)",it:"Microsoft Word: Grundkenntnisse\nMicrosoft Excel: Grundkenntnisse\nPowerPoint: Grundkenntnisse",
-    licence:"",certs:"Erste-Hilfe-Kurs, 2025",interests:"Volleyball, Lesen, Schulzeitung",showSignature:false,signPlace:"Dresden",signDate:"",lang:"de"
+    licence:"",certs:"Erste-Hilfe-Kurs, 2025",interests:"Volleyball, Lesen, Schulzeitung",showSignature:true,signPlace:"Dresden",signDate:"",lang:"de"
   }},
   hwk: { label:"HWK · Anlagenmechaniker/-in SHK", data:{
     titleBefore:"",first:"Ben",last:"Richter",titleAfter:"",headline:"Bewerbung um eine Ausbildung zum Anlagenmechaniker für Sanitär-, Heizungs- und Klimatechnik",
@@ -805,7 +805,7 @@ window.SAMPLES = {
       {from:"08/2023",to:"06/2027",degree:"Oberschule – Realschulbildungsgang",school:"Oberschule Dresden",place:"Dresden",details:"Voraussichtlicher Abschluss: Realschulabschluss\nStärken: Mathematik, Physik und Werken"},
       {from:"08/2019",to:"07/2023",degree:"Grundschule",school:"Grundschule Dresden",place:"Dresden",details:""}],
     languages:"Deutsch – Muttersprache\nEnglisch – A2 (Grundkenntnisse)",it:"Grundkenntnisse im Umgang mit PC und Smartphone",
-    licence:"",certs:"Teilnahme am Technik-Projekttag, 2025",interests:"Fahrrad reparieren, Fußball, Heimwerken",showSignature:false,signPlace:"Dresden",signDate:"",lang:"de"
+    licence:"",certs:"Teilnahme am Technik-Projekttag, 2025",interests:"Fahrrad reparieren, Fußball, Heimwerken",showSignature:true,signPlace:"Dresden",signDate:"",lang:"de"
   }},
   en:{label:"English · Apprenticeship as IT specialist",data:{
     titleBefore:"",first:"Alex",last:"Weber",titleAfter:"",headline:"Application for an apprenticeship as an IT specialist",
@@ -814,7 +814,7 @@ window.SAMPLES = {
     summary:"Motivated secondary school student with a strong interest in computers and technology. I enjoy solving problems, learning new skills and working in a team. A school internship gave me my first insight into IT support.",
     jobs:[{from:"11/2025",to:"11/2025",role:"School internship – IT support",company:"Elbe IT Services",place:"Dresden",details:"Observed workstation and software setup\nHelped prepare devices and organise equipment\nLearned about data protection and safe working practices"}],
     edu:[{from:"08/2023",to:"06/2027",degree:"Secondary school – intermediate school certificate",school:"Secondary School in Dresden",place:"Dresden",details:"Expected qualification: intermediate school certificate\nFavourite subjects: mathematics, English and computer science"}],
-    languages:"German – native\nEnglish – A2 (basic)",it:"Basic computer skills\nFirst experience with Scratch and HTML",licence:"",certs:"",interests:"Computers, cycling, team sports",showSignature:false,signPlace:"Dresden",signDate:"",lang:"en"
+    languages:"German – native\nEnglish – A2 (basic)",it:"Basic computer skills\nFirst experience with Scratch and HTML",licence:"",certs:"",interests:"Computers, cycling, team sports",showSignature:true,signPlace:"Dresden",signDate:"",lang:"en"
   }}
 };
 
@@ -2619,7 +2619,7 @@ function renderChips() {
 function renderGallery() {
   const g = $("#gallery"); g.style.minHeight = g.offsetHeight + "px"; g.innerHTML = "";
   const s = demoSample();
-  const data = Object.assign({}, s, { photo: state.silhouette, showSignature: false, jobs: s.jobs.slice(0, 2), edu: s.edu.slice(0, 2) });
+  const data = Object.assign({}, s, { photo: state.silhouette, showSignature: true, jobs: s.jobs.slice(0, 2), edu: s.edu.slice(0, 2) });
   const rank = id => { const i = similarityOrder().indexOf(id); return i < 0 ? 9999 : i; };
   allLayouts().filter(it => inFilter(it, state.filter)).sort((x, y) => rank(x.id) - rank(y.id)).forEach(it => {
     const card = document.createElement("div");
