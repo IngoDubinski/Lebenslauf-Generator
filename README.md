@@ -54,6 +54,7 @@ Die Anschreiben werden regelbasiert aus den eingegebenen Angaben erstellt, nicht
 - Das DIN-orientierte Layout ist eine Orientierung und keine zertifizierte oder vollständige Normumsetzung.
 
 ### Version 32
+- Korrektur: „am“ wird bereits bei der zentralen Erzeugung der Datumszeile entfernt – auch im DIN-Anschreiben und in der Unterschriftszeile.
 - Mehrfach ineinander kopierte Bewerbungs-/Ausbildungspräfixe werden aus der Stellenbezeichnung entfernt.
 - Die Datumszeile im Anschreiben lautet in allen Layouts **„Dresden, TT.MM.JJJJ“** – ohne „am“.
 - Der formelle Einstieg für Ausbildungsbewerbungen nennt die gefundene Ausschreibung und – falls angegeben – die Plattform.

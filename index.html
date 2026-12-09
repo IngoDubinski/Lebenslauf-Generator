@@ -1159,7 +1159,7 @@ function prepare(d, Ly) {
   };
   const signDate = (d.signDate || "").trim() || new Date().toLocaleDateString(L.locale, { day: "2-digit", month: "2-digit", year: "numeric" });
   const signPlace = (d.signPlace || d.city || "").trim();
-  return { lead, trail, fullName, up, addr, pItems, items, dateText, signLine: signPlace ? signPlace + ", " + (L.on ? L.on + " " : "") + signDate : signDate };
+  return { lead, trail, fullName, up, addr, pItems, items, dateText, signLine: signPlace ? signPlace + ", " + signDate : signDate };
 }
 
 /* ------------------------------ HTML (Vorschau + PDF) ------------------------------ */
