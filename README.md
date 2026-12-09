@@ -5,7 +5,6 @@ Ein kostenloser, lokal arbeitender Generator für Lebensläufe und Anschreiben �
 **Live:** https://ingodubinski.github.io/Lebenslauf-Generator/
 
 ## Schwerpunkte
-
 - Muster für Ausbildungsbewerbungen im **IHK-Bereich** (z. B. Kaufmann/-frau für Büromanagement)
 - Muster für Ausbildungsbewerbungen im **HWK-Handwerk** (z. B. Anlagenmechaniker/-in für Sanitär-, Heizungs- und Klimatechnik)
 - Lebenslauf-Beispiele für Schülerinnen und Schüler, Schulabgänger und Berufseinsteiger
@@ -17,7 +16,6 @@ Ein kostenloser, lokal arbeitender Generator für Lebensläufe und Anschreiben �
 - Als Progressive Web App installierbar und offline nutzbar
 
 ## Datenschutz
-
 Alle persönlichen Angaben, Fotos und Unterschriften werden ausschließlich lokal im Browser auf dem eigenen Gerät verarbeitet. Die Anwendung überträgt diese persönlichen Daten nicht an einen Server. Es gibt keinen Account und keine Analyse- oder Trackingdienste. PDFs werden ebenfalls lokal erstellt.
 
 Auf jeder Ansicht und in den exportierten Dokumenten erscheint der Hinweis zur lokalen Verarbeitung. Der Footer lautet „made with ❤️ in Klotzsche“.
@@ -25,32 +23,45 @@ Auf jeder Ansicht und in den exportierten Dokumenten erscheint der Hinweis zur l
 Wichtig: Bei gemeinsam genutzten Geräten nach dem Erstellen der Bewerbung die Daten sichern und anschließend bei Bedarf aus dem Browser löschen.
 
 ## Verwendung
-
 Die Website direkt öffnen oder die `index.html` lokal im Browser starten. Für die Veröffentlichung genügt GitHub Pages:
-
 1. Repository → **Settings → Pages**
 2. **Deploy from a branch**
 3. Branch `main`, Ordner `/ (root)`
 4. Speichern
 
 ## Hinweise zu den Vorlagen
-
 Die IHK- und HWK-Beispiele sind Muster zur Orientierung. Berufsbezeichnungen, Ausbildungsdauer, Voraussetzungen und Ansprechpartner müssen anhand der konkreten Ausbildungsanzeige geprüft werden. Bewerbungsfoto, Geburtsdatum, Staatsangehörigkeit und Familienstand sind keine Pflichtangaben und können weggelassen werden.
 
 Die Anschreiben werden regelbasiert aus den eingegebenen Angaben erstellt, nicht durch KI. Bitte jeden Text vor dem Versand prüfen und individuell an den Betrieb und die konkrete Ausbildungsstelle anpassen.
 
 ## Technik
-
 - Eine einzelne HTML-Datei mit CSS und JavaScript
 - Keine Frameworks, keine Build-Schritte und keine externen Laufzeitbibliotheken
 - Browser-Speicher (`localStorage`) für Entwürfe
 - PDF-Erstellung direkt auf dem Gerät
 - Service Worker und Web-App-Manifest für Offline-Nutzung
 
-## Lizenz
+## Versionshistorie
+### Version 30
+- Bewerbungsfoto im Zuschnitt-Editor von **60 bis 300 %** skalierbar.
+- Zoom-out zeigt das Foto zentriert mit neutralem Rand.
 
+### Version 31
+- Anschreibentexte für Ausbildungsbewerbungen sprachlich aktualisiert.
+- Der Ton „Modern & persönlich“ wirkt auch bei Ausbildungsbewerbungen.
+- Schulabschluss und Verfügbarkeit werden verständlicher formuliert.
+- Gehaltsvorstellungen werden bei Ausbildungsbewerbungen nicht in den Brieftext übernommen.
+- Das DIN-orientierte Layout ist eine Orientierung und keine zertifizierte oder vollständige Normumsetzung.
+
+### Version 32
+- Mehrfach ineinander kopierte Bewerbungs-/Ausbildungspräfixe werden aus der Stellenbezeichnung entfernt.
+- Die Datumszeile im Anschreiben lautet in allen Layouts **„Dresden, TT.MM.JJJJ“** – ohne „am“.
+- Der formelle Einstieg für Ausbildungsbewerbungen nennt die gefundene Ausschreibung und – falls angegeben – die Plattform.
+- Der Ausbildungsbeginn wird natürlich formuliert, z. B. „Ich kann die Ausbildung im August 2027 beginnen.“
+- Der moderne Schlusssatz unterscheidet zwischen Ausbildungs- und regulären Stellenbewerbungen.
+
+## Lizenz
 MIT License.
 
 ---
-
 Technische Ausgangsbasis: [Lebenslauf-Ersteller von Brickey8171](https://github.com/Brickey8171/Lebenslauf), MIT-lizenziert und für deutsche Ausbildungsbewerbungen angepasst.

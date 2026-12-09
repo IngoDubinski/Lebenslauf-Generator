@@ -748,8 +748,8 @@ footer.app-footer .heart { color: #dc2626 !important; font-weight: 700; }
     <h3>Foto zuschneiden</h3>
     <p class="hint">Bild mit dem Finger oder der Maus verschieben, mit dem Regler vergrößern.</p>
     <div class="crop-wrap"><canvas id="cropCanvas" width="300" height="400" aria-label="Zuschnitt"></canvas></div>
-    <label for="cropZoom">Vergrößerung</label>
-    <input type="range" id="cropZoom" min="100" max="300" step="1" value="100">
+    <label for="cropZoom">Bildgröße (60–300 %)</label>
+    <input type="range" id="cropZoom" min="60" max="300" step="1" value="100">
     <label for="cropBright">Helligkeit</label>
     <input type="range" id="cropBright" min="-40" max="40" step="1" value="0">
     <label class="check"><input type="checkbox" id="cropGray"> Schwarz-Weiß</label>
@@ -1565,23 +1565,30 @@ const LETTER = {
     close: { formal: "Mit freundlichen Grüßen", modern: "Mit freundlichen Grüßen" },
     co: "Ihrem Unternehmen",
     intro: (o) => o.apprenticeship
-      ? (o.source ? `mit großem Interesse habe ich Ihre Anzeige für einen Ausbildungsplatz als ${o.job} auf ${o.source} gelesen. Hiermit bewerbe ich mich bei Ihnen.` : `hiermit bewerbe ich mich bei ${o.coDat} um einen Ausbildungsplatz als ${o.job}.`)
-      : (o.modern ? `die Position als ${o.job} bei ${o.coDat} hat mich sofort angesprochen${o.source ? " – ich bin auf " + o.source + " darauf aufmerksam geworden" : ""}. Deshalb bewerbe ich mich bei Ihnen.` : (o.source ? `mit großem Interesse habe ich Ihre Stellenausschreibung für die Position als ${o.job} auf ${o.source} gelesen. Hiermit bewerbe ich mich bei ${o.coDat}.` : `hiermit bewerbe ich mich bei ${o.coDat} um die Position als ${o.job}.`)),
+      ? (o.modern
+        ? (o.source ? `ich bewerbe mich bei ${o.coDat} um einen Ausbildungsplatz als ${o.job}. Ihr Ausbildungsangebot habe ich auf der Plattform ${o.source} gefunden.` : `ich bewerbe mich bei ${o.coDat} um einen Ausbildungsplatz als ${o.job}.`)
+        : (o.source ? `Ihre Ausschreibung für einen Ausbildungsplatz als ${o.job} habe ich auf der Plattform ${o.source} gefunden. Deshalb bewerbe ich mich bei Ihnen.` : `ich bewerbe mich bei ${o.coDat} um einen Ausbildungsplatz als ${o.job}.`))
+      : (o.modern ? `die Position als ${o.job} bei ${o.coDat} hat mich angesprochen${o.source ? " – aufmerksam geworden bin ich darauf über " + o.source : ""}. Deshalb bewerbe ich mich bei Ihnen.` : (o.source ? `über ${o.source} bin ich auf Ihre Stellenausschreibung für die Position als ${o.job} aufmerksam geworden. Deshalb bewerbe ich mich bei ${o.coDat}.` : `ich bewerbe mich bei ${o.coDat} um die Position als ${o.job}.`)),
     now: (r, c) => `Derzeit bin ich als ${r}${c ? " bei " + c : ""} tätig`, past: (r, c) => `Zuletzt war ich als ${r}${c ? " bei " + c : ""} tätig`,
     years: n => ` und bringe insgesamt ${n} Jahre Berufserfahrung mit.`, dot: ".",
     tasks: l => ` Zu meinen Aufgaben zählten: ${l.join("; ")}.`,
-    edu: (dg, sc) => `Meine schulische Laufbahn (${dg}${sc ? ", " + sc : ""}) hat mir eine gute Grundlage für diese Aufgabe gegeben.`,
-    vocational: (dg, sc) => `Meine Berufsausbildung (${dg}${sc ? ", " + sc : ""}) hat mir eine gute Grundlage für diese Aufgabe gegeben.`,
-    skills: l => `Sicher bin ich im Umgang mit ${l}.`, strengths: s => `Zu meinen Stärken zählen ${s}.`,
-    motiv: () => "Besonders reizt mich die Möglichkeit, mein Wissen einzubringen und mich in Ihrem Team weiterzuentwickeln.",
+    edu: () => "Während meiner Schulzeit habe ich wichtige Grundlagen erworben.",
+    vocational: (dg, sc) => `In meiner Berufsausbildung als ${dg}${sc ? " bei " + sc : ""} habe ich praktische Kenntnisse erworben.`,
+    skills: l => `Zu meinen Kenntnissen gehören ${l}.`, strengths: s => `Zu meinen Stärken zählen ${s}.`,
+    motiv: () => "Besonders interessiert mich, die Aufgaben des Berufs kennenzulernen und mich fachlich weiterzuentwickeln.",
     avail: s => `Ich stehe Ihnen ${s} zur Verfügung.`, salary: s => `Meine Gehaltsvorstellung liegt bei ${s}.`,
-    end: m => m ? "Ich freue mich darauf, Sie in einem persönlichen Gespräch zu überzeugen." : "Über die Einladung zu einem persönlichen Gespräch freue ich mich sehr.",
+    end: (modern, apprenticeship) => modern
+      ? (apprenticeship ? "Gern erläutere ich Ihnen in einem persönlichen Gespräch, warum ich mich für diese Ausbildung interessiere." : "Gern erläutere ich Ihnen in einem persönlichen Gespräch, warum mich diese Position interessiert.")
+      : "Über eine Einladung zu einem persönlichen Gespräch freue ich mich.",
     mod: {
       now: (r, c) => `Aktuell arbeite ich als ${r}${c ? " bei " + c : ""}`,
       years: n => ` und habe dabei rund ${n} Jahre Erfahrung gesammelt.`, tasks: l => ` Mein Alltag dort: ${l.join("; ")}.`,
       skills: l => `Im Alltag arbeite ich sicher mit ${l}.`, strengths: s => `Was mich ausmacht: ${s}.`,
-      motiv: () => "Ich möchte mein Wissen einbringen und gemeinsam mit Ihrem Team wachsen.",
-      avail: s => `Ich kann ${s} bei Ihnen starten.`, salary: s => `Mein Gehaltswunsch: ${s}.`
+      motiv: () => "Ich möchte Neues lernen, Verantwortung übernehmen und mich Schritt für Schritt in die Aufgaben einarbeiten.",
+      avail: s => `Ich kann ${s} bei Ihnen beginnen.`, salary: s => `Mein Gehaltswunsch: ${s}.`,
+      end: (modern, apprenticeship) => apprenticeship
+        ? "Gern erläutere ich Ihnen in einem persönlichen Gespräch, warum ich mich für diese Ausbildung interessiere."
+        : "Gern erläutere ich Ihnen in einem persönlichen Gespräch, warum mich diese Position interessiert."
     }
   },
   en: {
@@ -1635,10 +1642,25 @@ const LETTER = {
   }
 };
 const lcStrip = s => String(s || "").trim().replace(/[.;,!\s]+$/, "");
+function normalizeApplicationJob(value) {
+  let job = String(value || "").replace(/\s+/g, " ").trim();
+  const prefixes = [
+    /^Bewerbung\s+um\s+(?:(?:einen|eine|ein)\s+)?(?:Ausbildungsplatz|Ausbildung)\s+(?:als|zum|zur)\s+/i,
+    /^(?:Ausbildungsplatz|Ausbildung)\s+(?:als|zum|zur)\s+/i,
+    /^Bewerbung\s+als\s+/i
+  ];
+  for (let i = 0; i < 5; i++) {
+    const before = job;
+    for (const prefix of prefixes) job = job.replace(prefix, "").trim();
+    if (job === before) break;
+  }
+  return job.replace(/^[\s:–—-]+|[\s.;,]+$/g, "").trim();
+}
 function letterBody(d, lt) { // Brieftext (ohne Anrede/Gruß) aus Lebenslauf-Daten + Angaben
   const lang = LETTER[d.lang] ? d.lang : "de", modern = lt.tone === "modern", T = modern ? Object.assign({}, LETTER[lang], LETTER[lang].mod) : LETTER[lang];
-  const job = (lt.job || "").trim() || (d.headline || "").trim() || "…", company = (lt.company || "").trim();
-  const apprenticeship = /ausbildung|ausbildungsplatz|lehrstelle|apprenticeship/i.test(job);
+  const rawJob = (lt.job || "").trim() || (d.headline || "").trim() || "…";
+  const apprenticeship = /ausbildung|ausbildungsplatz|lehrstelle|apprenticeship/i.test(rawJob);
+  const job = normalizeApplicationJob(rawJob) || rawJob, company = (lt.company || "").trim();
   const coDat = lang === "hu" ? (company ? `a(z) ${company} cégnél` : T.co) : (company || T.co);
   const source = (lt.source || "").trim();
   const jobs = (d.jobs || []).filter(e => e && (e.role || e.company)), edu = (d.edu || []).filter(e => e && (e.degree || e.school)), training = (d.training || []).filter(e => e && (e.degree || e.school));
@@ -1662,16 +1684,20 @@ function letterBody(d, lt) { // Brieftext (ohne Anrede/Gruß) aus Lebenslauf-Dat
     const tk = String(lj.details || "").split("\n").map(lcStrip).filter(Boolean).slice(0, 2);
     if (tk.length) p2 += T.tasks(tk);
   } else if (training.length) { const e = training[0]; p2 = T.vocational((e.degree || "").trim() || (e.school || "").trim(), e.degree ? (e.school || "").trim() : ""); }
-  else if (edu.length) { const e = edu[0]; p2 = T.edu((e.degree || "").trim() || (e.school || "").trim(), e.degree ? (e.school || "").trim() : ""); }
+  else if (edu.length && !apprenticeship) { const e = edu[0]; p2 = T.edu((e.degree || "").trim() || (e.school || "").trim(), e.degree ? (e.school || "").trim() : ""); }
   if (apprenticeship && edu.length) {
     const e = edu[0], qualification = String(e.details || "").split("\n").find(x => /abschluss/i.test(x));
-    p2 += (p2 ? " " : "") + `Zurzeit besuche ich ${e.school || "die Schule"}${qualification ? ". " + qualification.replace(/^Voraussichtlicher Abschluss:\s*/i, "Mein voraussichtlicher Abschluss ist ") : ""}.`;
+    const end = String(e.to || "").match(/^(\d{1,2})\/(\d{4})$/);
+    const months = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+    const completion = end ? `im ${months[Number(end[1]) - 1]} ${end[2]}` : "";
+    const qualificationText = qualification ? ` meinen Schulabschluss (${qualification.replace(/^Voraussichtlicher Abschluss:\s*/i, "").trim()}) erwerben` : " die Schule abschließen";
+    p2 += (p2 ? " " : "") + `Derzeit gehe ich noch zur Schule${completion || qualification ? " und werde voraussichtlich" + (completion ? " " + completion : "") + qualificationText : ""}.`;
   }
   // „Thema: Niveau" (z. B. „MS Office: gute Kenntnisse") → das Thema; „Thema: A, B, C" → die genannten Punkte
   const LEVEL = /(grund|gut|sehr|kenntnis|fortgeschritten|experte|expert|basis|anfänger|profi|erfahren|sicher|advanced|basic|good|fluent|proficient|intermediate|beginner|excellent|jó|kiváló|alap|haladó|közép|^[abc][12]\b|\d+\s*%|\d\s*\/\s*\d)/i;
   const its = []; String(d.it || "").split("\n").map(s => s.trim()).filter(Boolean).forEach(l => {
     const m = l.match(/^([^:]{1,40}):\s*(.+)$/);
-    const parts = m ? (LEVEL.test(m[2]) ? [m[1]] : m[2].split(/\s*[,;]\s*/)) : [l];
+    const parts = m ? (LEVEL.test(m[2]) ? [m[1] + " (" + m[2] + ")"] : m[2].split(/\s*[,;]\s*/)) : [l];
     parts.forEach(x => { x = x.trim(); if (x && its.indexOf(x) < 0) its.push(x); });
   });
   its.length = Math.min(its.length, 4);
@@ -1684,7 +1710,9 @@ function letterBody(d, lt) { // Brieftext (ohne Anrede/Gruß) aus Lebenslauf-Dat
   out.push(p3);
   // Verfügbarkeit, Gehalt, Schluss
   const start = lcStrip(lt.start), sal = lcStrip(lt.salary);
-  out.push([start ? T.avail(start) : "", sal ? T.salary(sal) : "", T.end(modern)].filter(Boolean).join(" "));
+  const apprenticeshipStart = start.replace(/^zum Ausbildungsbeginn\s*/i, "");
+  const availability = start ? (apprenticeship ? `Ich kann die Ausbildung ${apprenticeshipStart} beginnen.` : T.avail(start)) : "";
+  out.push([availability, sal && !apprenticeship ? T.salary(sal) : "", T.end(modern, apprenticeship)].filter(Boolean).join(" "));
   return out.join("\n\n");
 }
 const LETTER_LAYOUTS = [["klassisch", "Klassisch"], ["schlicht", "Schlicht"], ["band", "Farbband"], ["balken", "Balken links"], ["zentriert", "Zentriert"], ["zweispaltig", "Kopf zweispaltig"], ["spalte", "Seitenspalte"], ["box", "Namensbox"], ["elegant", "Elegant (Serif)"], ["hexBand", "Banner: Sechsecke"], ["polyBand", "Banner: Low-Poly"], ["dotsBand", "Banner: Rasterpunkte"], ["chevBand", "Banner: Pfeile"], ["planBand", "Banner: Bauplan-Raster"], ["mosaikBand", "Banner: Mosaik"], ["stadtBand", "Banner: Balkenstadt"], ["zickBand", "Banner: Zickzack-Kante"], ["schraegBand", "Banner: Schrägstreifen"], ["din", "Geschäftsbrief (DIN-Stil)"], ["initiale", "Monogramm-Block"], ["fussleiste", "Kontaktleiste unten"], ["rand", "Farbrand links"], ["eckdreieck", "Eckdreieck"], ["gradBand", "Farbverlauf-Banner"], ["welleBand", "Banner mit Welle"], ["schraegBand2", "Schräges Banner"], ["diagBand", "Diagonale Streifen + Namensfeld"], ["kreisTitel", "Name mit Kreis"], ["grauBlock", "Namensfeld + grauer Block"], ["dreiStreifen", "Drei Farbstreifen"], ["grossName", "Großer Name"], ["vTitel", "Balken + Kontakt rechts"], ["spalteDunkel", "Dunkle Seitenspalte"], ["rahmen", "Doppelter Rahmen"], ["maschine", "Schreibmaschine"], ["fussWelle", "Welle unten"], ["nachtKlassisch", "Nacht: Klassisch"], ["nachtHex", "Nacht: Sechsecke"], ["nachtNeon", "Nacht: Neon-Linie"], ["nachtSeite", "Nacht: Seitenspalte"], ["nachtMosaik", "Nacht: Mosaik"], ["nachtPlan", "Nacht: Bauplan"], ["nachtKarte", "Nacht: Karte"], ["nachtStadt", "Nacht: Balkenstadt"], ["pastell", "Pastellpapier"], ["creme", "Cremepapier"], ["hexEcke", "Sechseck-Ecke"], ["punktEcke", "Punktraster-Ecke"], ["stufen", "Stufen-Ecke"], ["streifenRand", "Streifen am Rand"], ["etikett", "Pfeil-Etikett"], ["doppelLinie", "Doppellinie oben"], ["spaltenKopf", "Dreispaltiger Kopf"], ["halbBlock", "Halbblock schräg"], ["initialGross", "Große Initiale"], ["diamant", "Elegant mit Rauten"], ["kachel", "Kacheln oben rechts"], ["linienKopf", "Linien-Banner"]];
@@ -1762,11 +1790,18 @@ function buildLetterHtml(d, layoutIn, lt, forPrint, fit) {
   else if (lay === "spalteDunkel") side = P(base(fs + 4, onA, "font-weight:bold;margin:0 0 8pt 0;"), name) + stack.map(x => P(base(fs - 1.5, onA, "margin:0 0 5pt 0;overflow-wrap:anywhere;opacity:0.92;"), esc(x))).join("");
   else if (lay === "spalte") side = P(base(fs + 4, a, "font-weight:bold;margin:0 0 8pt 0;"), name) + stack.map(x => P(base(fs - 1.5, "#444444", "margin:0 0 5pt 0;overflow-wrap:anywhere;"), esc(x))).join("");
   const company = (lt.company || "").trim(), contact = (lt.contact || "").trim();
-  const rec = [company, contact ? T.attn + contact : "", (lt.street || "").trim(), [lt.zip, lt.city].map(s => (s || "").trim()).filter(Boolean).join(" ")].filter(Boolean);
+  const contactName = contact.replace(/^(frau|herr|herrn)\s+/i, "").trim();
+  const recipientContact = contact ? (lang === "de"
+    ? (lt.gender === "f" ? "Frau " + contactName : lt.gender === "m" ? "Herrn " + contactName : contactName)
+    : (lay === "din" ? contact : T.attn + contact)) : "";
+  const rec = [company, recipientContact, (lt.street || "").trim(), [lt.zip, lt.city].map(s => (s || "").trim()).filter(Boolean).join(" ")].filter(Boolean);
   const recipient = rec.length ? P(base(fs, "#222222", "margin:0 0 22pt 0;"), rec.map(esc).join("<br>")) : "";
-  const dateLine = P(base(fs, "#222222", "margin:0 0 22pt 0;text-align:right;"), esc(X.signLine));
-  const job = (lt.job || "").trim() || (d.headline || "").trim();
-  const subj = P(base(fs + 0.5, "#111111", "font-weight:bold;margin:0 0 16pt 0;"), esc(T.subject(job || "…", /ausbildung|ausbildungsplatz|lehrstelle|apprenticeship/i.test(job || "")) + ((lt.ref || "").trim() ? T.ref(lt.ref.trim()) : "")));
+  const letterDate = X.signLine.replace(/,\s*am\s+/i, ", ");
+  const dateLine = P(base(fs, "#222222", "margin:0 0 22pt 0;text-align:right;"), esc(letterDate));
+  const dinDateLine = dateLine;
+  const rawJob = (lt.job || "").trim() || (d.headline || "").trim();
+  const job = normalizeApplicationJob(rawJob) || rawJob;
+  const subj = P(base(fs + 0.5, "#111111", "font-weight:bold;margin:0 0 16pt 0;"), esc(T.subject(job || "…", /ausbildung|ausbildungsplatz|lehrstelle|apprenticeship/i.test(rawJob || "")) + ((lt.ref || "").trim() ? T.ref(lt.ref.trim()) : "")));
   const full = [d.first, d.last].map(s => (s || "").trim()).filter(Boolean).join(" ");
   const gn = (lt.gender || "none");
   const toks = contact.replace(/^(frau|herr|ms|mr|mrs)\.?\s+/i, "").split(/\s+/).filter(Boolean), sur = toks.pop() || "";
@@ -1984,8 +2019,8 @@ const I18N_ROWS = [
   ["Passt nicht auf 1 Seite – bitte Inhalte kürzen", "Does not fit on 1 page – please shorten the content", "Nem fér el 1 oldalon – kérlek rövidíts"],
   ["ca. {0} Seite (A4)", "approx. {0} page (A4)", "kb. {0} oldal (A4)"], ["ca. {0} Seiten (A4)", "approx. {0} pages (A4)", "kb. {0} oldal (A4)"],
   // Foto-Editor
-  ["Bild mit dem Finger oder der Maus verschieben, mit dem Regler vergrößern.", "Drag the image with your finger or the mouse, zoom with the slider.", "Told el a képet ujjal vagy egérrel, nagyítsd a csúszkával."],
-  ["Zuschnitt", "Crop", "Körbevágás"], ["Vergrößerung", "Zoom", "Nagyítás"], ["Helligkeit", "Brightness", "Fényerő"], ["Schwarz-Weiß", "Black and white", "Fekete-fehér"],
+  ["Bild mit dem Finger oder der Maus verschieben, mit dem Regler verkleinern oder vergrößern.", "Drag the image with your finger or the mouse; zoom out or in with the slider.", "Told el a képet ujjal vagy egérrel; kicsinyítsd vagy nagyítsd a csúszkával."],
+  ["Zuschnitt", "Crop", "Körbevágás"], ["Bildgröße (60–300 %)", "Image size (60–300%)", "Képméret (60–300%)"], ["Helligkeit", "Brightness", "Fényerő"], ["Schwarz-Weiß", "Black and white", "Fekete-fehér"],
   ["Rundung als Hilfslinie zeigen", "Show the rounding as a guide", "Kerekítés mutatása segédvonalként"],
   ["Zurücksetzen", "Reset", "Visszaállítás"], ["Abbrechen", "Cancel", "Mégse"], ["Übernehmen", "Apply", "Alkalmaz"],
   // Schritt 4
@@ -2309,8 +2344,12 @@ function setPhoto(url) {
 function drawCrop(canvas, img, crop, guide) {
   const W = canvas.width, H = canvas.height, c = canvas.getContext("2d");
   const s = Math.max(W / img.width, H / img.height) * crop.zoom, w = img.width * s, h = img.height * s;
+  // Bei Zoom-out das Bild mittig mit neutralem Rand zeigen; bei Zoom-in
+  // bleibt die bisherige verschiebbare Ausschnittlogik erhalten.
+  const x = w >= W ? -(w - W) * crop.px : (W - w) / 2;
+  const y = h >= H ? -(h - H) * crop.py : (H - h) / 2;
   c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
-  c.drawImage(img, -(w - W) * crop.px, -(h - H) * crop.py, w, h);
+  c.drawImage(img, x, y, w, h);
   if (crop.gray || crop.bright) {
     const id = c.getImageData(0, 0, W, H), p = id.data, add = crop.bright * 2.55;
     for (let i = 0; i < p.length; i += 4) {
@@ -2320,7 +2359,7 @@ function drawCrop(canvas, img, crop, guide) {
     }
     c.putImageData(id, 0, 0);
   }
-  if (guide) { // Hilfslinie: Bereich außerhalb des Kreises abdunkeln
+  if (guide) {
     c.save(); c.fillStyle = "rgba(15,23,42,.5)"; c.beginPath(); c.rect(0, 0, W, H); c.arc(W / 2, H / 2, Math.min(W, H) / 2, 0, Math.PI * 2, true); c.fill("evenodd"); c.restore();
   }
 }
