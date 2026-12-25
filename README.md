@@ -91,3 +91,10 @@ Hinweis: Im Druckdialog 100 % Skalierung und deaktivierte Kopf-/Fußzeilen verwe
 ### Version 36
 - DIN-5008-Briefeditor: Absender- und Kontaktdaten rechts oben angeordnet; Rücksendezeile und Empfängeranschrift bleiben links im Anschriftenfeld. Logo bei Bedarf links oben.
 - DOCX-Kopfzeile: Absender- und Kontaktdaten rechtsbündig.
+
+
+### Version 37
+- Druckansicht ohne Quellen-/Lizenzhinweis.
+- Empfängeranschrift beginnt 5 mm innerhalb des Anschriftenfelds auf der 25-mm-Fluchtlinie.
+- Datum im rechten Informationsbereich tiefer gesetzt (Form B 68 mm, Form A 50 mm).
+- Fußzeile kompakter gesetzt, damit sie vollständig auf Seite 1 bleibt.
