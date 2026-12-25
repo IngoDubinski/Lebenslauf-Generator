@@ -308,9 +308,7 @@
             left: 20mm;
             top: 62.7mm;
             width: 85mm;
-            height: 27.3mm;
-            /* 6 lines */
-            box-sizing: border-box;
+            height: 27.3mm;\n            /* 6 lines; Textbeginn 5 mm eingerückt = Fluchtlinie 25 mm */\n            padding-left: 5mm;\n            box-sizing: border-box;
         }
 
         .window-address p {
@@ -323,7 +321,7 @@
         }
 
         /* Informationsblock / Bezugszeichenzeile */
-        .info-block { position:absolute; right:20mm; top:50mm; width:75mm; font-size:10pt; text-align:right; line-height:1.35; }
+        .info-block { position:absolute; right:20mm; top:68mm; width:65mm; font-size:10pt; text-align:right; line-height:1.35; }
         .info-contact { display:none; }
         .info-date { margin-top:0; }
 
@@ -413,9 +411,7 @@
             top: 44.7mm;
         }
 
-        .a4-page[data-format="formA"] .info-block {
-            top: 32mm;
-        }
+        .a4-page[data-format="formA"] .info-block {\n            top: 50mm;\n        }
 
         .a4-page[data-format="formA"] .letter-content {
             top: 85mm;
@@ -454,8 +450,7 @@
         }
         .home-link { color:white; text-decoration:none; font-size:13px; font-weight:600; padding:8px 12px; border:1px solid rgba(255,255,255,.3); border-radius:6px; background:rgba(255,255,255,.12); }
         .home-link:hover { background:rgba(255,255,255,.25); }
-        .source-credit { max-width:1400px; margin:8px auto 0; color:rgba(255,255,255,.85); font-size:11px; text-align:right; }
-        .source-credit a { color:white; }
+        .source-credit { display:none !important; }
         .pb-profile-tools { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 4px; }
         .pb-profile-tools button { flex:1 1 180px; }
         .pb-profile-note { color:var(--text-light); font-size:12px; line-height:1.4; margin-top:5px; }
@@ -507,19 +502,10 @@
         /* Footer on DIN page */
         .page-footer {
             position: absolute;
-            bottom: 5mm;
-            left: 25mm;
-            right: 20mm;
-            font-size: 7.5pt;
+            bottom: 7mm;\n            left: 25mm;\n            right: 20mm;\n            font-size: 6.5pt;
             color: #555;
             border-top: 0.5pt solid #ccc;
-            padding-top: 2mm;
-            display: flex;
-            gap: 8mm;
-            line-height: 1.4;
-        }
-        .page-footer .footer-col { flex: 1; }
-        .page-footer .footer-col p { margin: 0; }
+            padding-top: 1.5mm;\n            display: flex;\n            gap: 4mm;\n            line-height: 1.2;\n        }\n        .page-footer .footer-col { flex: 1; min-width: 0; }\n        .page-footer .footer-col p { margin: 0; white-space: nowrap; }
 
         /* Reference Line */
         .reference-line {
