@@ -86,3 +86,8 @@ Hinweis: Im Druckdialog 100 % Skalierung und deaktivierte Kopf-/Fußzeilen verwe
 - Unterstreichung der Rücksendeangabe entfernt.
 - Export als echtes, editierbares DOCX (OOXML), ohne externe Bibliotheken. Betreff, Anrede, Absätze und Anlagen werden übernommen.
 - DOCX ist die bearbeitbare Word-Fassung; für maßhaltige Falz-/Lochmarken und Fensterumschlag bleibt die Druck-/PDF-Ausgabe maßgeblich.
+
+
+### Version 36
+- DIN-5008-Briefeditor: Absender- und Kontaktdaten rechts oben angeordnet; Rücksendezeile und Empfängeranschrift bleiben links im Anschriftenfeld. Logo bei Bedarf links oben.
+- DOCX-Kopfzeile: Absender- und Kontaktdaten rechtsbündig.
