@@ -25,7 +25,7 @@
   <script>
     (async function () {
       const status = document.getElementById("status");
-      const VERSION = "lebenslauf-de-v34";
+      const VERSION = "lebenslauf-de-v35";
       const waitForWorker = worker => new Promise((resolve, reject) => {
         if (worker.state === "activated") return resolve();
         const onChange = () => {
@@ -60,7 +60,7 @@
         const dinResponse = await fetch("./din5008.html?verify=" + VERSION + "-" + Date.now(), { cache: "no-store" });
         if (!dinResponse.ok) throw new Error("Der DIN-5008-Editor antwortet mit HTTP " + dinResponse.status + ".");
         const dinSource = await dinResponse.text();
-        if (!dinSource.includes("DIN 5008 Editor") || !dinSource.includes("mark-hole")) {
+        if (!dinSource.includes("DIN-5008-Briefeditor") || !dinSource.includes("function exportDocx") || !dinSource.includes("mark-hole")) {
           throw new Error("GitHub Pages liefert noch nicht den erwarteten DIN-5008-Editor aus.");
         }
         status.textContent = "Neue Version bestätigt. Die Anwendung wird geöffnet …";
