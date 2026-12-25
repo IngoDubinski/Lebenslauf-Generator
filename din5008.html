@@ -541,8 +541,9 @@
         }
 
         /* Letter Logo */
-        .letter-logo { position:absolute; top:10mm; right:20mm; max-width:50mm; max-height:20mm; object-fit:contain; }
-        .letterhead-sender { position:absolute; top:10mm; left:25mm; width:85mm; max-height:30mm; overflow:hidden; color:#111; font-size:9pt; line-height:1.35; }
+        .letter-logo { position:absolute; top:10mm; left:25mm; max-width:50mm; max-height:20mm; object-fit:contain; }
+        /* Absender-Informationsblock rechts oben; Rücksendezeile bleibt links über dem Anschriftenfeld. */
+        .letterhead-sender { position:absolute; top:10mm; right:20mm; left:auto; width:75mm; max-height:38mm; overflow:hidden; color:#111; font-size:9pt; line-height:1.35; text-align:right; }
         .letterhead-sender .sender-name { font-size:11pt; font-weight:700; margin-bottom:1.5mm; }
         .letterhead-sender p { margin:0; padding:0; }
         .letterhead-sender .sender-contact { margin-top:1.5mm; font-size:8.5pt; }
@@ -1528,7 +1529,7 @@ function makeZip(files){const enc=new TextEncoder(),locals=[],centrals=[];let of
 function exportDocx(){
  const g=id=>($(id)?.value||'').trim(),fmt=document.querySelector('input[name="dinFormat"]:checked')?.value||'formB',aTop=fmt==='formA'?44.7:62.7,cTop=fmt==='formA'?85:98.4,rTop=fmt==='formA'?27:45;
  const sender=[g('senderName'),g('senderSchool'),g('senderCO')?'c/o '+g('senderCO').replace(/^c\/o\s*/i,''):'',g('senderStreet'),g('senderCity')].filter(Boolean),contact=[g('senderPhone')?'Tel: '+g('senderPhone'):'',g('senderEmail')].filter(Boolean).join(' · '),returnLine=[g('senderName'),g('senderSchool'),g('senderStreet'),g('senderCity')].filter(Boolean).join(' · ');
- const header=sender.map((x,i)=>docxParagraph(x,{bold:i===0,size:i===0?22:18,after:0,line:240})).join('')+(contact?docxParagraph(contact,{size:17,after:0,line:220}):'')+docxParagraph(returnLine,{size:16,after:0,before:Math.round((rTop-10)*56.7),line:210});
+ const header=sender.map((x,i)=>docxParagraph(x,{bold:i===0,size:i===0?22:18,align:'right',after:0,line:240})).join('')+(contact?docxParagraph(contact,{size:17,align:'right',after:0,line:220}):'')+docxParagraph(returnLine,{size:16,after:0,before:Math.round((rTop-10)*56.7),line:210});
  const h1='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'+header+'</w:hdr>',h2='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"></w:hdr>';
  const body=[docxParagraph('',{after:0,line:Math.round((aTop-20)*56.7)})],rec=[g('companyName'),g('department'),g('recipientStreet'),g('recipientCity')].filter(Boolean);
  body.push('<w:tbl><w:tblPr><w:tblW w:w="8500" w:type="dxa"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="8500"/></w:tblGrid><w:tr><w:trPr><w:trHeight w:val="'+Math.round(27.3*56.7)+'" w:hRule="exact"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="8500" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>'+rec.map(x=>docxParagraph(x,{size:20,after:0,line:255})).join('')+'</w:tc></w:tr></w:tbl>');
