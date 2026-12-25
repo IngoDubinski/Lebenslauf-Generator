@@ -66,3 +66,15 @@ MIT License.
 
 ---
 Technische Ausgangsbasis: [Lebenslauf-Ersteller von Brickey8171](https://github.com/Brickey8171/Lebenslauf), MIT-lizenziert und für deutsche Ausbildungsbewerbungen angepasst.
+
+
+### Version 33 – DIN-5008-Briefeditor
+- Eigenständiger DIN-5008-Briefeditor als Nebenprojekt im Hauptmenü.
+- DIN-Form A und B mit Adressfenster, Rücksendezeile, Faltmarken und Lochmarke.
+- Druck-/PDF-Ausgabe und mehrseitige Briefe aus dem übernommenen Generator.
+- Gemeinsamer Profilimport/-export mit Praxisberater-Tools: `profil.name`, `profil.schule`, `profil.strasse`, `profil.plz`, `profil.ort`, `profil.telefon`, `profil.email`.
+- Bestehende `beTextbausteine` und unbekannte Profilfelder bleiben beim Export erhalten.
+- Beispiel für das gemeinsame JSON-Profil: `praxisberater-profil-beispiel.json`.
+- Quelle: [DIN 5008 Generator von Linying Li](https://github.com/LinyingL/din5008-generator), MIT-lizenziert. Lizenztext liegt unter `LICENSES/DIN5008-MIT.txt`.
+
+Hinweis: Im Druckdialog 100 % Skalierung und deaktivierte Kopf-/Fußzeilen verwenden. Maßhaltigkeit mit dem konkreten Drucker und Umschlag prüfen; dies ist keine DIN-Zertifizierung.

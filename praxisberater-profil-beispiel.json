@@ -1,0 +1,14 @@
+{
+  "profil": {
+    "name": "",
+    "schule": "",
+    "strasse": "",
+    "plz": "",
+    "ort": "",
+    "telefon": "",
+    "email": "",
+    "logo": null,
+    "unterschrift": null
+  },
+  "beTextbausteine": {}
+}

@@ -215,7 +215,7 @@ label.check small { color: var(--muted); font-size: 12px; }
 .home h2 { font-size: 28px; }
 .home .lead { margin: 6px 0 22px; color: var(--muted); }
 .homecards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.homecard { display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 28px 18px; font: inherit; color: var(--fg); cursor: pointer; text-align: center; }
+.homecard { text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 28px 18px; font: inherit; color: var(--fg); cursor: pointer; text-align: center; }
 .homecard:hover, .homecard:focus-visible { border-color: var(--ui); box-shadow: 0 6px 20px rgba(31,78,121,.15); }
 .homecard b { font-size: 20px; color: var(--ui); }
 .homecard .hic { font-size: 44px; line-height: 1; }
@@ -355,6 +355,7 @@ footer.app-footer .heart { color: #dc2626 !important; font-weight: 700; }
   <div class="homecards">
     <button type="button" class="homecard" data-open="cv"><span class="hic">📄</span><b>Lebenslauf</b><span class="hd">Vorlage wählen, Daten eingeben und als PDF speichern</span></button>
     <button type="button" class="homecard" data-open="letter"><span class="hic">✉</span><b>Bewerbungsschreiben</b><span class="hd">Ein Anschreiben passend zu deinem Lebenslauf erzeugen</span></button>
+    <a class="homecard" href="din5008.html"><span class="hic">▤</span><b>DIN-5008-Briefeditor</b><span class="hd">Geschäftsbriefe mit Adressfenster, Falz- und Lochmarken erstellen</span></a>
   </div>
   <p class="homecv">Aktueller Lebenslauf: <b id="homeCvName" class="cvn"></b> <button type="button" class="link" data-go="6">Verwalten</button></p>
   <p class="homeinst" id="installRow" hidden><button type="button" class="link" id="installBtn">📲 Als App installieren</button></p>
