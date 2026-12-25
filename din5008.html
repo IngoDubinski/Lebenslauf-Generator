@@ -294,8 +294,7 @@
             height: 17.7mm;
             /* 50.0pt */
             font-size: 8pt;
-            text-decoration: underline;
-            /* Unterstreichung ist klassischer Standard und hilft der visuellen Trennung */
+            text-decoration: none;
             padding-top: 1.5mm;
             box-sizing: border-box;
             white-space: nowrap;
@@ -324,16 +323,9 @@
         }
 
         /* Informationsblock / Bezugszeichenzeile */
-        .info-block {
-            position: absolute;
-            right: 20mm;
-            top: 50mm;
-            /* Form B Informationsblock usually starts here */
-            width: 75mm;
-            font-size: 11pt;
-            text-align: right;
-            line-height: 1.4;
-        }
+        .info-block { position:absolute; right:20mm; top:50mm; width:75mm; font-size:10pt; text-align:right; line-height:1.35; }
+        .info-contact { display:none; }
+        .info-date { margin-top:0; }
 
         .info-contact {
             margin-bottom: 5mm;
@@ -549,14 +541,11 @@
         }
 
         /* Letter Logo */
-        .letter-logo {
-            position: absolute;
-            top: 10mm;
-            right: 20mm;
-            max-width: 50mm;
-            max-height: 20mm;
-            object-fit: contain;
-        }
+        .letter-logo { position:absolute; top:10mm; right:20mm; max-width:50mm; max-height:20mm; object-fit:contain; }
+        .letterhead-sender { position:absolute; top:10mm; left:25mm; width:85mm; max-height:30mm; overflow:hidden; color:#111; font-size:9pt; line-height:1.35; }
+        .letterhead-sender .sender-name { font-size:11pt; font-weight:700; margin-bottom:1.5mm; }
+        .letterhead-sender p { margin:0; padding:0; }
+        .letterhead-sender .sender-contact { margin-top:1.5mm; font-size:8.5pt; }
 
         /* QR Code in footer */
         .qr-container {
@@ -809,6 +798,7 @@
 
             <div class="action-buttons">
                 <button class="btn-primary" onclick="window.print()">🖨️ Als PDF / Drucken</button>
+                <button class="btn-secondary" onclick="exportDocx()">📝 Als Word-Datei (.docx) speichern</button>
                 <div style="display: flex; gap: 10px;">
                     <button class="btn-secondary" onclick="loadExample()">📋 Beispiel</button>
                     <button class="btn-secondary" onclick="saveToFile()">💾 Speichern</button>
@@ -1052,17 +1042,7 @@
             if (rStr) addrHtml += `<p>${rStr}</p>`;
             if (rCity) addrHtml += `<p>${rCity}</p>`;
 
-            let infoHtml = '<div class="info-contact">';
-            if (sName) infoHtml += `<p><strong>${sName}</strong></p>`;
-            if (sSchool) infoHtml += `<p>${sSchool}</p>`;
-            if (sCO) infoHtml += `<p>c/o ${sCO.replace(/^c\/o\s*/i, '')}</p>`;
-            if (sStr) infoHtml += `<p>${sStr}</p>`;
-            if (sCity) infoHtml += `<p>${sCity}</p>`;
-            if (sPhone || sEmail) infoHtml += `<div style="margin-top: 5mm;">`;
-            if (sPhone) infoHtml += `<p>Tel: ${sPhone}</p>`;
-            if (sEmail) infoHtml += `<p>${sEmail}</p>`;
-            if (sPhone || sEmail) infoHtml += `</div>`;
-            infoHtml += '</div>';
+            let infoHtml = '';
             const dateLoc = getVal('dateLocation');
             if (dateLoc) infoHtml += `<div class="info-date">${dateLoc}</div>`;
 
@@ -1125,7 +1105,17 @@
                         if (refD) refHtml += `<div class="ref-item"><label>Datum</label><span>${refD}</span></div>`;
                         refHtml += '</div>';
                     }
+                    const senderLines = [];
+                    if (sSchool) senderLines.push(sSchool);
+                    if (sCO) senderLines.push('c/o ' + sCO.replace(/^c\/o\s*/i, ''));
+                    if (sStr) senderLines.push(sStr);
+                    if (sCity) senderLines.push(sCity);
+                    const senderContact = [sPhone ? 'Tel: ' + sPhone : '', sEmail].filter(Boolean).join(' · ');
+                    const senderHeaderHtml = (sName || senderLines.length || senderContact)
+                        ? `<div class="letterhead-sender">${sName ? `<p class="sender-name">${sName}</p>` : ''}${senderLines.map(line => `<p>${escapeHTML(line)}</p>`).join('')}${senderContact ? `<p class="sender-contact">${escapeHTML(senderContact)}</p>` : ''}</div>`
+                        : '';
                     page.innerHTML = `
+                        ${senderHeaderHtml}
                         ${logoHtml}
                         <div class="mark mark-fold-1"></div>
                         <div class="mark mark-hole"></div>
@@ -1528,6 +1518,31 @@
             showToast('Gemeinsames Praxisberater-Profil gespeichert');
         }
 
+
+function xmlEscape(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+function docxRun(t,b=false,i=false,z=22){return '<w:r><w:rPr>'+(b?'<w:b/>':'')+(i?'<w:i/>':'')+'<w:sz w:val="'+z+'"/></w:rPr><w:t xml:space="preserve">'+xmlEscape(t)+'</w:t></w:r>';}
+function docxParagraph(t,o={}){const al=o.align?'<w:jc w:val="'+o.align+'"/>':'',be=o.before?'<w:before w:val="'+o.before+'"/>':'',af=o.after!==undefined?'<w:after w:val="'+o.after+'"/>':'<w:after w:val="120"/>',ln=o.line?'<w:line w:val="'+o.line+'" w:lineRule="exact"/>':'',pr='<w:pPr>'+al+((be||af||ln)?'<w:spacing>'+be+af+ln+'</w:spacing>':'')+(o.keep?'<w:keepNext/>':'')+'</w:pPr>';return '<w:p>'+pr+(o.runs!==undefined?o.runs:docxRun(t,!!o.bold,false,o.size||22))+'</w:p>';}
+function docxRichRuns(t){const s=String(t||''),re=/\*\*[^*]+\*\*|\*[^*]+\*/g;let out='',last=0,m;while((m=re.exec(s))){if(m.index>last)out+=docxRun(s.slice(last,m.index));const tok=m[0],bold=tok.startsWith('**');out+=docxRun(tok.slice(bold?2:1,bold?-2:-1),bold,!bold);last=re.lastIndex;}if(last<s.length)out+=docxRun(s.slice(last));return out||docxRun('');}
+function crc32(bytes){let c=-1;for(let i=0;i<bytes.length;i++){c^=bytes[i];for(let j=0;j<8;j++)c=(c>>>1)^(-(c&1)&0xEDB88320);}return(c^-1)>>>0;}
+function makeZip(files){const enc=new TextEncoder(),locals=[],centrals=[];let off=0;const u16=n=>[n&255,n>>>8&255],u32=n=>[n&255,n>>>8&255,n>>>16&255,n>>>24&255],join=ps=>{const out=new Uint8Array(ps.reduce((s,p)=>s+p.length,0));let x=0;for(const p of ps){out.set(p,x);x+=p.length;}return out;};for(const [name,content] of Object.entries(files)){const nb=enc.encode(name),d=enc.encode(content),c=crc32(d),local=join([new Uint8Array([80,75,3,4]),new Uint8Array(u16(20)),new Uint8Array(u16(0x800)),new Uint8Array(u16(0)),new Uint8Array(u16(0)),new Uint8Array(u16(0)),new Uint8Array(u32(c)),new Uint8Array(u32(d.length)),new Uint8Array(u32(d.length)),new Uint8Array(u16(nb.length)),new Uint8Array(u16(0)),nb,d]);locals.push(local);centrals.push(join([new Uint8Array([80,75,1,2]),new Uint8Array(u16(20)),new Uint8Array(u16(20)),new Uint8Array(u16(0x800)),new Uint8Array(u16(0)),new Uint8Array(u16(0)),new Uint8Array(u16(0)),new Uint8Array(u32(c)),new Uint8Array(u32(d.length)),new Uint8Array(u32(d.length)),new Uint8Array(u16(nb.length)),new Uint8Array(u16(0)),new Uint8Array(u16(0)),new Uint8Array(u16(0)),new Uint8Array(u16(0)),new Uint8Array(u32(0)),new Uint8Array(u32(off)),nb]));off+=local.length;}const central=join(centrals),local=join(locals),count=Object.keys(files).length,end=join([new Uint8Array([80,75,5,6]),new Uint8Array(u16(0)),new Uint8Array(u16(0)),new Uint8Array(u16(count)),new Uint8Array(u16(count)),new Uint8Array(u32(central.length)),new Uint8Array(u32(local.length)),new Uint8Array(u16(0))]);return join([local,central,end]);}
+function exportDocx(){
+ const g=id=>($(id)?.value||'').trim(),fmt=document.querySelector('input[name="dinFormat"]:checked')?.value||'formB',aTop=fmt==='formA'?44.7:62.7,cTop=fmt==='formA'?85:98.4,rTop=fmt==='formA'?27:45;
+ const sender=[g('senderName'),g('senderSchool'),g('senderCO')?'c/o '+g('senderCO').replace(/^c\/o\s*/i,''):'',g('senderStreet'),g('senderCity')].filter(Boolean),contact=[g('senderPhone')?'Tel: '+g('senderPhone'):'',g('senderEmail')].filter(Boolean).join(' · '),returnLine=[g('senderName'),g('senderSchool'),g('senderStreet'),g('senderCity')].filter(Boolean).join(' · ');
+ const header=sender.map((x,i)=>docxParagraph(x,{bold:i===0,size:i===0?22:18,after:0,line:240})).join('')+(contact?docxParagraph(contact,{size:17,after:0,line:220}):'')+docxParagraph(returnLine,{size:16,after:0,before:Math.round((rTop-10)*56.7),line:210});
+ const h1='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'+header+'</w:hdr>',h2='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"></w:hdr>';
+ const body=[docxParagraph('',{after:0,line:Math.round((aTop-20)*56.7)})],rec=[g('companyName'),g('department'),g('recipientStreet'),g('recipientCity')].filter(Boolean);
+ body.push('<w:tbl><w:tblPr><w:tblW w:w="8500" w:type="dxa"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="8500"/></w:tblGrid><w:tr><w:trPr><w:trHeight w:val="'+Math.round(27.3*56.7)+'" w:hRule="exact"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="8500" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>'+rec.map(x=>docxParagraph(x,{size:20,after:0,line:255})).join('')+'</w:tc></w:tr></w:tbl>');
+ body.push(docxParagraph('',{after:0,line:Math.max(0,Math.round((cTop-aTop-27.3)*56.7))}));
+ if(g('dateLocation'))body.push(docxParagraph(g('dateLocation'),{align:'right',size:19,after:240}));
+ const refs=[['Ihr Zeichen',g('refYourSign')],['Ihr Schreiben vom',g('refYourDate')],['Unser Zeichen',g('refOurSign')],['Datum',g('refDate')]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('   |   ');if(refs)body.push(docxParagraph(refs,{size:17,after:220}));
+ if(g('subject'))body.push(docxParagraph(g('subject'),{bold:true,size:24,after:480,keep:true}));if(g('greeting'))body.push(docxParagraph(g('greeting'),{after:240}));
+ for(const p of state.paragraphs){const v=$('para_'+p.id)?.value||'';if(v.trim())body.push(docxParagraph('',{runs:docxRichRuns(v),after:240}));}
+ if(g('closingGreeting'))body.push(docxParagraph(g('closingGreeting'),{before:240,after:720}));if(g('senderName'))body.push(docxParagraph(g('senderName'),{after:0}));
+ if(state.attachments.length){body.push(docxParagraph('Anlagen:',{bold:true,before:240,after:80}));for(const x of state.attachments){const v=$('att_'+x.id)?.value||'';if(v.trim())body.push(docxParagraph('– '+v,{after:0}));}}
+ const sect='<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:headerReference w:type="first" r:id="rId3"/><w:titlePg/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1417" w:header="284" w:footer="284" w:gutter="0"/></w:sectPr>',doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>'+body.join('')+sect+'</w:body></w:document>';
+ const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/header2.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>',root='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/></Relationships>',styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>';
+ const bytes=makeZip({'[Content_Types].xml':ct,'_rels/.rels':root,'word/document.xml':doc,'word/_rels/document.xml.rels':rels,'word/header1.xml':h1,'word/header2.xml':h2,'word/styles.xml':styles}),blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='DIN-5008-Brief.docx';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);showToast('Word-Datei erstellt');
+}
         let toastTimeout;
         function showToast(msg) {
             const el = $('toast');

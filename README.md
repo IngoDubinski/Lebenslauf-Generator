@@ -78,3 +78,11 @@ Technische Ausgangsbasis: [Lebenslauf-Ersteller von Brickey8171](https://github.
 - Quelle: [DIN 5008 Generator von Linying Li](https://github.com/LinyingL/din5008-generator), MIT-lizenziert. Lizenztext liegt unter `LICENSES/DIN5008-MIT.txt`.
 
 Hinweis: Im Druckdialog 100 % Skalierung und deaktivierte Kopf-/Fußzeilen verwenden. Maßhaltigkeit mit dem konkreten Drucker und Umschlag prüfen; dies ist keine DIN-Zertifizierung.
+
+
+### Version 35 – Briefkopf und Word-Export
+- Absenderblock in den freien Briefkopfbereich oben links verlegt; rechts bleibt der Datums-/Informationsbereich.
+- Absenderdaten weiterhin als kompakte Rücksendeangabe im Adressfenster.
+- Unterstreichung der Rücksendeangabe entfernt.
+- Export als echtes, editierbares DOCX (OOXML), ohne externe Bibliotheken. Betreff, Anrede, Absätze und Anlagen werden übernommen.
+- DOCX ist die bearbeitbare Word-Fassung; für maßhaltige Falz-/Lochmarken und Fensterumschlag bleibt die Druck-/PDF-Ausgabe maßgeblich.
